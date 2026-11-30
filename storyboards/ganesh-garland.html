@@ -1,0 +1,206 @@
+<meta charset="utf-8">
+<title>Ganesh ji on the garland</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+/* Ganesh ji on the hero garland, round 2 of storyboards/ganesh.html (option C). Six ways to hang him from the middle swag; Layout: one reading column; the drawing first, then four placements, each as
+   phone + close-up + computer in one row at equal height, then the three ways of writing it on the card.
+   Pictures are screenshots of the live page (website/index.html, v30) with the symbol added, lit, at 390 x 844 and 1440 x 900. */
+:root{
+  --paper:#f5eee3; --card:#fffaf3; --ink:#2a1c18; --soft:#6c5a50; --line:#e4d5c1;
+  --accent:#7a1730; --on-accent:#fff8ef; --pick:#c2185b; --pick-bg:#fbe2ec; --bezel:#1d1720; --gold:#b8892e;
+  --display:"Cormorant Garamond","Times New Roman",serif;
+  --body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --deva:"Tiro Devanagari Hindi","Kohinoor Devanagari",serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#17121a; --card:#211a25; --ink:#f2e7d8; --soft:#b8a797; --line:#3b3040;
+  --accent:#f2a2b6; --on-accent:#2a0f1a; --pick:#ff86b4; --pick-bg:#3d1d2c; --bezel:#050306; --gold:#e0b85a; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;font-size:1.02rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:clamp(40px,6vw,64px)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+h3{font-size:clamp(1.4rem,3vw,1.75rem);font-weight:600}
+p{margin:0;max-width:72ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--soft);font-size:1.06rem}
+header,section{display:flex;flex-direction:column;gap:16px}
+.deva{font-family:var(--deva);font-weight:400;letter-spacing:.02em;white-space:nowrap}
+.tag{font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--pick);background:var(--pick-bg);border-radius:999px;padding:.25em .75em;white-space:nowrap}
+
+/* the drawing */
+.sym{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:clamp(12px,2vw,22px);align-items:stretch}
+.tile{border-radius:16px;display:grid;place-items:center;padding:clamp(18px,4vw,36px);border:1px solid var(--line)}
+.tile svg{width:min(100%,180px);height:auto}
+.tile.cream{background:#fdf6e8;color:#c9a24a}
+.tile.night{background:#0a1226;color:#f0d9a0;border-color:transparent}
+.tile.night svg{filter:drop-shadow(0 0 6px rgba(242,176,74,.6)) drop-shadow(0 0 18px rgba(242,176,74,.3))}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+ul.plain{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+.notes ul.plain{gap:6px;font-size:.95rem}
+@media (max-width:760px){.sym{grid-template-columns:1fr 1fr}.sym .notes{grid-column:1/-1}}
+
+/* one placement */
+.opt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.6vw,26px);display:flex;flex-direction:column;gap:16px}
+.opt.rec{border:2px solid var(--pick)}
+.ohead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ohead b{font-family:var(--display);font-size:2rem;font-weight:600;color:var(--accent);line-height:1}
+.shots{display:grid;grid-template-columns:.462fr 1.174fr 1.6fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+.shots.tall{grid-template-columns:.462fr 1.5fr 1.6fr}
+.shots.gate{grid-template-columns:.462fr .96fr 1.6fr}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+figure a{display:block;border-radius:12px;overflow:hidden;background:#0a1226;line-height:0}
+figure.ph a{border-radius:14px;box-shadow:0 0 0 4px var(--bezel)}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:.78rem;color:var(--soft);letter-spacing:.02em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;font-size:.94rem}
+.facts h4{margin:0 0 2px;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.facts p{max-width:none}
+@media (max-width:760px){
+  .shots,.shots.tall,.shots.gate{grid-template-columns:.462fr 1.15fr}
+  .shots figure.dk{grid-column:1/-1}
+  .facts{grid-template-columns:1fr}
+}
+
+/* forms on the card */
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.forms figure{padding:10px;border-radius:18px;border:1px solid transparent}
+.forms figure.rec{border-color:var(--pick);background:var(--card)}
+.forms .lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.forms .lab b{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--accent);line-height:1.15}
+@media (max-width:760px){.forms{grid-template-columns:1fr}}
+
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;gap:12px}
+ol.plain{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+
+.shots3{display:grid;grid-template-columns:1.696fr 1.696fr 2.8fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+@media (max-width:760px){.shots3{grid-template-columns:1fr 1fr}.shots3 figure.dk{grid-column:1/-1}}
+.phones6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.4vw,16px)}
+@media (max-width:760px){.phones6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.phones6 b{font-family:var(--display);font-size:1.15rem;font-weight:600;color:var(--accent)}
+.done{background:var(--card);border:1px solid var(--line);border-left:4px solid #3f7f86;border-radius:12px;padding:14px 18px;font-size:.95rem}
+.opt .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.opt .facts{grid-template-columns:1fr}}
+</style>
+
+<main>
+<header>
+  <p class="eyebrow">Storyboard · Ganesh ji on the garland · picked: 1 with 6 (v32)</p>
+  <h1>Ganesh ji on the garland</h1>
+  <p class="lede">Six ways to hang Ganesh ji from the marigold garland on the first screen, following option C from the first storyboard. Each is shown on the live page lit, before the tap and on a computer. Every one hangs from the middle swag, which is always centred on screen, and leaves the names, the palace and the space under the garland as they are in v31. Tap a picture to open it full size.</p>
+  <p class="done"><b>Built:</b> B, the drawing and ॥ श्री गणेशाय नमः ॥ at the top of the invitation card, is in <code>website/index.html</code> and saved as v31.</p>
+</header>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">All six on a phone</h2>
+  <div class="phones6"><figure class="ph"><a href="ganesh-garland/leaf-phone.jpg"><img src="ganesh-garland/leaf-phone.jpg" alt="Brass peepal leaf on the whole phone screen" loading="lazy"></a><figcaption><b>1</b> Brass peepal leaf</figcaption></figure><figure class="ph"><a href="ganesh-garland/disc-phone.jpg"><img src="ganesh-garland/disc-phone.jpg" alt="Round medallion on the whole phone screen" loading="lazy"></a><figcaption><b>2</b> Round medallion</figcaption></figure><figure class="ph"><a href="ganesh-garland/bell-phone.jpg"><img src="ganesh-garland/bell-phone.jpg" alt="Temple bell on the whole phone screen" loading="lazy"></a><figcaption><b>3</b> Temple bell</figcaption></figure><figure class="ph"><a href="ganesh-garland/outline-phone.jpg"><img src="ganesh-garland/outline-phone.jpg" alt="Just the drawing on the whole phone screen" loading="lazy"></a><figcaption><b>4</b> Just the drawing</figcaption></figure><figure class="ph"><a href="ganesh-garland/shubh-phone.jpg"><img src="ganesh-garland/shubh-phone.jpg" alt="Shubh · Ganesh ji · Labh on the whole phone screen" loading="lazy"></a><figcaption><b>5</b> Shubh · Ganesh ji · Labh</figcaption></figure><figure class="ph"><a href="ganesh-garland/leaves-phone.jpg"><img src="ganesh-garland/leaves-phone.jpg" alt="Bandhanwar with mango leaves on the whole phone screen" loading="lazy"></a><figcaption><b>6</b> Bandhanwar with mango leaves</figcaption></figure></div>
+</section>
+
+<section aria-labelledby="h-each">
+  <h2 id="h-each">Each one</h2>
+  <article class="opt rec" aria-labelledby="o-leaf">
+    <div class="ohead"><b>1</b><h3 id="o-leaf">Brass peepal leaf</h3><span class="tag">Recommended</span></div>
+    <p>A gold peepal leaf with its long pointed tip, with Ganesh ji drawn on it in maroon. This is the classic shape of Ganesh wall hangings and door torans.</p>
+    <div class="shots3">
+      <figure><a href="ganesh-garland/leaf-zoom.jpg"><img src="ganesh-garland/leaf-zoom.jpg" alt="Brass peepal leaf, lit, on a phone" loading="lazy"></a><figcaption>Lit, phone</figcaption></figure>
+      <figure><a href="ganesh-garland/leaf-pre.jpg"><img src="ganesh-garland/leaf-pre.jpg" alt="Brass peepal leaf, before the tap, on a phone" loading="lazy"></a><figcaption>Before the tap, phone</figcaption></figure>
+      <figure class="dk"><a href="ganesh-garland/leaf-desk.jpg"><img src="ganesh-garland/leaf-desk.jpg" alt="Brass peepal leaf, lit, on a computer" loading="lazy"></a><figcaption>Lit, computer</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><h4>How it feels</h4><p>Gold like the marigolds, so it reads as part of the garland rather than a new object. It is the lightest of the solid pendants: the dark sky shows round the tip.</p></div>
+      <div><h4>Movement</h4><p>The leaf turns slowly as it sways, so the light slides across the gold.</p></div>
+    </div>
+  </article>
+  <article class="opt" aria-labelledby="o-disc">
+    <div class="ohead"><b>2</b><h3 id="o-disc">Round medallion</h3></div>
+    <p>From the first storyboard: a maroon disc with a gold rim, Ganesh ji in gold. It uses the colours of the kalash tab icon.</p>
+    <div class="shots3">
+      <figure><a href="ganesh-garland/disc-zoom.jpg"><img src="ganesh-garland/disc-zoom.jpg" alt="Round medallion, lit, on a phone" loading="lazy"></a><figcaption>Lit, phone</figcaption></figure>
+      <figure><a href="ganesh-garland/disc-pre.jpg"><img src="ganesh-garland/disc-pre.jpg" alt="Round medallion, before the tap, on a phone" loading="lazy"></a><figcaption>Before the tap, phone</figcaption></figure>
+      <figure class="dk"><a href="ganesh-garland/disc-desk.jpg"><img src="ganesh-garland/disc-desk.jpg" alt="Round medallion, lit, on a computer" loading="lazy"></a><figcaption>Lit, computer</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><h4>How it feels</h4><p>The strongest contrast. Ganesh ji is clear even on small phones, but the maroon reads as a darker spot under the marigolds.</p></div>
+      <div><h4>Movement</h4><p>It swings gently with the garland.</p></div>
+    </div>
+  </article>
+  <article class="opt" aria-labelledby="o-bell">
+    <div class="ohead"><b>3</b><h3 id="o-bell">Temple bell</h3></div>
+    <p>A brass ghanti with Ganesh ji on it and a small clapper below, as hung at temple doors.</p>
+    <div class="shots3">
+      <figure><a href="ganesh-garland/bell-zoom.jpg"><img src="ganesh-garland/bell-zoom.jpg" alt="Temple bell, lit, on a phone" loading="lazy"></a><figcaption>Lit, phone</figcaption></figure>
+      <figure><a href="ganesh-garland/bell-pre.jpg"><img src="ganesh-garland/bell-pre.jpg" alt="Temple bell, before the tap, on a phone" loading="lazy"></a><figcaption>Before the tap, phone</figcaption></figure>
+      <figure class="dk"><a href="ganesh-garland/bell-desk.jpg"><img src="ganesh-garland/bell-desk.jpg" alt="Temple bell, lit, on a computer" loading="lazy"></a><figcaption>Lit, computer</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><h4>How it feels</h4><p>Feels like arriving at a mandir. The bell shape is the most recognisable from far away; Ganesh ji on it is smaller than on the leaf or the disc.</p></div>
+      <div><h4>Movement</h4><p>It swings with the garland. Optionally, one soft bell chime when the diyas are lit, under the song.</p></div>
+    </div>
+  </article>
+  <article class="opt" aria-labelledby="o-outline">
+    <div class="ohead"><b>4</b><h3 id="o-outline">Just the drawing</h3></div>
+    <p>No pendant: the glowing line drawing hangs on a thin gold thread, the same glow as the names.</p>
+    <div class="shots3">
+      <figure><a href="ganesh-garland/outline-zoom.jpg"><img src="ganesh-garland/outline-zoom.jpg" alt="Just the drawing, lit, on a phone" loading="lazy"></a><figcaption>Lit, phone</figcaption></figure>
+      <figure><a href="ganesh-garland/outline-pre.jpg"><img src="ganesh-garland/outline-pre.jpg" alt="Just the drawing, before the tap, on a phone" loading="lazy"></a><figcaption>Before the tap, phone</figcaption></figure>
+      <figure class="dk"><a href="ganesh-garland/outline-desk.jpg"><img src="ganesh-garland/outline-desk.jpg" alt="Just the drawing, lit, on a computer" loading="lazy"></a><figcaption>Lit, computer</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><h4>How it feels</h4><p>The quietest one. It looks like part of the night sky rather than an object, but from a distance it is the least obviously Ganesh ji.</p></div>
+      <div><h4>Movement</h4><p>It sways on its thread and glows in with the names.</p></div>
+    </div>
+  </article>
+  <article class="opt" aria-labelledby="o-shubh">
+    <div class="ohead"><b>5</b><h3 id="o-shubh">Shubh · Ganesh ji · Labh</h3></div>
+    <p>The medallion in the middle, with शुभ and लाभ hanging on either side, the way they are put up at doors for weddings and Diwali.</p>
+    <div class="shots3">
+      <figure><a href="ganesh-garland/shubh-zoom.jpg"><img src="ganesh-garland/shubh-zoom.jpg" alt="Shubh · Ganesh ji · Labh, lit, on a phone" loading="lazy"></a><figcaption>Lit, phone</figcaption></figure>
+      <figure><a href="ganesh-garland/shubh-pre.jpg"><img src="ganesh-garland/shubh-pre.jpg" alt="Shubh · Ganesh ji · Labh, before the tap, on a phone" loading="lazy"></a><figcaption>Before the tap, phone</figcaption></figure>
+      <figure class="dk"><a href="ganesh-garland/shubh-desk.jpg"><img src="ganesh-garland/shubh-desk.jpg" alt="Shubh · Ganesh ji · Labh, lit, on a computer" loading="lazy"></a><figcaption>Lit, computer</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><h4>How it feels</h4><p>The most traditional set and the fullest. On phones they hang from the two outer swags; on computers from the swags next to the middle one.</p></div>
+      <div><h4>Movement</h4><p>All three sway on their own timing.</p></div>
+    </div>
+  </article>
+  <article class="opt" aria-labelledby="o-leaves">
+    <div class="ohead"><b>6</b><h3 id="o-leaves">Bandhanwar with mango leaves</h3></div>
+    <p>Mango leaves hang between the marigolds all along the garland, turning it into a bandhanwar, with the medallion in the middle.</p>
+    <div class="shots3">
+      <figure><a href="ganesh-garland/leaves-zoom.jpg"><img src="ganesh-garland/leaves-zoom.jpg" alt="Bandhanwar with mango leaves, lit, on a phone" loading="lazy"></a><figcaption>Lit, phone</figcaption></figure>
+      <figure><a href="ganesh-garland/leaves-pre.jpg"><img src="ganesh-garland/leaves-pre.jpg" alt="Bandhanwar with mango leaves, before the tap, on a phone" loading="lazy"></a><figcaption>Before the tap, phone</figcaption></figure>
+      <figure class="dk"><a href="ganesh-garland/leaves-desk.jpg"><img src="ganesh-garland/leaves-desk.jpg" alt="Bandhanwar with mango leaves, lit, on a computer" loading="lazy"></a><figcaption>Lit, computer</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><h4>How it feels</h4><p>Adds green and makes the garland unmistakably a toran. It is also the busiest: the leaves sit closer to "Welcome to the wedding of".</p></div>
+      <div><h4>Movement</h4><p>The leaves sway with the marigolds. The pendant in the middle can be any of 1 to 4.</p></div>
+    </div>
+  </article>
+</section>
+
+<section aria-labelledby="h-common">
+  <h2 id="h-common">The same for every option</h2>
+  <ul class="plain">
+    <li><b>Before the tap</b> the pendant is dim, like the marigolds. It brightens with them when the diyas are lit. The "before" pictures are an approximation of that dimming.</li>
+    <li><b>Drawn with the garland.</b> In the build it is painted on the same canvas as the marigolds, so it moves with them, fades as the camera pushes past the garland on scroll, and costs no extra loading.</li>
+    <li><b>Size</b> is about 40 to 45 px wide on a phone and 50 to 55 px on a computer, between the garland's two hanging strands, well above "Welcome to the wedding of".</li>
+    <li><b>Pieces combine:</b> the leaves (6) and Shubh · Labh (5) can go with any centre pendant (1 to 4).</li>
+  </ul>
+</section>
+
+<section class="ask" aria-labelledby="h-ask">
+  <h2 id="h-ask">What I need from you</h2>
+  <ol class="plain">
+    <li><b>The pendant:</b> 1 to 4.</li>
+    <li><b>Extras, if any:</b> Shubh · Labh on the sides, mango leaves along the garland, or neither.</li>
+    <li><b>If the bell:</b> with or without the one soft chime when the diyas are lit.</li>
+  </ol>
+  <p>I'll then build it into v31's page as v32, check it on a phone and a computer, and push B and the garland together when you say so.</p>
+</section>
+</main>

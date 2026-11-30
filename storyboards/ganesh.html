@@ -1,0 +1,232 @@
+<meta charset="utf-8">
+<title>Ganesh ji on the site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+/* Where Ganesh ji could go on the site. Layout: one reading column; the drawing first, then four placements, each as
+   phone + close-up + computer in one row at equal height, then the three ways of writing it on the card.
+   Pictures are screenshots of the live page (website/index.html, v30) with the symbol added, lit, at 390 x 844 and 1440 x 900. */
+:root{
+  --paper:#f5eee3; --card:#fffaf3; --ink:#2a1c18; --soft:#6c5a50; --line:#e4d5c1;
+  --accent:#7a1730; --on-accent:#fff8ef; --pick:#c2185b; --pick-bg:#fbe2ec; --bezel:#1d1720; --gold:#b8892e;
+  --display:"Cormorant Garamond","Times New Roman",serif;
+  --body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --deva:"Tiro Devanagari Hindi","Kohinoor Devanagari",serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#17121a; --card:#211a25; --ink:#f2e7d8; --soft:#b8a797; --line:#3b3040;
+  --accent:#f2a2b6; --on-accent:#2a0f1a; --pick:#ff86b4; --pick-bg:#3d1d2c; --bezel:#050306; --gold:#e0b85a; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;font-size:1.02rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:clamp(40px,6vw,64px)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+h3{font-size:clamp(1.4rem,3vw,1.75rem);font-weight:600}
+p{margin:0;max-width:72ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--soft);font-size:1.06rem}
+header,section{display:flex;flex-direction:column;gap:16px}
+.deva{font-family:var(--deva);font-weight:400;letter-spacing:.02em;white-space:nowrap}
+.tag{font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--pick);background:var(--pick-bg);border-radius:999px;padding:.25em .75em;white-space:nowrap}
+
+/* the drawing */
+.sym{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:clamp(12px,2vw,22px);align-items:stretch}
+.tile{border-radius:16px;display:grid;place-items:center;padding:clamp(18px,4vw,36px);border:1px solid var(--line)}
+.tile svg{width:min(100%,180px);height:auto}
+.tile.cream{background:#fdf6e8;color:#c9a24a}
+.tile.night{background:#0a1226;color:#f0d9a0;border-color:transparent}
+.tile.night svg{filter:drop-shadow(0 0 6px rgba(242,176,74,.6)) drop-shadow(0 0 18px rgba(242,176,74,.3))}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+ul.plain{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+.notes ul.plain{gap:6px;font-size:.95rem}
+@media (max-width:760px){.sym{grid-template-columns:1fr 1fr}.sym .notes{grid-column:1/-1}}
+
+/* one placement */
+.opt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.6vw,26px);display:flex;flex-direction:column;gap:16px}
+.opt.rec{border:2px solid var(--pick)}
+.ohead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ohead b{font-family:var(--display);font-size:2rem;font-weight:600;color:var(--accent);line-height:1}
+.shots{display:grid;grid-template-columns:.462fr 1.174fr 1.6fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+.shots.tall{grid-template-columns:.462fr 1.5fr 1.6fr}
+.shots.gate{grid-template-columns:.462fr .96fr 1.6fr}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+figure a{display:block;border-radius:12px;overflow:hidden;background:#0a1226;line-height:0}
+figure.ph a{border-radius:14px;box-shadow:0 0 0 4px var(--bezel)}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:.78rem;color:var(--soft);letter-spacing:.02em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;font-size:.94rem}
+.facts h4{margin:0 0 2px;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.facts p{max-width:none}
+@media (max-width:760px){
+  .shots,.shots.tall,.shots.gate{grid-template-columns:.462fr 1.15fr}
+  .shots figure.dk{grid-column:1/-1}
+  .facts{grid-template-columns:1fr}
+}
+
+/* forms on the card */
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.forms figure{padding:10px;border-radius:18px;border:1px solid transparent}
+.forms figure.rec{border-color:var(--pick);background:var(--card)}
+.forms .lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.forms .lab b{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--accent);line-height:1.15}
+@media (max-width:760px){.forms{grid-template-columns:1fr}}
+
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;gap:12px}
+ol.plain{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+</style>
+
+<main>
+<header>
+  <p class="eyebrow">Storyboard · Ganesh ji · picked: B, drawing and mantra (v31)</p>
+  <h1>Ganesh ji, for a good beginning</h1>
+  <p class="lede">Four places a small Ganesh could sit without taking over the page, each shown on the live site (v30, lit) on a phone and a computer. Every option uses the same line drawing, in the gold the site already uses, at about the size of the event icons in the rickshaw lane. Nothing else on the page moves in any of them. Tap a picture to open it full size.</p>
+</header>
+
+<section aria-labelledby="h-sym">
+  <h2 id="h-sym">The drawing</h2>
+  <div class="sym">
+    <div class="tile cream" role="img" aria-label="Ganesh line drawing in gold on cream"><svg viewBox="0 0 100 104" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M38 31 C38 22 43 17 50 16 C57 17 62 22 62 31"/>
+  <path d="M46.5 16.3 C46.5 12 48.5 9.5 50 6.5 C51.5 9.5 53.5 12 53.5 16.3"/>
+  <circle cx="50" cy="3.6" r="1.4" fill="currentColor" stroke="none"/>
+  <path d="M35 31 H65"/>
+  <path d="M41 25.5 Q50 21.5 59 25.5" opacity=".55"/>
+  <path d="M37 36 C25 26 9 32 10 48 C11 62 22 70 33 64 C35 63 36 61 37 59"/>
+  <path d="M63 36 C75 26 91 32 90 48 C89 62 78 70 67 64 C65 63 64 61 63 59"/>
+  <path d="M30 42 C22 40 18 47 21 54" opacity=".55"/>
+  <path d="M70 42 C78 40 82 47 79 54" opacity=".55"/>
+  <path d="M38 33 C37.5 42 39 51 43 57"/>
+  <path d="M62 33 C62.5 42 61 51 57 57"/>
+  <path d="M47 33 Q50 40 53 33"/>
+  <circle cx="50" cy="40.5" r="1.1" fill="currentColor" stroke="none"/>
+  <path d="M41 44 Q44.5 41.5 47 44"/>
+  <path d="M53 44 Q55.5 41.5 59 44"/>
+  <path d="M53.5 47 C54 58 52.5 69 56.5 77 C59.5 83 64.5 84 66.5 80.5"/>
+  <path d="M46.5 47 C45 60 44 74 49.5 85 C55 95 69 96 73.5 88 C76.5 82 72.5 76.5 66.5 80.5"/>
+  <path d="M52.5 55 Q49.5 57 46 55" opacity=".55"/>
+  <path d="M52.5 63 Q49 65 45.5 63" opacity=".55"/>
+  <path d="M42.5 60 Q40.5 62.5 41 64.5"/>
+  <path d="M58 59.5 Q64 65 62 72"/></svg></div>
+    <div class="tile night" role="img" aria-label="Ganesh line drawing glowing gold on the night sky"><svg viewBox="0 0 100 104" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M38 31 C38 22 43 17 50 16 C57 17 62 22 62 31"/>
+  <path d="M46.5 16.3 C46.5 12 48.5 9.5 50 6.5 C51.5 9.5 53.5 12 53.5 16.3"/>
+  <circle cx="50" cy="3.6" r="1.4" fill="currentColor" stroke="none"/>
+  <path d="M35 31 H65"/>
+  <path d="M41 25.5 Q50 21.5 59 25.5" opacity=".55"/>
+  <path d="M37 36 C25 26 9 32 10 48 C11 62 22 70 33 64 C35 63 36 61 37 59"/>
+  <path d="M63 36 C75 26 91 32 90 48 C89 62 78 70 67 64 C65 63 64 61 63 59"/>
+  <path d="M30 42 C22 40 18 47 21 54" opacity=".55"/>
+  <path d="M70 42 C78 40 82 47 79 54" opacity=".55"/>
+  <path d="M38 33 C37.5 42 39 51 43 57"/>
+  <path d="M62 33 C62.5 42 61 51 57 57"/>
+  <path d="M47 33 Q50 40 53 33"/>
+  <circle cx="50" cy="40.5" r="1.1" fill="currentColor" stroke="none"/>
+  <path d="M41 44 Q44.5 41.5 47 44"/>
+  <path d="M53 44 Q55.5 41.5 59 44"/>
+  <path d="M53.5 47 C54 58 52.5 69 56.5 77 C59.5 83 64.5 84 66.5 80.5"/>
+  <path d="M46.5 47 C45 60 44 74 49.5 85 C55 95 69 96 73.5 88 C76.5 82 72.5 76.5 66.5 80.5"/>
+  <path d="M52.5 55 Q49.5 57 46 55" opacity=".55"/>
+  <path d="M52.5 63 Q49 65 45.5 63" opacity=".55"/>
+  <path d="M42.5 60 Q40.5 62.5 41 64.5"/>
+  <path d="M58 59.5 Q64 65 62 72"/></svg></div>
+    <div class="notes">
+      <ul class="plain">
+        <li>Thin gold lines with round ends, like the kalash, rings and other icons already on the site.</li>
+        <li>Mukut, tilak, calm closed eyes and big ears. The trunk curls to <em>his</em> left (your right), the way he is usually shown at home and on wedding cards. The broken tusk is on his right (Ekadanta).</li>
+        <li>I can refine this drawing once you pick. If your printed card has a Ganesh you like, send a photo and I'll trace that one instead, so the site and the card match.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-where">
+  <h2 id="h-where">Where it could go</h2>
+
+  <article class="opt rec" aria-labelledby="o-b">
+    <div class="ohead"><b>B</b><h3 id="o-b">On the invitation card</h3><span class="tag">Recommended</span></div>
+    <p>At the top of the blessings card, the first panel of the rickshaw lane: Ganesh ji, then <span class="deva">॥ श्री गणेशाय नमः ॥</span>, then "With the blessings of our families". It's the same order as on a printed wedding card.</p>
+    <div class="shots tall">
+      <figure class="ph"><a href="ganesh/B-phone.jpg"><img src="ganesh/B-phone.jpg" alt="Phone: the invitation card with Ganesh and Shri Ganeshaya Namah at its top" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure><a href="ganesh/B-zoom-both.jpg"><img src="ganesh/B-zoom-both.jpg" alt="Close-up of the top of the card" loading="lazy"></a><figcaption>Close-up, phone</figcaption></figure>
+      <figure class="dk"><a href="ganesh/B-desk.jpg"><img src="ganesh/B-desk.jpg" alt="Computer: the invitation card with Ganesh at its top" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><h4>How it appears</h4><p>It fades in with the card, as the first line, before the other lines appear.</p></div>
+      <div><h4>What it changes</h4><p>The card gets about 85 px taller (it stays centred, so it grows 43 px up and 43 px down). On a phone and a computer it still clears the "Scroll, drag…" hint and the rickshaw.</p></div>
+      <div><h4>Why this one</h4><p>Guests expect to see him here, so it reads as a blessing rather than decoration. It also leaves the first screen, which you tuned in v28 to v30, untouched.</p></div>
+    </div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-a">
+    <div class="ohead"><b>A</b><h3 id="o-a">Above the names</h3></div>
+    <p>On the first screen, a small Ganesh ji glows in above "Welcome to the wedding of" when the diyas are lit. It sits in the space under the garland that v30 added.</p>
+    <div class="shots">
+      <figure class="ph"><a href="ganesh/A-phone.jpg"><img src="ganesh/A-phone.jpg" alt="Phone: Ganesh glowing above Welcome to the wedding of" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure><a href="ganesh/A-zoom.jpg"><img src="ganesh/A-zoom.jpg" alt="Close-up of Ganesh under the garland, above the names" loading="lazy"></a><figcaption>Close-up, phone</figcaption></figure>
+      <figure class="dk"><a href="ganesh/A-desk.jpg"><img src="ganesh/A-desk.jpg" alt="Computer: Ganesh above the names" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><h4>How it appears</h4><p>Nothing new shows before the tap. When the diyas light, he fades in with the names, glowing like them.</p></div>
+      <div><h4>What it changes</h4><p>Nothing moves: the names, the palace and the space under the garland stay as in v30.</p></div>
+      <div><h4>The catch</h4><p>It's the first thing anyone sees, so it's the most visible choice. It also sits close to the names and pulls some attention from them.</p></div>
+    </div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-c">
+    <div class="ohead"><b>C</b><h3 id="o-c">Hanging from the garland</h3></div>
+    <p>A small round maroon-and-gold medallion hangs from the middle of the marigold garland, like a Ganesh toran over a doorway. It uses the maroon and gold of the kalash tab icon.</p>
+    <div class="shots">
+      <figure class="ph"><a href="ganesh/C-phone.jpg"><img src="ganesh/C-phone.jpg" alt="Phone: a Ganesh medallion hanging from the middle of the garland" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure><a href="ganesh/C-zoom.jpg"><img src="ganesh/C-zoom.jpg" alt="Close-up of the medallion on the garland" loading="lazy"></a><figcaption>Close-up, phone</figcaption></figure>
+      <figure class="dk"><a href="ganesh/C-desk.jpg"><img src="ganesh/C-desk.jpg" alt="Computer: the medallion on the garland" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><h4>How it appears</h4><p>It would be drawn with the garland, so it sways with it. It's dim before the tap and brightens with the marigolds when the diyas light.</p></div>
+      <div><h4>What it changes</h4><p>Nothing moves. The middle swag of the garland is always centred on screen, on both phones and computers.</p></div>
+      <div><h4>The feel</h4><p>Part of the decoration, not the text: you walk in under it, as you would at the venue door.</p></div>
+    </div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-d">
+    <div class="ohead"><b>D</b><h3 id="o-d">Over the palace gate</h3></div>
+    <p>Above the palace's main arch, the way Rajasthani palaces and havelis put Ganesh ji over the gate (Ganesh Pol at Amber is the famous one). It is part of the painting, carved into the wall and lit with it.</p>
+    <div class="shots gate">
+      <figure class="ph"><a href="ganesh/D-phone.jpg"><img src="ganesh/D-phone.jpg" alt="Phone: a small Ganesh above the palace's main arch" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure><a href="ganesh/D-zoomdesk.jpg"><img src="ganesh/D-zoomdesk.jpg" alt="Close-up of Ganesh over the palace gate" loading="lazy"></a><figcaption>Close-up, computer</figcaption></figure>
+      <figure class="dk"><a href="ganesh/D-desk.jpg"><img src="ganesh/D-desk.jpg" alt="Computer: Ganesh over the palace gate" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><h4>How it appears</h4><p>It is dark with the palace before the tap and lights up with it. As you scroll, the camera pushes towards the gate, so he grows as you enter.</p></div>
+      <div><h4>What it changes</h4><p>Nothing moves. It would be drawn into the palace on the canvas, so it scales with the palace on every screen.</p></div>
+      <div><h4>The catch</h4><p>It's the quietest choice: about 18 px on a phone and 40 px on a computer. Many guests will only notice it when it grows on scroll.</p></div>
+    </div>
+  </article>
+</section>
+
+<section aria-labelledby="h-form">
+  <h2 id="h-form">How it reads on the card</h2>
+  <p>This applies to B. On the first screen (A, C, D) it is the drawing alone.</p>
+  <div class="forms">
+    <figure class="rec"><div class="lab"><b>Drawing and mantra</b><span class="tag">Recommended</span></div><a href="ganesh/B-zoom-both.jpg"><img src="ganesh/B-zoom-both.jpg" alt="Card top with the drawing and Shri Ganeshaya Namah" loading="lazy"></a></figure>
+    <figure><div class="lab"><b>Drawing only</b></div><a href="ganesh/B-zoom-fig.jpg"><img src="ganesh/B-zoom-fig.jpg" alt="Card top with only the drawing" loading="lazy"></a></figure>
+    <figure><div class="lab"><b>Mantra only</b></div><a href="ganesh/B-zoom-text.jpg"><img src="ganesh/B-zoom-text.jpg" alt="Card top with only Shri Ganeshaya Namah" loading="lazy"></a></figure>
+  </div>
+  <ul class="plain">
+    <li>The mantra is set in Tiro Devanagari Hindi, a serif that sits well with the card's Cormorant. Only its 17 letters are downloaded, a few KB.</li>
+    <li>Maroon for the mantra, gold for the drawing: the colours of the card's names and its "&amp;".</li>
+  </ul>
+</section>
+
+<section class="ask" aria-labelledby="h-ask">
+  <h2 id="h-ask">What I need from you</h2>
+  <ol class="plain">
+    <li><b>Where:</b> one of A, B, C or D. B can also be paired with one of the others, for example B on the card and D over the gate, if you'd like him on the first screen as well.</li>
+    <li><b>How on the card</b> (if B): drawing and mantra, drawing only, or mantra only.</li>
+    <li><b>The drawing:</b> this one, or a photo of the Ganesh from your printed card to trace.</li>
+  </ol>
+  <p>I'll then build it, check it on a phone and a computer, and save it as v31. Nothing is pushed until you say so.</p>
+</section>
+</main>
