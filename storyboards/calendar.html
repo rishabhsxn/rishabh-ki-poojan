@@ -1,0 +1,268 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Add to calendar, at the date</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Moving "Add to calendar" from the footer to the boat's date reveal.
+   Backgrounds are screenshots of the live page (website/index.html, v32) at 390 x 844 and 1440 x 900, with the date hidden.
+   The date and each option are then drawn on top in the page's own 400 x 700 coordinates, so they sit exactly where the page would put them.
+   No copy of the page is made per option. */
+:root{
+  --paper:#f5eee3; --card:#fffaf3; --ink:#2a1c18; --soft:#6c5a50; --line:#e4d5c1;
+  --accent:#7a1730; --pick:#c2185b; --pick-bg:#fbe2ec; --bezel:#1d1720;
+  --display:"Cormorant Garamond","Times New Roman",serif;
+  --body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#17121a; --card:#211a25; --ink:#f2e7d8; --soft:#b8a797; --line:#3b3040;
+  --accent:#f2a2b6; --pick:#ff86b4; --pick-bg:#3d1d2c; --bezel:#050306; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;font-size:1.02rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:clamp(40px,6vw,64px)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+h3{font-size:clamp(1.4rem,3vw,1.75rem);font-weight:600}
+p{margin:0;max-width:72ch}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--soft);font-size:1.06rem}
+header,section{display:flex;flex-direction:column;gap:16px}
+.tag{font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--pick);background:var(--pick-bg);border-radius:999px;padding:.25em .75em;white-space:nowrap}
+
+.opt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.6vw,26px);display:flex;flex-direction:column;gap:16px}
+.opt.rec{border:2px solid var(--pick)}
+.ohead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ohead b{font-family:var(--display);font-size:2rem;font-weight:600;color:var(--accent);line-height:1}
+
+/* a row of frames at equal height: each column's share is its picture's width / height */
+.shots{display:grid;grid-template-columns:.462fr 1.933fr 1.6fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+.shots.foot{grid-template-columns:.462fr .462fr 1.6fr}
+.shots.how{grid-template-columns:.462fr .462fr 1.933fr}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fr{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:#0a1226;line-height:0;cursor:zoom-in}
+.ph .fr{border-radius:14px;box-shadow:0 0 0 4px var(--bezel)}
+.fr svg,.fr img{display:block;width:100%;height:auto}
+figcaption{font-size:.78rem;color:var(--soft);letter-spacing:.02em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;font-size:.94rem}
+.facts h4{margin:0 0 2px;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.facts p{max-width:none}
+@media (max-width:760px){
+  .shots{grid-template-columns:.462fr 1.15fr}
+  .shots figure.dk{grid-column:1/-1}
+  .shots.foot{grid-template-columns:1fr 1fr}
+  .shots.how{grid-template-columns:1fr 1fr}
+  .facts{grid-template-columns:1fr}
+}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+ul.plain,ol.plain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;gap:12px}
+.cal2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,22px);align-items:start}
+.cal2 .notes{display:flex;flex-direction:column;gap:8px}
+.cal2 .notes b{font-family:var(--display);font-size:1.3rem;font-weight:600;color:var(--accent)}
+@media (max-width:760px){.cal2{grid-template-columns:1fr}}
+
+/* full-size view */
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(10,8,14,.86)}
+dialog .big{display:block;max-width:96vw;max-height:94vh;width:auto;height:94vh;border-radius:10px}
+dialog .big.wide{width:96vw;height:auto}
+</style>
+
+<main>
+<header>
+  <p class="eyebrow">Storyboard · Add to calendar · decided: closing text removed (v33), no calendar button anywhere</p>
+  <h1>Add to calendar, where the date appears</h1>
+  <p class="lede">Two changes. The closing text at the bottom of the page goes. The calendar button moves up to the morning lake, where the boat reveals the date in its wake. Below are four ways the button could sit with the date, each on a phone (390 × 844) and a computer (1440 × 900). The pictures are the live page with each option drawn in, in its exact place. Tap a picture to see it full size.</p>
+</header>
+
+<section aria-labelledby="h-foot">
+  <h2 id="h-foot">1 · The closing text goes</h2>
+  <p>"See you by the lake", R&amp;P, "29 · 01 · 2027" and the "Add to Google Calendar" button are removed. The night lake with its floating lamps stays as the last picture on the page, right after the travel cards.</p>
+  <div class="shots foot">
+    <figure class="ph"><button class="fr" type="button"><img src="calendar/foot-now-phone.jpg" alt="Phone, now: See you by the lake, R and P, the date and the Add to Google Calendar button above the night lake" loading="lazy"></button><figcaption>Now, phone</figcaption></figure>
+    <figure class="ph"><button class="fr" type="button"><img src="calendar/foot-after-phone.jpg" alt="Phone, after: the travel cards, then the night lake" loading="lazy"></button><figcaption>After, phone</figcaption></figure>
+    <figure class="dk"><button class="fr" type="button"><img src="calendar/foot-after-desk.jpg" alt="Computer, after: the travel cards, then the night lake" loading="lazy"></button><figcaption>After, computer</figcaption></figure>
+  </div>
+</section>
+
+<section aria-labelledby="h-where">
+  <h2 id="h-where">2 · The button, with the date</h2>
+  <p>In all four the button is part of the date, so the boat reveals it with the date, and it scales with the date on every screen. The words, the colours and the countdown are taken from the date as it is today.</p>
+
+  <article class="opt rec" aria-labelledby="o-c">
+    <div class="ohead"><b>C</b><h3 id="o-c">One button, the countdown as a line</h3><span class="tag">Recommended</span></div>
+    <p>The maroon pill becomes the button, "Add to calendar", with a small calendar icon. The countdown stays as a quiet spaced line above it, mirroring "Save the date" at the top.</p>
+    <div class="shots" data-opt="C"></div>
+    <div class="facts">
+      <div><h4>Reads as</h4><p>One clear thing to tap. It looks like "Open in Google Maps" further down: the same maroon pill with light letters.</p></div>
+      <div><h4>What changes</h4><p>The countdown loses its pill. The date block grows about 25 px at the bottom on a phone and still ends well above the boat's line.</p></div>
+      <div><h4>Why this one</h4><p>Only one pill under the date, so nothing competes with it. The button is the strongest thing below the date, which suits the one action a guest should take here.</p></div>
+    </div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-a">
+    <div class="ohead"><b>A</b><h3 id="o-a">Under the countdown</h3></div>
+    <p>The date stays exactly as it is now, countdown pill included. An outlined pill, "Add to calendar", sits under it.</p>
+    <div class="shots" data-opt="A"></div>
+    <div class="facts">
+      <div><h4>Reads as</h4><p>The countdown, then the action. The outline keeps it lighter than the countdown.</p></div>
+      <div><h4>What changes</h4><p>Nothing in the date moves. One new pill underneath.</p></div>
+      <div><h4>The catch</h4><p>Two pills stacked. The filled countdown looks more like a button than the real button does.</p></div>
+    </div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-b">
+    <div class="ohead"><b>B</b><h3 id="o-b">Beside the countdown</h3></div>
+    <p>The countdown pill and an outlined "Add to calendar" pill share one row under "Friday · Udaipur".</p>
+    <div class="shots" data-opt="B"></div>
+    <div class="facts">
+      <div><h4>Reads as</h4><p>Compact: the date block keeps its current height.</p></div>
+      <div><h4>What changes</h4><p>The countdown slides left to make room. Both pills are a little taller (23 instead of 21) so they match.</p></div>
+      <div><h4>The catch</h4><p>Side by side, they can read as two tabs or as a pair of choices. The row is about 305 px wide on this phone and still fits a 360 px screen.</p></div>
+    </div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-d">
+    <div class="ohead"><b>D</b><h3 id="o-d">A quiet link</h3></div>
+    <p>The date stays as it is now. Under it, "Add to your calendar" in italic, underlined, with the calendar icon, in the teal of "Friday · Udaipur".</p>
+    <div class="shots" data-opt="D"></div>
+    <div class="facts">
+      <div><h4>Reads as</h4><p>Part of the invitation's wording rather than a button. The most understated choice.</p></div>
+      <div><h4>What changes</h4><p>Nothing in the date moves. One line underneath.</p></div>
+      <div><h4>The catch</h4><p>Easy to miss on a phone, and it no longer looks like the site's other buttons.</p></div>
+    </div>
+  </article>
+</section>
+
+<section aria-labelledby="h-how">
+  <h2 id="h-how">How it appears</h2>
+  <p>The same for every option: the button is uncovered in the boat's wake with the date, and it can only be tapped once uncovered. It stays while the date is on screen, then rises with the lake as the rickshaw lane comes in.</p>
+  <div class="shots how">
+    <figure class="ph"><button class="fr" type="button" data-f="phone wake C"></button><figcaption>Boat crossing, phone (C)</figcaption></figure>
+    <figure class="ph"><button class="fr" type="button" data-f="phone lake C"></button><figcaption>Boat gone, phone (C)</figcaption></figure>
+    <figure><button class="fr" type="button" data-f="zoom lake C2"></button><figcaption>After 29 January the countdown goes and the button moves up (C)</figcaption></figure>
+  </div>
+  <div class="notes"><ul class="plain">
+    <li>On a phone the button is drawn about 27 px tall, like the date around it. The link itself will be 44 px tall (the extra is invisible), so it's easy to hit with a thumb.</li>
+    <li>It will be a real link laid over the drawing, not part of the picture, so it can be reached with the keyboard and is read out by screen readers.</li>
+    <li>With the footer button gone, this is the only calendar link on the page.</li>
+  </ul></div>
+</section>
+
+<section aria-labelledby="h-which">
+  <h2 id="h-which">Which calendar</h2>
+  <p>Today the button opens Google Calendar only. On an iPhone that opens Google Calendar in the browser, so a guest who uses Apple Calendar has to sign in to Google to save it. Since the button is moving anyway, it could offer both.</p>
+  <div class="cal2">
+    <div class="notes"><b>1 · Google only, as now</b><p>Tapping opens Google Calendar with the event filled in (28 and 29 January, Shakti Vilas, Debari, Udaipur). Nothing else changes.</p>
+      <figure><button class="fr" type="button" data-f="zoom lake C"></button><figcaption>The button (C)</figcaption></figure></div>
+    <div class="notes"><b>2 · Google, or Apple and Outlook</b><p>Tapping shows two choices in the button's place. "Apple · Outlook" opens a small calendar file, which iPhones, Macs and Outlook add in one tap. That file is one more item in the deploy.</p>
+      <figure><button class="fr" type="button" data-f="zoom lake C3"></button><figcaption>After a tap (with C)</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="ask" aria-labelledby="h-ask">
+  <h2 id="h-ask">What I need from you</h2>
+  <ol class="plain">
+    <li>Which button: <b>C</b>, A, B or D?</li>
+    <li>Which calendars: Google only (1), or Google plus Apple and Outlook (2)?</li>
+    <li>Confirm the whole closing text goes, and the night lake stays as the end of the page.</li>
+  </ol>
+</section>
+</main>
+
+<dialog id="big" aria-label="Full size"></dialog>
+
+<script>
+(async function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  /* where the page's 400 x 700 drawing sits in each screenshot (it is centred and scaled to fit, as on the page) */
+  const PH = [0, -82.82, 400, 865.64], DK = [-360, 0, 1120, 700];
+  const VIEW = {
+    phone: { box: PH, img: PH, ph: true, label: 'Phone' },
+    desk: { box: DK, img: DK, label: 'Computer' },
+    zoom: { box: [26, 446, 348, 180], img: PH, label: 'Close-up, phone' },
+  };
+  const BOAT = 282.67;   /* where the boat was in wake-phone.jpg; the date shows only behind it (x < boat - 62) */
+
+  const d = new Date(); d.setHours(0, 0, 0, 0);
+  const left = Math.round((new Date(2027, 0, 29) - d) / 864e5);
+  const COUNT = left > 1 ? left + ' DAYS TO GO' : left === 1 ? '1 DAY TO GO' : left === 0 ? 'TODAY' : '';
+
+  await document.fonts.load('600 39px "Cormorant Garamond"'); await document.fonts.load('500 9px "Cormorant Garamond"');
+  await document.fonts.load('italic 15px "Cormorant Garamond"'); await document.fonts.load('400 10px "Cormorant Garamond"');
+  await document.fonts.ready;
+
+  /* text widths, measured in the page's units */
+  const ms = document.createElementNS(NS, 'svg'); ms.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden'); document.body.append(ms);
+  const SER = '"Cormorant Garamond",serif';
+  const ST = {
+    count: { 'font-size': 9, 'font-weight': 500, 'letter-spacing': 3 },                 /* the countdown pill, as live */
+    btn: { 'font-size': 10.5, 'font-weight': 600, 'letter-spacing': 2.6 },             /* the new button */
+    small: { 'font-size': 9.5, 'font-weight': 600, 'letter-spacing': 2.2 },            /* the two choices */
+    line: { 'font-size': 9.5, 'font-weight': 600, 'letter-spacing': 3.6 },             /* C's countdown line */
+    link: { 'font-size': 15, 'font-style': 'italic' },
+  };
+  const attrs = st => Object.entries(st).map(([k, v]) => `${k}="${v}"`).join(' ') + ` font-family='${SER}'`;
+  function tw(s, st) { const t = document.createElementNS(NS, 'text'); t.textContent = s; for (const k in st) t.setAttribute(k, st[k]); t.setAttribute('font-family', SER); ms.append(t); const w = t.getComputedTextLength() - (st['letter-spacing'] || 0); t.remove(); return w; }
+
+  const MAR = '#7a1730', TEAL = '#12454f', CREAM = '#fdf4e6';
+  const icon = (x, y, c) => `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)})" fill="none" stroke="${c}" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="1.6" width="10.4" height="9.4" rx="1.8"/><path d="M0 4.9H10.4M3.1 0V3M7.3 0V3M5.2 6.3v3.4M3.5 8h3.4"/></g>`;
+  /* a pill: measure first (w), then draw at its left edge */
+  function pill(label, st, { h, solid, ico = true, padX = 14 }) {
+    const tl = tw(label, st), inner = (ico ? 16.4 : 0) + tl, w = inner + 2 * padX;
+    return { w, draw(x, y) {
+      const fill = solid ? MAR : CREAM, ink = solid ? CREAM : MAR, mid = y + h / 2;
+      return `<rect x="${x.toFixed(2)}" y="${y}" width="${w.toFixed(2)}" height="${h}" rx="${h / 2}" fill="${fill}" ${solid ? '' : `fill-opacity=".6" stroke="${MAR}" stroke-width="1.1"`}/>` +
+        (ico ? icon(x + padX, mid - 5.7, ink) : '') +
+        `<text x="${(x + padX + (ico ? 16.4 : 0)).toFixed(2)}" y="${(mid + st['font-size'] * .33).toFixed(2)}" fill="${ink}" ${attrs(st)}>${label}</text>`;
+    } };
+  }
+  const centre = (p, y) => p.draw(200 - p.w / 2, y);
+  function row(ps, y, gap = 8) { const tot = ps.reduce((a, p) => a + p.w, 0) + gap * (ps.length - 1); let x = 200 - tot / 2; return ps.map(p => { const s = p.draw(x, y); x += p.w + gap; return s; }).join(''); }
+
+  /* the date as live (all of it is set in Cormorant on the page) */
+  const HEAD = `<text x="200" y="468" text-anchor="middle" font-size="10" letter-spacing="4.5" fill="${TEAL}" font-family='${SER}'>SAVE THE DATE</text><text x="200" y="510" text-anchor="middle" font-size="39" font-weight="600" fill="${MAR}" font-family='${SER}'>29 January 2027</text><text x="200" y="536" text-anchor="middle" font-size="15" font-style="italic" fill="${TEAL}" font-family='${SER}'>Friday · Udaipur</text>`;
+  const LIVEPILL = c => c ? `<rect x="${200 - (c.length * 4.1 + 16)}" y="551" width="${c.length * 8.2 + 32}" height="21" rx="10.5" fill="${MAR}"/><text x="200" y="565.3" text-anchor="middle" fill="${CREAM}" ${attrs(ST.count)}>${c}</text>` : '';
+  const ADD = 'ADD TO CALENDAR';
+
+  const OPT = {
+    A: c => HEAD + LIVEPILL(c) + centre(pill(ADD, ST.btn, { h: 26 }), c ? 582 : 551),
+    B: c => HEAD + (c ? row([pill(c, ST.count, { h: 23, solid: true, ico: false, padX: 15 }), pill(ADD, ST.btn, { h: 23 })], 550) : centre(pill(ADD, ST.btn, { h: 23 }), 550)),
+    C: c => HEAD + (c ? `<text x="${(200 + 1.8).toFixed(1)}" y="559" text-anchor="middle" fill="${TEAL}" ${attrs(ST.line)}>${c}</text>` : '') + centre(pill(ADD, ST.btn, { h: 29, solid: true }), c ? 569 : 552),
+    C2: () => OPT.C(''),
+    C3: c => HEAD + (c ? `<text x="201.8" y="559" text-anchor="middle" fill="${TEAL}" ${attrs(ST.line)}>${c}</text>` : '') + row([pill('GOOGLE', ST.small, { h: 27, solid: true, padX: 12 }), pill('APPLE · OUTLOOK', ST.small, { h: 27, solid: true, padX: 12 })], 570, 7),
+    D: c => { const s = 'Add to your calendar', tl = tw(s, ST.link), x0 = 200 - (tl + 16) / 2, y = c ? 597 : 566;
+      return HEAD + LIVEPILL(c) + icon(x0, y - 10.2, TEAL) + `<text x="${(x0 + 16).toFixed(2)}" y="${y}" fill="${TEAL}" ${attrs(ST.link)}>${s}</text><rect x="${(x0 + 16).toFixed(2)}" y="${y + 3.2}" width="${tl.toFixed(2)}" height=".8" fill="${TEAL}" opacity=".7"/>`; },
+  };
+
+  let uid = 0;
+  function frame(view, bg, opt) {
+    const v = VIEW[view], [ix, iy, iw, ih] = v.img, wake = bg === 'wake', id = 'w' + uid++;
+    const img = `calendar/${bg}-${view === 'desk' ? 'desk' : 'phone'}.jpg`;
+    const clip = wake ? `<clipPath id="${id}"><rect x="-1000" y="-1000" width="${1000 + BOAT - 62}" height="3000"/></clipPath>` : '';
+    const name = { A: 'option A', B: 'option B', C: 'option C', C2: 'option C after the wedding date', C3: 'option C with two calendar choices', D: 'option D' }[opt];
+    return `<svg viewBox="${v.box.join(' ')}" role="img" aria-label="${v.label}: the date on the morning lake with ${name}">${clip}<image href="${img}" x="${ix}" y="${iy}" width="${iw}" height="${ih}" preserveAspectRatio="none"/><g${wake ? ` clip-path="url(#${id})"` : ''}>${OPT[opt](opt === 'C2' ? '' : COUNT)}</g></svg>`;
+  }
+
+  document.querySelectorAll('.shots[data-opt]').forEach(el => {
+    const o = el.dataset.opt;
+    el.innerHTML = ['phone', 'zoom', 'desk'].map(v => `<figure class="${v === 'phone' ? 'ph' : v === 'desk' ? 'dk' : ''}"><button class="fr" type="button">${frame(v, 'lake', o)}</button><figcaption>${VIEW[v].label}</figcaption></figure>`).join('');
+  });
+  document.querySelectorAll('[data-f]').forEach(el => { const [v, bg, o] = el.dataset.f.split(' '); el.innerHTML = frame(v, bg, o); });
+
+  /* full size */
+  const dlg = document.getElementById('big');
+  document.addEventListener('click', e => {
+    if (e.target.closest('dialog')) { dlg.close(); return; }
+    const b = e.target.closest('.fr'); if (!b) return;
+    const n = b.firstElementChild.cloneNode(true); n.classList.add('big');
+    const r = b.getBoundingClientRect(); if (r.width / r.height > innerWidth / innerHeight) n.classList.add('wide');
+    if (n.tagName === 'IMG') n.loading = 'eager';
+    dlg.replaceChildren(n); dlg.showModal();
+  });
+})();
+</script>
