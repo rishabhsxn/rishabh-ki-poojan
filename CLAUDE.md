@@ -1,7 +1,7 @@
 # Rishabh & Poojan wedding site
 
 - The live page is `website/index.html`, one self-contained file. Pushing to `main` deploys it to GitHub Pages through `.github/workflows/deploy.yml`, which publishes only `index.html`, `media/vaaroon-clip.mp3` and `website/photos/` (the `.webp` files and `photos.js`).
-- After each design change, a full copy of the page goes in `website/versions/vNN-short-name/index.html`, with a row added to `website/versions/README.md`. In the copy, point the song at `../../media/vaaroon-clip.mp3` and set `PHOTOS_BASE` to `'../../photos/'`.
+- Only when the user asks for one: a full copy of the page goes in `website/versions/vNN-short-name/index.html`, with a row added to `website/versions/README.md`. In the copy, point the song at `../../media/vaaroon-clip.mp3` and set `PHOTOS_BASE` to `'../../photos/'`. Don't make one after every design change.
 - Storyboards for proposed changes live in `storyboards/`. The user picks options from a storyboard before anything is built, and pushes changes together once they are final.
 
 ## Photos: adding, replacing or reordering
