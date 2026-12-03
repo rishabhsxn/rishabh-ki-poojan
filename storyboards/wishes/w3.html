@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishes · W3 Flowing rows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* W3 · Flowing rows. Wishes drift sideways in two rows on a phone and three on a computer, each row the other way.
+   Touching a row stops it and lets you drag it; tapping a wish opens it whole. Writing and "Read all" open a sheet. */
+.rows{display:flex;flex-direction:column;gap:16px;margin:26px -18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.row{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;padding:6px 0}
+.row.drag{cursor:grabbing}
+.trk{display:flex;gap:14px;width:max-content;will-change:transform}
+.rc{flex:none;display:flex;flex-direction:column;width:266px;height:160px;padding:16px 18px 13px;border:0;border-radius:14px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer;position:relative;transition:box-shadow .4s}
+body.day .rc{box-shadow:0 14px 28px -20px rgba(122,23,48,.55),0 0 0 1px rgba(122,23,48,.07)}
+.rc::before{content:"\201C";position:absolute;right:14px;top:-6px;font-family:var(--display);font-size:3.6rem;line-height:1;color:rgba(201,162,74,.55)}
+.rc .m{margin:0;font-family:var(--display);font-style:italic;font-size:1.1rem;line-height:1.34;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;padding-right:12px}
+.rc .n{margin:auto 0 0;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#7a1730;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc .n b{font-weight:500}
+.rc .n time{margin-left:.6em;letter-spacing:.04em;text-transform:none;color:#9a8070}
+.rc.glow{box-shadow:0 0 0 3px #f2b04a,0 0 34px 4px rgba(242,176,74,.55)}
+/* a few wishes, or less motion: the rows stand still and scroll sideways by hand */
+.rows.still .row{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:auto;touch-action:auto}
+.rows.still .row::-webkit-scrollbar{display:none}
+.rows.still .trk{padding:0 calc(18px + 4%);margin:0 auto}
+.rows.still .rc{scroll-snap-align:center}
+.rows .wempty{color:var(--on);opacity:.85;padding:10px 24px 0}
+.rhint{margin:14px 0 0;font-size:.74rem;letter-spacing:.06em;color:var(--on);opacity:.6}
+.rhint .fine{display:none}
+@media (hover:hover) and (pointer:fine){.rhint .fine{display:inline}.rhint .coarse{display:none}}
+.racts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+@media (min-width:760px){
+  .rows{gap:20px;margin:34px calc(50% - 50vw) 0}
+  .rc{width:330px;height:168px;padding:20px 22px 15px}
+  .rc .m{font-size:1.16rem}
+}
+</style>
+</head>
+<body>
+<section class="wsec" id="wishes" aria-labelledby="wt">
+  <p class="web">Wishes &amp; blessings</p>
+  <h2 class="wtt" id="wt">Leave us a note</h2>
+  <span class="wdv" aria-hidden="true"></span>
+  <p class="wct" id="ct"></p>
+  <div class="rows" id="rows"></div>
+  <p class="rhint" id="hint"><span class="coarse">Touch to stop · tap a wish to read it all</span><span class="fine">Point to stop · click a wish to read it all</span></p>
+  <div class="racts"><button class="wbtn" id="write" type="button"></button><button class="wbtn ghost" id="all" type="button"></button></div>
+</section>
+<script src="common.js"></script>
+<script>
+(function () {
+  const sec = document.getElementById('wishes'), rowsEl = document.getElementById('rows'), ct = document.getElementById('ct'), hint = document.getElementById('hint');
+  const allB = document.getElementById('all'), writeB = document.getElementById('write');
+  W.frame(sec);
+  const MOVE = 8, CAP = 60;            /* below 8 wishes the rows stand still; the rows hold the newest 60, "Read all" has the rest */
+  const SPEED = [20, 16, 23];          /* px a second */
+  let R = [], still = false, last = 0, raf = 0;
+
+  const card = (w, glow) => {
+    const b = W.el('button', 'rc' + (glow ? ' glow' : '')); b.type = 'button'; b.dataset.id = w.id;
+    b.setAttribute('aria-label', 'Wish from ' + w.name + '. Open to read it all.');
+    W.el('p', 'm', b, w.msg);
+    const n = W.el('p', 'n', b); W.el('b', null, n, w.name); W.el('time', null, n, W.ago(w.t));
+    return b;
+  };
+  /* fill a row with its wishes, repeated until it is wider than the screen twice over, so the loop never shows a gap */
+  const fill = (r, glowId) => {
+    r.trk.replaceChildren();
+    r.items.forEach(w => r.trk.append(card(w, w.id === glowId)));
+    if (still) { r.set = 0; return; }
+    r.set = r.trk.scrollWidth + 14;
+    const need = r.set + rowsEl.clientWidth;
+    let k = 0; while (r.trk.scrollWidth < need && k++ < 40) r.items.forEach(w => { const c = card(w, w.id === glowId); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); r.trk.append(c); });
+  };
+  const build = () => {
+    const n = W.list.length, rows = n < MOVE ? 1 : W.phone() || n < 24 ? 2 : 3;
+    still = W.reduce || n < MOVE;
+    rowsEl.classList.toggle('still', still); rowsEl.replaceChildren(); hint.hidden = still || !n;
+    if (!n) { W.el('p', 'wempty', rowsEl, 'No wishes yet. Yours could be the first.'); R = []; return labels(); }
+    R = Array.from({ length: rows }, (_, i) => ({ items: [], dir: i % 2 ? 1 : -1, sp: SPEED[i], off: 0, hold: 0, hover: false }));
+    W.list.slice(0, CAP).forEach((w, i) => R[i % rows].items.push(w));
+    R.forEach((r, i) => {
+      r.el = W.el('div', 'row', rowsEl); r.trk = W.el('div', 'trk', r.el); fill(r);
+      r.off = r.set ? -((i * 137) % r.set) : 0;
+      if (!still) wire(r);
+    });
+    labels(); draw(0);
+  };
+  const labels = () => {
+    const n = W.list.length;
+    ct.textContent = W.count(n);
+    writeB.innerHTML = W.PEN + '<span>Write a wish</span>';
+    allB.textContent = 'Read all ' + n.toLocaleString('en-IN'); allB.hidden = n < 2;
+  };
+  const draw = dt => R.forEach(r => {
+    if (!r.set) return;
+    const t = performance.now();
+    if (!r.drag && !r.hover && t > r.hold) r.off += r.dir * r.sp * dt;
+    r.off = ((r.off % r.set) - r.set) % r.set;          /* keep it in (-set, 0] */
+    r.trk.style.transform = `translate3d(${r.off.toFixed(2)}px,0,0)`;
+  });
+  const loop = t => { const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t; draw(dt); raf = requestAnimationFrame(loop); };
+  const run = on => { cancelAnimationFrame(raf); last = 0; if (on && !still) raf = requestAnimationFrame(loop); };
+
+  /* touch, drag, hover, trackpad; a tap with no drag opens the wish */
+  function wire(r) {
+    let x0 = 0, o0 = 0, id = null, moved = false;
+    r.el.addEventListener('pointerdown', e => { if (e.button) return; id = e.pointerId; x0 = e.clientX; o0 = r.off; moved = false; r.drag = true; });
+    r.el.addEventListener('pointermove', e => {
+      if (e.pointerId !== id) return;
+      const dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 6) { moved = true; r.el.setPointerCapture(id); r.el.classList.add('drag'); }
+      if (moved) r.off = o0 + dx;
+    });
+    const end = e => {
+      if (e.pointerId !== id) return; id = null; r.drag = false; r.el.classList.remove('drag');
+      r.hold = performance.now() + (e.pointerType === 'mouse' ? 0 : 2500);
+      if (!moved && e.type === 'pointerup') { const c = e.target.closest('.rc'); const w = c && W.list.find(x => x.id === c.dataset.id); if (w) W.readOne(w); }
+    };
+    r.el.addEventListener('pointerup', end); r.el.addEventListener('pointercancel', end);
+    r.el.addEventListener('click', e => e.preventDefault());
+    r.el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const c = e.target.closest('.rc'); const w = c && W.list.find(x => x.id === c.dataset.id); if (w) { e.preventDefault(); W.readOne(w); } } });
+    r.el.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) r.hover = true; }); r.el.addEventListener('focusout', () => { r.hover = false; });
+    r.el.addEventListener('mouseenter', () => { r.hover = true; }); r.el.addEventListener('mouseleave', () => { r.hover = false; });
+    r.el.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); r.off -= e.deltaX; r.hold = performance.now() + 1500; } }, { passive: false });
+  }
+  /* in a still row a tap is a click */
+  rowsEl.addEventListener('click', e => { if (!still) return; const c = e.target.closest('.rc'); const w = c && W.list.find(x => x.id === c.dataset.id); if (w) W.readOne(w); });
+
+  writeB.addEventListener('click', () => W.write({ label: 'Send wishes' }));
+  allB.addEventListener('click', () => W.readAll());
+
+  /* a new wish goes to the front of the first row, where you can see it; yours stops that row for a few seconds */
+  W.on((w, mine) => {
+    const n = W.list.length;
+    if (still || !R.length || (n >= 24 && R.length === 2 && !W.phone())) { build(); run(W.visible); const c = rowsEl.querySelector(`[data-id="${w.id}"]`); if (c) { c.classList.add('glow'); setTimeout(() => c.classList.remove('glow'), 5000); } return; }
+    const r = R[0]; r.items.unshift(w); if (r.items.length > CAP) r.items.pop();
+    fill(r, w.id); r.off = -r.set + 28;
+    if (mine) r.hold = performance.now() + 5000;
+    setTimeout(() => r.trk.querySelectorAll('.glow').forEach(c => c.classList.remove('glow')), 5000);
+    labels(); draw(0);
+  });
+
+  let wasPhone = W.phone();
+  addEventListener('resize', () => { if (W.phone() !== wasPhone) { wasPhone = W.phone(); build(); run(W.visible); } });
+  W.onVis.push(on => run(on));
+  document.addEventListener('visibilitychange', () => run(!document.hidden && W.visible));
+  build(); run(true);
+  if (document.fonts) document.fonts.ready.then(() => { build(); run(W.visible); });
+})();
+</script>
+</body>
+</html>

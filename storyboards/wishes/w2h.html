@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishes · W2 sideways</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* W2 sideways, for the pictures in storyboards/wishes-sideways.html. ?v=a: two rows of notes. ?v=b: one row hanging from a marigold string.
+   The notes move sideways (swipe, trackpad, the ‹ › buttons on a computer); more are added as you near the end. */
+.nwrap{margin:22px auto 0}
+.nwrite{max-width:560px;margin:0 auto 26px;border-radius:14px}
+.nopen{display:flex;align-items:center;justify-content:center;gap:.7em;width:100%;padding:1.05em 1.2em;border:1.5px dashed var(--line);border-radius:14px;background:none;color:var(--on);font-size:.78rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.nopen svg{width:18px;height:18px}
+.nopen .lg{display:none}
+@media (min-width:600px){.nopen .lg{display:inline}}
+.note{position:relative;padding:20px 14px 12px;border-radius:3px 3px 6px 6px;background:var(--c);color:var(--ink);text-align:left;transform:rotate(var(--r));box-shadow:0 12px 22px -14px rgba(0,0,0,.6),0 1px 0 rgba(0,0,0,.04)}
+.note::before{content:"";position:absolute;left:50%;top:-10px;width:22px;height:22px;margin-left:-11px;background:var(--pin) center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.note .m{margin:0;font-family:var(--display);font-style:italic;font-size:1.04rem;line-height:1.36;overflow-wrap:anywhere;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines,7);overflow:hidden}
+.note .rm{display:none;border:0;background:none;padding:2px 0 0;color:#7a1730;font-size:.72rem;letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.note.long .rm{display:inline-block}
+.note .n{margin:.35em 0 0;font-family:var(--script);font-size:1.42rem;line-height:1.15;color:#7a1730;text-align:right;overflow-wrap:anywhere}
+.note time{display:block;text-align:right;font-size:.66rem;color:#8a7262;letter-spacing:.04em}
+
+/* the strip: runs edge to edge and scrolls sideways */
+.hbox{position:relative;margin:0 -18px}
+.hstrip{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding:0 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+.hstrip::-webkit-scrollbar{display:none}
+.htrk{display:flex;gap:14px;width:max-content;padding:16px 18px 26px;align-items:flex-start}
+.hcol{flex:none;width:162px;display:flex;flex-direction:column;gap:22px;scroll-snap-align:start}
+.harr{position:absolute;top:50%;z-index:3;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1px solid rgba(240,217,160,.55);background:rgba(14,22,52,.78);color:#f0d9a0;display:none;place-items:center;cursor:pointer;padding:0;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.harr svg{width:18px;height:18px}
+.harr.prev{left:22px}.harr.next{right:22px}
+.harr[disabled]{opacity:.3;cursor:default}
+.hfoot{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px;font-size:.72rem;letter-spacing:.06em;color:var(--on);opacity:.75}
+.htrack{position:relative;width:120px;height:2px;border-radius:2px;background:rgba(240,217,160,.25)}
+.htrack i{position:absolute;top:-1px;height:4px;border-radius:2px;background:#c9a24a;left:0;width:20%}
+.hfoot .fine{display:none}
+@media (hover:hover) and (pointer:fine){.hfoot .fine{display:inline}.hfoot .coarse{display:none}}
+
+/* B: one row hanging from a marigold string, each note on a wooden peg */
+.b .htrk{gap:18px;padding-top:30px;position:relative}
+.b .htrk::before{content:"";position:absolute;left:0;right:0;top:14px;height:14px;
+  background:radial-gradient(circle at 7px 7px,#f2a900 6px,transparent 6.5px) 0 0/28px 14px repeat-x,radial-gradient(circle at 21px 7px,#f08a2e 6px,transparent 6.5px) 0 0/28px 14px repeat-x,linear-gradient(#6f8f3f,#6f8f3f) 0 6px/100% 2px no-repeat}
+.b .note{flex:none;width:76vw;max-width:300px;scroll-snap-align:center;transform-origin:50% -14px;margin-top:14px}
+.b .note::before{width:12px;height:26px;margin-left:-6px;top:-20px;border-radius:3px;background:linear-gradient(90deg,#b98552,#a0703c 45%,#8a5d30 55%,#a0703c);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.b .note .m{font-size:1.12rem;--lines:9}
+
+@media (min-width:760px){
+  .hbox{margin:0 calc(50% - 50vw)}
+  .htrk{padding:20px max(60px,calc(50vw - 640px)) 30px;gap:22px}
+  .hstrip{scroll-padding:0 max(60px,calc(50vw - 640px))}
+  .hcol{width:250px;gap:26px}
+  .note{padding:24px 18px 14px}
+  .note .m{font-size:1.12rem;--lines:8}
+  .harr{display:grid}
+  .b .note{width:290px}
+}
+</style>
+</head>
+<body>
+<section class="wsec" id="wishes" aria-labelledby="wt">
+  <p class="web">Wishes &amp; blessings</p>
+  <h2 class="wtt" id="wt">Leave us a note</h2>
+  <span class="wdv" aria-hidden="true"></span>
+  <p class="wct" id="ct"></p>
+  <div class="nwrap">
+    <div class="nwrite"><button class="nopen" type="button"></button></div>
+    <div class="hbox" id="box">
+      <button class="harr prev" id="prev" type="button" aria-label="Newer notes"></button>
+      <div class="hstrip" id="strip" tabindex="0" aria-label="Wishes, newest first. Scroll sideways for more."><div class="htrk" id="trk"></div></div>
+      <button class="harr next" id="next" type="button" aria-label="Older notes"></button>
+    </div>
+    <div class="hfoot"><span class="htrack" aria-hidden="true"><i id="mk"></i></span><span class="coarse">Swipe for more</span><span class="fine">Scroll sideways or use ‹ ›</span></div>
+  </div>
+</section>
+<script src="common.js"></script>
+<script>
+(function () {
+  const Q = new URLSearchParams(location.search), V = Q.get('v') === 'b' ? 'b' : 'a';
+  const sec = document.getElementById('wishes'), strip = document.getElementById('strip'), trk = document.getElementById('trk'), mk = document.getElementById('mk');
+  document.getElementById('box').classList.add(V);
+  W.frame(sec);
+  document.querySelector('.nopen').innerHTML = W.PEN + '<span>Write a note<span class="lg"> for Rishabh &amp; Poojan</span></span>';
+  document.getElementById('ct').textContent = W.count(W.list.length);
+  document.getElementById('prev').innerHTML = W.LEFT; document.getElementById('next').innerHTML = W.RIGHT;
+  let pin = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 24 24">';
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; pin += `<circle cx="${(Math.cos(a) * 6.4).toFixed(2)}" cy="${(Math.sin(a) * 6.4).toFixed(2)}" r="4.4" fill="${i % 2 ? '#f2a900' : '#f08a2e'}"/>`; }
+  pin += '<circle r="4.6" fill="#f7b928"/><circle r="2.4" fill="#d9760f"/></svg>';
+  document.documentElement.style.setProperty('--pin', `url("data:image/svg+xml,${encodeURIComponent(pin)}")`);
+  const COL = ['#fff6e6', '#fde3b0', '#f8d6df', '#d8ece7', '#fdeccf'], ROT = V === 'b' ? [-2.2, 1.8, -1.2, 2.4, -1.7, 1.1] : [-1.6, 1.2, -.7, 1.6, -1.1, .6, -1.9, 1];
+  const hash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+  const note = w => {
+    const h = hash(w.id + w.name), n = W.el('article', 'note'); n.style.setProperty('--c', COL[h % COL.length]); n.style.setProperty('--r', ROT[(h >> 3) % ROT.length] + 'deg');
+    W.el('p', 'm', n, w.msg); const rm = W.el('button', 'rm', n, 'Read more'); rm.type = 'button'; rm.addEventListener('click', () => W.readOne(w));
+    W.el('p', 'n', n, w.name); W.el('time', null, n, W.ago(w.t));
+    return n;
+  };
+  /* add notes in batches as the strip nears its end */
+  let shown = 0, col = null;
+  const more = () => {
+    const to = Math.min(W.list.length, shown + 24);
+    for (; shown < to; shown++) {
+      const n = note(W.list[shown]);
+      if (V === 'a') { if (shown % 2 === 0) col = W.el('div', 'hcol', trk); col.append(n); } else trk.append(n);
+      const m = n.querySelector('.m'); n.classList.toggle('long', m.scrollHeight > m.clientHeight + 2);
+    }
+  };
+  const step = () => strip.clientWidth * .8;
+  document.getElementById('prev').addEventListener('click', () => strip.scrollBy({ left: -step(), behavior: 'smooth' }));
+  document.getElementById('next').addEventListener('click', () => strip.scrollBy({ left: step(), behavior: 'smooth' }));
+  const upd = () => {
+    const max = strip.scrollWidth - strip.clientWidth, x = strip.scrollLeft;
+    if (max - x < strip.clientWidth * 1.5 && shown < W.list.length) more();
+    const frac = W.list.length ? shown / W.list.length : 1, view = Math.max(.12, strip.clientWidth / strip.scrollWidth * frac);
+    mk.style.width = (view * 100) + '%'; mk.style.left = ((max > 0 ? x / max : 0) * frac * (1 - view) * 100) + '%';
+    document.getElementById('prev').disabled = x < 4; document.getElementById('next').disabled = x > max - 4 && shown >= W.list.length;
+  };
+  strip.addEventListener('scroll', upd, { passive: true });
+  more(); upd();
+  if (Q.has('x')) { const go = () => { strip.scrollLeft = +Q.get('x'); upd(); }; go(); if (document.fonts) document.fonts.ready.then(go); }
+})();
+</script>
+</body>
+</html>

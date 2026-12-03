@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishes · W1 Guestbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* W1 · Guestbook. The form, then one page of wishes that scrolls inside its own frame, newest first.
+   On a computer the form sits on the left and stays put while the page of wishes scrolls on the right. */
+.gwrap{display:flex;flex-direction:column;gap:30px;max-width:520px;margin:20px auto 0;text-align:left}
+.gform{background:var(--card);color:var(--ink);border-radius:16px;padding:22px 20px 20px}
+.gintro{margin:0 0 16px;font-family:var(--display);font-style:italic;font-size:1.15rem;line-height:1.4;color:var(--soft)}
+.gbook .wct{text-align:center;margin-bottom:12px}
+.gpage{position:relative;background:var(--card);border-radius:16px}
+body.day .gform,body.day .gpage{box-shadow:0 18px 40px -26px rgba(122,23,48,.55);border:1px solid #f0dcc4}
+/* a printed card's double line round the page */
+.gpage::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,162,74,.6);border-radius:11px;pointer-events:none;z-index:2}
+.gscr{max-height:min(62vh,540px);overflow-y:auto;overflow-anchor:none;padding:8px 22px 14px;scrollbar-width:thin;scrollbar-color:rgba(201,162,74,.7) transparent;
+  -webkit-mask-image:linear-gradient(transparent,#000 26px,#000 calc(100% - 52px),transparent);mask-image:linear-gradient(transparent,#000 26px,#000 calc(100% - 52px),transparent)}
+.gscr.top{-webkit-mask-image:linear-gradient(#000,#000 calc(100% - 52px),transparent);mask-image:linear-gradient(#000,#000 calc(100% - 52px),transparent)}
+.gscr.top.bot,.gscr.short{-webkit-mask-image:none;mask-image:none}
+.gscr.bot:not(.top){-webkit-mask-image:linear-gradient(transparent,#000 26px);mask-image:linear-gradient(transparent,#000 26px)}
+.gscr::-webkit-scrollbar{width:6px}
+.gscr::-webkit-scrollbar-thumb{background:rgba(201,162,74,.6);border-radius:3px}
+.gup{position:absolute;left:50%;top:14px;z-index:3;transform:translate(-50%,-6px);border:0;border-radius:999px;padding:.55em 1.1em;background:#7a1730;color:#fff;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 8px 18px -8px rgba(60,10,20,.6)}
+.gup.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+@media (min-width:900px){
+  .gwrap{display:grid;grid-template-columns:380px minmax(0,1fr);gap:44px;max-width:1080px;align-items:start;margin-top:26px}
+  .gform{position:sticky;top:40px;padding:26px 24px 24px}
+  .gscr{max-height:min(66vh,600px);padding:10px 40px 16px}
+  .gbook .wct{text-align:left;padding-left:4px}
+}
+</style>
+</head>
+<body>
+<section class="wsec" id="wishes" aria-labelledby="wt">
+  <p class="web">Wishes &amp; blessings</p>
+  <h2 class="wtt" id="wt">Leave us a note</h2>
+  <span class="wdv" aria-hidden="true"></span>
+  <div class="gwrap">
+    <div class="gform paper" id="fbox"><p class="gintro">A few words for us, a blessing, a memory. Everyone who opens this page can read them.</p></div>
+    <div class="gbook">
+      <p class="wct" id="ct"></p>
+      <div class="gpage"><div class="gscr" id="scr" tabindex="0" aria-label="Wishes, newest first"><div id="box"></div></div><button class="gup" id="up" type="button">↑ Newest</button></div>
+    </div>
+  </div>
+</section>
+<script src="common.js"></script>
+<script>
+(function () {
+  const sec = document.getElementById('wishes'), scr = document.getElementById('scr'), box = document.getElementById('box'), up = document.getElementById('up'), ct = document.getElementById('ct');
+  W.frame(sec);
+  const count = () => { ct.textContent = W.count(W.list.length); if (W.list.length > 1) W.el('span', null, ct, ' · newest first'); };
+  const L = W.feed(box, { scroller: scr, empty: 'The first page is waiting. Your wish could be the first.' });
+  let unseen = 0;
+  const edges = () => {
+    const t = scr.scrollTop;
+    scr.classList.toggle('top', t < 4); scr.classList.toggle('bot', t + scr.clientHeight >= scr.scrollHeight - 4);
+    scr.classList.toggle('short', scr.scrollHeight <= scr.clientHeight + 2);
+    if (t < 40) unseen = 0;
+    up.classList.toggle('on', t > 420 || unseen > 0);
+    up.textContent = unseen ? '↑ ' + unseen + (unseen === 1 ? ' new wish' : ' new wishes') : '↑ Newest';
+  };
+  scr.addEventListener('scroll', edges, { passive: true });
+  up.addEventListener('click', () => scr.scrollTo({ top: 0, behavior: W.reduce ? 'auto' : 'smooth' }));
+  document.getElementById('fbox').append(W.form({ label: 'Send wishes' }));
+  /* yours: the page goes back to the top to show it. Someone else's: shown at once if you are at the top, otherwise counted on the button */
+  W.on((w, mine) => {
+    const atTop = scr.scrollTop < 40, h = scr.scrollHeight;
+    if (mine && !atTop) scr.scrollTo({ top: 0, behavior: 'auto' });
+    L.add(w);
+    if (!mine && !atTop) { unseen++; scr.scrollTop += scr.scrollHeight - h; }   /* keep what you are reading where it is */
+    count(); edges();
+  });
+  count(); edges(); new ResizeObserver(edges).observe(box);
+})();
+</script>
+</body>
+</html>

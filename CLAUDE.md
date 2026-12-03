@@ -3,6 +3,7 @@
 - The live page is `website/index.html`, one self-contained file. Pushing to `main` deploys it to GitHub Pages through `.github/workflows/deploy.yml`, which publishes only `index.html`, `media/vaaroon-clip.mp3` and `website/photos/` (the `.webp` files and `photos.js`).
 - Only when the user asks for one: a full copy of the page goes in `website/versions/vNN-short-name/index.html`, with a row added to `website/versions/README.md`. In the copy, point the song at `../../media/vaaroon-clip.mp3` and set `PHOTOS_BASE` to `'../../photos/'`. Don't make one after every design change.
 - Storyboards for proposed changes live in `storyboards/`. The user picks options from a storyboard before anything is built, and pushes changes together once they are final.
+- Make storyboards from still pictures, as in `calendar.html` and `ganesh-garland.html`: screenshots of the live page with each option drawn in, or drawn sketches, for a phone and a computer. Don't build working previews (live iframes or interactive mock-ups, as in `wishes.html`) unless the user asks for them: they take much longer to make and check.
 
 ## Photos: adding, replacing or reordering
 
@@ -44,3 +45,12 @@ After rebuilding, check:
 
 - `DUR` in `index.html`: how long each photo shows (7000 ms).
 - On a phone (narrower than 760 px) the viewer is full screen. On anything wider it is a card the shape of each photo, as large as the screen allows, which the couple chose over a full-screen layout.
+
+## Wishes ("Leave us a note")
+
+- Guests' notes are kept in a Google Sheet on the couple's Google account by `scripts/wishes-sheet.gs`, deployed as an Apps Script web app. `WISHES_URL` in the "Wishes" script at the end of `index.html` is its address.
+- To take a wish down, tick Hide in its row (or delete the row). It leaves the site within a minute.
+- After changing `wishes-sheet.gs`, paste it into the sheet's Apps Script and use Deploy > Manage deployments > Edit > Version: New version, so the address stays the same. A new deployment gets a new address, and `WISHES_URL` must change with it.
+- The page checks what the script checks (a name, a few words, no links) so guests see why at once. Keep the two in step.
+- Never send test wishes to the real sheet: every send adds a row that all guests see. Tests stand in for the address (Playwright `page.route`) and only read the real sheet.
+- The page holds still at the top until the diya is lit. Scripted checks must click `#light` and wait for `html.hold` to go before scrolling, or the evening sky won't follow the page.

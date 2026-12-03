@@ -266,6 +266,69 @@ html.svopen{overflow:hidden}
 .lamp{animation:drift 9s ease-in-out infinite alternate}
 .lamp:nth-child(odd){animation-duration:12s;animation-direction:alternate-reverse}
 
+/* ---------- Wishes: guests pin up a note, and everyone sees it (the script is "Wishes" at the end of the page) ---------- */
+.wl{--pin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle cx='6.40' cy='0.00' r='4.4' fill='%23f08a2e'/%3E%3Ccircle cx='5.18' cy='3.76' r='4.4' fill='%23f2a900'/%3E%3Ccircle cx='1.98' cy='6.09' r='4.4' fill='%23f08a2e'/%3E%3Ccircle cx='-1.98' cy='6.09' r='4.4' fill='%23f2a900'/%3E%3Ccircle cx='-5.18' cy='3.76' r='4.4' fill='%23f08a2e'/%3E%3Ccircle cx='-6.40' cy='0.00' r='4.4' fill='%23f2a900'/%3E%3Ccircle cx='-5.18' cy='-3.76' r='4.4' fill='%23f08a2e'/%3E%3Ccircle cx='-1.98' cy='-6.09' r='4.4' fill='%23f2a900'/%3E%3Ccircle cx='1.98' cy='-6.09' r='4.4' fill='%23f08a2e'/%3E%3Ccircle cx='5.18' cy='-3.76' r='4.4' fill='%23f2a900'/%3E%3Ccircle r='4.6' fill='%23f7b928'/%3E%3Ccircle r='2.4' fill='%23d9760f'/%3E%3C/svg%3E");max-width:1220px;margin:0 auto;padding:clamp(70px,11vh,120px) 18px 0;text-align:center}
+.wl .eb{color:#fff6e9;opacity:.85;margin-bottom:.6rem}
+.wl .sc{font-size:clamp(2.6rem,8vw,4.2rem);line-height:1.1;color:#fff6e9;text-shadow:0 2px 18px rgba(90,20,40,.35)}
+.wl-dv{position:relative;display:block;width:96px;height:1px;margin:10px auto 14px;background:linear-gradient(90deg,transparent,#c9a24a 30%,#c9a24a 70%,transparent)}
+.wl-dv::after{content:"";position:absolute;left:50%;top:-3.5px;width:7px;height:7px;margin-left:-3.5px;background:#c9a24a;transform:rotate(45deg)}
+.wl-ct{margin:0;min-height:1.2em;font-size:.72rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+/* writing: a dashed note that opens into the form */
+.wl-write{position:relative;max-width:560px;margin:22px auto 34px;border-radius:14px}
+.wl-open{display:flex;align-items:center;justify-content:center;gap:.7em;width:100%;padding:1.05em 1.2em;border:1.5px dashed rgba(240,217,160,.55);border-radius:14px;background:none;color:#fff6e9;font:inherit;font-size:.78rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .25s,border-color .25s}
+.wl-open:hover{background:rgba(240,217,160,.08);border-color:#c9a24a}
+.wl-open svg{width:18px;height:18px;flex:none}
+.wl-lg{display:none}
+.wl-write.open{background:#fff8e9;color:#3b2417;padding:26px 20px 20px;text-align:left;box-shadow:0 18px 40px -22px rgba(0,0,0,.55)}
+.wl-write.open::before{content:"";position:absolute;left:50%;top:-11px;width:24px;height:24px;margin-left:-12px;background:var(--pin) center/contain no-repeat}
+.wl-write.open .wl-open{display:none}
+.wl-form{display:flex;flex-direction:column;gap:14px}
+.wl-form[hidden],.wl-err[hidden],.wl-more[hidden]{display:none}
+.wl-fl{position:relative;display:flex;flex-direction:column;gap:5px}
+.wl-fl>span{font-size:.66rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#7a1730}
+.wl-form input:not(.wl-hp),.wl-form textarea{width:100%;border:1px solid rgba(122,23,48,.25);border-radius:10px;background:#fffdf8;color:#3b2417;padding:.7em .85em;font-family:var(--body);font-weight:400;font-size:16px;line-height:1.45;transition:border-color .2s,box-shadow .2s}
+.wl-form textarea{resize:none;min-height:6.2em;font-family:var(--display);font-style:italic;font-size:18px;line-height:1.4}
+.wl-form input:focus,.wl-form textarea:focus{outline:none;border-color:#7a1730;box-shadow:0 0 0 3px rgba(122,23,48,.14)}
+.wl-form ::placeholder{color:#b49c8c;opacity:1}
+.wl-form .bad{border-color:#c2185b}
+.wl-cnt{position:absolute;right:10px;bottom:8px;font-style:normal;font-size:.7rem;color:#9a8070;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .2s;pointer-events:none}
+.wl-cnt.on{opacity:1}
+.wl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.wl-err{margin:-4px 0 0;font-size:.88rem;color:#c2185b}
+.wl-fr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.wl-send{border:0;border-radius:999px;padding:.95em 1.8em;background:#7a1730;color:#fff;font:inherit;font-size:.76rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .3s,transform .3s}
+.wl-send:hover{background:#c2185b;transform:translateY(-2px)}
+.wl-cancel{border:0;background:none;padding:.4em 0;color:#7a1730;font:inherit;font-size:.85rem;letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wl-say{margin:0;font-size:.8rem;line-height:1.35;color:#8a6f60}
+.wl-form :focus-visible{outline:2px solid #7a1730;outline-offset:3px}
+/* the wall: notes in columns, newest at the top left */
+.wl-wall{display:flex;gap:12px;align-items:flex-start}
+.wl-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px}
+.wl-note{position:relative;padding:20px 14px 12px;border-radius:3px 3px 6px 6px;background:var(--c);color:#3b2417;text-align:left;transform:rotate(var(--r));box-shadow:0 12px 22px -14px rgba(0,0,0,.6),0 1px 0 rgba(0,0,0,.04);transition:opacity .4s}
+.wl-note::before{content:"";position:absolute;left:50%;top:-10px;width:22px;height:22px;margin-left:-11px;background:var(--pin) center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.wl-m{margin:0;font-family:var(--display);font-style:italic;font-size:1.06rem;line-height:1.36;overflow-wrap:anywhere;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9;overflow:hidden}
+.wl-note.open .wl-m{display:block;-webkit-line-clamp:unset}
+.wl-rm{display:none;border:0;background:none;padding:2px 0 0;color:#7a1730;font:inherit;font-size:.72rem;letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wl-note.long .wl-rm{display:inline-block}
+.wl-note.open .wl-rm{display:none}
+.wl-n{margin:.35em 0 0;font-family:var(--script);font-size:1.42rem;line-height:1.15;color:#7a1730;text-align:right;overflow-wrap:anywhere}
+.wl-note time{display:block;text-align:right;font-size:.66rem;color:#8a7262;letter-spacing:.04em}
+.wl-note.pending{opacity:.78}
+.wl-note.drop{animation:wldrop .9s cubic-bezier(.2,.9,.25,1.2)}
+@keyframes wldrop{0%{opacity:0;transform:translateY(-26px) rotate(7deg) scale(1.12)}60%{opacity:1}100%{transform:rotate(var(--r))}}
+.wl-note.glow{animation:wlglow 2.4s ease-out}
+@keyframes wlglow{0%{box-shadow:0 0 0 6px rgba(242,176,74,.7),0 12px 22px -14px rgba(0,0,0,.6)}}
+.wl-msg{flex:1;margin:0;padding:10px 0 20px;font-family:var(--display);font-style:italic;font-size:1.2rem;color:#fff6e9;opacity:.85}
+.wl-retry{margin-left:.6em;border:0;background:none;color:#f0d9a0;font:inherit;font-style:normal;font-family:var(--body);font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wl-foot{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:34px}
+.wl-more{border:0;border-radius:999px;padding:.95em 1.8em;background:none;box-shadow:inset 0 0 0 1px rgba(240,217,160,.55);color:#fff6e9;font:inherit;font-size:.76rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.wl-more:hover{background:rgba(240,217,160,.12)}
+.wl-foot p{margin:0;font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;opacity:.75;font-variant-numeric:tabular-nums}
+.wl-foot p.fin{font-family:var(--display);font-style:italic;font-size:1.05rem;font-weight:400;letter-spacing:0;text-transform:none}
+@media (min-width:600px){.wl-lg{display:inline}}
+@media (max-width:420px){.wl-wall{gap:10px}.wl-note{padding:18px 12px 10px}.wl-m{font-size:1.02rem}}
+@media (min-width:900px){.wl-wall{gap:20px}.wl-col{gap:24px}.wl-note{padding:24px 18px 14px}.wl-m{font-size:1.12rem;-webkit-line-clamp:10}}
+
 @media (max-width:640px){
   .names{flex-direction:column;align-items:center;row-gap:.04em}
   .travel{grid-template-columns:1fr}
@@ -275,7 +338,7 @@ html.static *{transition:none!important}
   html{scroll-behavior:auto}
   .pre,.post,.hero.lit .pre,.hero.lit .post{transition:none}
   .rv,.pn .r{transition:none;opacity:1;transform:none;filter:none}
-  .lamp,#day .rp,#day .bob,#night .rip,.lhint .dt,.snd .w2,.pring,.sv-sl.kb .fg{animation:none}
+  .lamp,#day .rp,#day .bob,#night .rip,.lhint .dt,.snd .w2,.pring,.sv-sl.kb .fg,.wl-note.drop,.wl-note.glow{animation:none}
 }
 </style>
 </head>
@@ -345,6 +408,25 @@ html.static *{transition:none!important}
         <div class="rv" style="--i:2"><h3>What to pack</h3><p>Late January days are mild and sunny. Evenings get cold, so bring a warm layer.</p></div>
       </div>
     </div>
+    <section class="wl" id="wishes" aria-labelledby="wlT">
+      <p class="eb rv">Wishes &amp; blessings</p>
+      <h2 class="sc rv" id="wlT">Leave us a note</h2>
+      <span class="wl-dv rv" aria-hidden="true"></span>
+      <p class="wl-ct" id="wlCt"></p>
+      <div class="wl-write" id="wlWrite">
+        <button class="wl-open" id="wlOpen" type="button" aria-expanded="false" aria-controls="wlForm"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16l-4 1 1-4Z"/><path d="M11.5 5.5l3 3"/></svg><span>Write a note<span class="wl-lg"> for Rishabh &amp; Poojan</span></span></button>
+        <form class="wl-form" id="wlForm" hidden novalidate>
+          <label class="wl-fl"><span>Your name</span><input name="name" maxlength="40" autocomplete="name" enterkeyhint="next" placeholder="As you’d like it shown"></label>
+          <label class="wl-fl"><span>Your wishes</span><textarea name="msg" maxlength="300" rows="4" placeholder="A few words for Rishabh &amp; Poojan"></textarea><i class="wl-cnt" aria-live="polite"></i></label>
+          <input class="wl-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="wl-err" role="alert" hidden></p>
+          <div class="wl-fr"><button class="wl-send" type="submit">Pin it up</button><button class="wl-cancel" type="button">Cancel</button></div>
+          <p class="wl-say">Everyone who opens this page will see it.</p>
+        </form>
+      </div>
+      <div class="wl-wall" id="wlWall" aria-label="Wishes, newest first"></div>
+      <div class="wl-foot"><button class="wl-more" id="wlMore" type="button" hidden>Show more wishes</button><p id="wlLeft" aria-live="polite"></p></div>
+    </section>
     <footer class="close">
       <svg id="night" viewBox="0 340 400 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
     </footer>
@@ -999,7 +1081,7 @@ const absTop = el => el.getBoundingClientRect().top + scrollY;
 function measure() {
   VW = hero.clientWidth; VH = hero.clientHeight; U = Math.min(VW / 400, VH / 700); OX = (VW - 400 * U) / 2;
   const oy = (VH - 700 * U) / 2, hz = window.__hz || VH * .6;
-  M = { ht: absTop(hstage), hl: hstage.offsetHeight - VH, sh: hz - (oy + HOR * U), rt: absTop(ride), rl: ride.offsetHeight - lane.offsetHeight, lw: lane.clientWidth, et: absTop(eve), el: eve.offsetHeight - innerHeight };
+  M = { ht: absTop(hstage), hl: hstage.offsetHeight - VH, sh: hz - (oy + HOR * U), rt: absTop(ride), rl: ride.offsetHeight - lane.offsetHeight, lw: lane.clientWidth, et: absTop(eve), el: Math.max(innerHeight / 2, eve.offsetHeight - $('#wishes').offsetHeight - innerHeight) };   /* night falls over the venue; the wishes below it are all night (half a screen at least, so a very tall screen gets there too) */
   cen = panels.map(p => p.offsetLeft + p.offsetWidth / 2);
 }
 
@@ -1396,6 +1478,143 @@ addEventListener('keydown', e => {
 });
 document.addEventListener('visibilitychange', () => { if (open) setHold(document.hidden); });
 addEventListener('resize', () => { if (!open) return; mode = pickMode(); layout(); });
+})();
+/* ===== Wishes: guests pin up a note for us, and everyone who opens the page sees it.
+   The notes are kept in a Google Sheet by a small script (scripts/wishes-sheet.gs; see CLAUDE.md). WISHES_URL is its web app address.
+   Nothing is fetched until the section is near. Newest first, in columns (two on a phone, up to four on a computer): 8 or 12 show,
+   then "Show more wishes". A sent wish goes up at once and is sent behind it; if sending fails it comes back to the form.
+   While the section is on screen the list is fetched again every minute (the sheet's script keeps it for a minute anyway). ===== */
+(function () {
+const WISHES_URL = 'https://script.google.com/macros/s/AKfycbyRItwlWG-Ys8uGHaMXx_DkD4pQNEiwBdF08iYgnifxeP6AHn7HEWq6wP2BgOJBKP3b/exec';
+const $ = s => document.querySelector(s);
+const sec = $('#wishes'), wall = $('#wlWall'), more = $('#wlMore'), left = $('#wlLeft'), ct = $('#wlCt');
+const box = $('#wlWrite'), openB = $('#wlOpen'), form = $('#wlForm'), F = form.elements, err = form.querySelector('.wl-err'), cnt = form.querySelector('.wl-cnt');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL = ['#fff6e6', '#fde3b0', '#f8d6df', '#d8ece7', '#fdeccf'], ROT = [-1.6, 1.2, -.7, 1.6, -1.1, .6, -1.9, 1];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } } };
+const el = (tag, cls, parent, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.append(e); return e; };
+const hash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+const ago = t => { const s = (Date.now() - t) / 1000, d = Math.floor(s / 86400), dt = new Date(t);
+  return s < 60 ? 'just now' : s < 3600 ? Math.floor(s / 60) + ' min ago' : s < 86400 ? Math.floor(s / 3600) + ' h ago' : d === 1 ? 'yesterday' : d < 7 ? d + ' days ago' : dt.getDate() + ' ' + MON[dt.getMonth()]; };
+const page = () => innerWidth < 760 ? 8 : 12;
+const ncols = () => { const w = wall.clientWidth; return w < 560 ? 2 : w < 900 ? 3 : 4; };
+
+let list = [], state = 'idle', shown = 0, cols = 0, C = [], hs = [];
+const made = new Map();
+/* one note; whatever a guest typed goes in as text, never as HTML */
+function note(w) {
+  let n = made.get(w.id);
+  if (!n) {
+    const h = hash(w.id + w.name); n = el('article', 'wl-note');
+    n.style.setProperty('--c', COL[h % COL.length]); n.style.setProperty('--r', ROT[(h >> 3) % ROT.length] + 'deg');
+    el('p', 'wl-m', n, w.msg);
+    const rm = el('button', 'wl-rm', n, 'Read more'); rm.type = 'button'; rm.addEventListener('click', () => n.classList.add('open'));
+    el('p', 'wl-n', n, w.name); el('time', null, n);
+    made.set(w.id, n);
+  }
+  const t = n.querySelector('time'); t.textContent = w.pending ? 'Sending…' : ago(w.t); if (!w.pending) t.dateTime = new Date(w.t).toISOString();
+  n.classList.toggle('pending', !!w.pending);
+  return n;
+}
+/* each note goes in the shortest column, so the newest stay along the top */
+function place(n) {
+  const j = hs.indexOf(Math.min(...hs)); C[j].append(n); hs[j] += n.offsetHeight + 18;
+  const m = n.querySelector('.wl-m'); n.classList.toggle('long', !n.classList.contains('open') && m.scrollHeight > m.clientHeight + 2);
+}
+function say(text, retry) { const p = el('p', 'wl-msg', wall, text); if (retry) { const b = el('button', 'wl-retry', p, 'Try again'); b.type = 'button'; b.addEventListener('click', load); } }
+function layout() {
+  cols = ncols(); wall.replaceChildren(); C = []; hs = new Array(cols).fill(0);
+  if (!list.length) { say(state === 'failed' ? 'The wishes couldn’t load just now.' : state === 'ready' ? 'No notes yet. Yours could be the first.' : 'Gathering the wishes…', state === 'failed'); return foot(); }
+  for (let j = 0; j < cols; j++) C.push(el('div', 'wl-col', wall));
+  for (let i = 0; i < shown; i++) place(note(list[i]));
+  foot();
+}
+function foot() {
+  const n = list.length, rest = n - shown, p = page();
+  ct.textContent = state !== 'ready' || !n ? '' : n === 1 ? '1 wish' : n.toLocaleString('en-IN') + ' wishes';
+  more.hidden = rest <= 0;
+  more.textContent = rest > p ? 'Show more wishes' : rest === 1 ? 'Show the last one' : 'Show the last ' + rest;
+  left.textContent = rest > 0 ? 'Showing ' + shown + ' of ' + n.toLocaleString('en-IN') : n > p ? 'That’s every wish so far.' : '';
+  left.classList.toggle('fin', rest <= 0);
+}
+more.addEventListener('click', () => { const to = Math.min(list.length, shown + page()); for (; shown < to; shown++) place(note(list[shown])); foot(); });
+const glow = id => { const n = made.get(id); if (!n || reduce) return; n.classList.add('glow'); n.addEventListener('animationend', () => n.classList.remove('glow'), { once: true }); };
+
+/* the list from the sheet, newest first. A note still being sent from this phone stays at the top until the sheet has it */
+let busy = false;
+function load() {
+  if (busy) return; busy = true;
+  if (state !== 'ready') { state = 'loading'; layout(); }
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 20000);
+  fetch(WISHES_URL, { cache: 'no-store', signal: ac.signal }).then(r => r.json()).then(d => {
+    if (!d || !d.ok || !Array.isArray(d.wishes)) throw new Error('bad');
+    const got = d.wishes.filter(w => w && w.id && w.name && w.msg).map(w => ({ id: String(w.id), name: String(w.name), msg: String(w.msg), t: +w.t || Date.now() }));
+    const next = list.filter(w => w.pending).concat(got);
+    const first = state !== 'ready', fresh = first ? [] : next.filter(w => !list.some(o => o.id === w.id));
+    const same = !first && next.length === list.length && next.every((w, i) => w.id === list[i].id);
+    list = next; state = 'ready';
+    shown = first ? Math.min(list.length, page()) : Math.min(list.length, shown + fresh.length);
+    if (same) list.slice(0, shown).forEach(note); else layout();
+    fresh.forEach(w => glow(w.id));
+  }).catch(() => { if (state !== 'ready') { state = 'failed'; layout(); } })
+    .finally(() => { clearTimeout(to); busy = false; });
+}
+const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: '1200px 0px' });
+near.observe(sec);
+let timer = 0, onScreen = false;
+const poll = () => { clearInterval(timer); timer = onScreen && !document.hidden && state === 'ready' ? setInterval(load, 60000) : 0; };
+new IntersectionObserver(es => { onScreen = es.some(e => e.isIntersecting); poll(); }).observe(sec);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && onScreen && state === 'ready') load(); poll(); });
+let lastCols = 0;
+addEventListener('resize', () => { const k = ncols(); if (k !== lastCols && state === 'ready') { lastCols = k; layout(); } });
+if (document.fonts) document.fonts.ready.then(() => { if (state === 'ready') layout(); });
+
+/* writing */
+const LINK = /https?:|www\./i, DOMAIN = /\b[a-z0-9-]+\.(com|net|org|in|co|io|ru|xyz|info|biz|link|site|top)\b/;   /* as the sheet's script */
+const count = () => { const l = 300 - F.msg.value.length; cnt.textContent = l + ' left'; cnt.classList.toggle('on', l <= 60); };
+const fail = (field, text) => { if (field) field.classList.add('bad'); err.textContent = text; err.hidden = false; if (field) field.focus(); };
+const clear = () => { err.hidden = true; F.name.classList.remove('bad'); F.msg.classList.remove('bad'); };
+function open() {
+  box.classList.add('open'); form.hidden = false; openB.setAttribute('aria-expanded', 'true');
+  if (!F.name.value) F.name.value = store.get('wishes:name') || '';
+  count(); (F.name.value ? F.msg : F.name).focus();
+}
+function close(back) { box.classList.remove('open'); form.hidden = true; openB.setAttribute('aria-expanded', 'false'); clear(); if (back) openB.focus(); }
+openB.addEventListener('click', open);
+form.querySelector('.wl-cancel').addEventListener('click', () => close(true));
+form.addEventListener('keydown', e => { if (e.key === 'Escape') close(true); });
+F.msg.addEventListener('input', () => { count(); clear(); }); F.name.addEventListener('input', clear);
+form.addEventListener('submit', e => {
+  e.preventDefault(); clear();
+  const name = F.name.value.trim().replace(/\s+/g, ' '), msg = F.msg.value.trim().replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n');
+  if (!name) return fail(F.name, 'Please add your name.');
+  if (msg.length < 2) return fail(F.msg, 'Please write a few words.');
+  if (LINK.test(name + ' ' + msg) || DOMAIN.test(name + ' ' + msg)) return fail(F.msg, 'Links can’t go in a wish.');
+  const since = Date.now() - (+store.get('wishes:last') || 0);
+  if (since < 30000) return fail(null, 'Your last note is up. You can send another in ' + Math.ceil((30000 - since) / 1000) + ' seconds.');
+  store.set('wishes:name', name); store.set('wishes:last', String(Date.now()));
+  /* up on the wall at once */
+  const w = { id: 'p' + Date.now().toString(36), name, msg, t: Date.now(), pending: true };
+  list.unshift(w); shown = Math.min(list.length, shown + 1); if (state === 'idle' || state === 'loading') shown = Math.max(shown, 1);
+  F.msg.value = ''; close(false); layout();
+  const n = made.get(w.id); if (n && !reduce) { n.classList.add('drop'); n.addEventListener('animationend', () => n.classList.remove('drop'), { once: true }); }
+  /* then sent; text/plain keeps it a simple request, so the browser sends it without asking the sheet's permission first */
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 25000);
+  fetch(WISHES_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name, msg, website: F.website.value }), signal: ac.signal })
+    .then(r => r.json()).then(d => {
+      if (!d || !d.ok) throw new Error(d && d.error || 'bad');
+      if (d.wish && d.wish.id) { const id = String(d.wish.id); made.set(id, made.get(w.id)); made.delete(w.id); w.id = id; w.t = +d.wish.t || w.t; }
+      w.pending = false; note(w);
+    })
+    .catch(x => {
+      /* not sent: take it down and put it back in the form */
+      list = list.filter(o => o !== w); shown = Math.min(list.length, Math.max(0, shown - 1)); made.delete(w.id); store.set('wishes:last', '0');
+      layout(); open(); F.msg.value = msg; count();
+      fail(null, x.message === 'link' ? 'Links can’t go in a wish.' : x.message === 'busy' ? 'Lots of wishes are arriving at once. Please try again in a minute.' : 'Couldn’t send. Please check your connection and try again.');
+    })
+    .finally(() => clearTimeout(to));
+});
 })();
 </script>
 </body>

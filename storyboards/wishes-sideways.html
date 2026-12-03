@@ -1,0 +1,108 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Wishes: the wall of notes, sideways · storyboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Round two of the wishes section: W2 (the wall of notes) from wishes.html, moving sideways. Two layouts, as still pictures.
+   The pictures are screenshots of wishes/w2h.html (?v=a and ?v=b, 60 made-up wishes) at 390 x 844 and 1440 x 900. */
+:root{
+  --paper:#f5eee3; --card:#fffaf3; --ink:#2a1c18; --soft:#6c5a50; --line:#e4d5c1;
+  --accent:#7a1730; --pick:#c2185b; --pick-bg:#fbe2ec; --bezel:#1d1720;
+  --display:"Cormorant Garamond","Times New Roman",serif;
+  --body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#17121a; --card:#211a25; --ink:#f2e7d8; --soft:#b8a797; --line:#3b3040;
+  --accent:#f2a2b6; --pick:#ff86b4; --pick-bg:#3d1d2c; --bezel:#050306; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;font-size:1.02rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:clamp(40px,6vw,64px)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+h3{font-size:clamp(1.4rem,3vw,1.75rem);font-weight:600}
+p{margin:0;max-width:74ch}
+b{font-weight:500}
+.eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--soft);font-size:1.06rem}
+header,section{display:flex;flex-direction:column;gap:16px}
+.tag{font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--pick);background:var(--pick-bg);border-radius:999px;padding:.25em .75em;white-space:nowrap}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.6vw,26px);display:flex;flex-direction:column;gap:16px}
+.opt.rec{border:2px solid var(--pick)}
+.ohead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ohead b{font-family:var(--display);font-size:2rem;font-weight:600;color:var(--accent);line-height:1}
+/* a row of frames at equal height: each column's share is its picture's width / height */
+.shots{display:grid;grid-template-columns:.462fr .462fr 1.6fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+figure a{display:block;border-radius:12px;overflow:hidden;line-height:0;background:#10163a}
+.ph a{border-radius:14px;box-shadow:0 0 0 4px var(--bezel)}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:.78rem;color:var(--soft);letter-spacing:.02em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;font-size:.94rem}
+.facts h4{margin:0 0 2px;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.facts p{max-width:none}
+@media (max-width:760px){.shots{grid-template-columns:1fr 1fr}.shots .dk{grid-column:1/-1}.facts{grid-template-columns:1fr}}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+ul.plain,ol.plain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;max-width:80ch}
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;gap:12px}
+</style>
+
+<main>
+<header>
+  <p class="eyebrow">Storyboard · Wishes, round two</p>
+  <h1>The wall of notes, sideways</h1>
+  <p class="lede">W2 as you picked it, but the notes move sideways instead of the page growing with "Show more". Two ways to lay them out, each on a phone (390 × 844) and a computer (1440 × 900), with 60 made-up wishes. Already decided: at the end of the page, kept in a Google Sheet, shown at once, and titled "Leave us a note". Tap a picture to see it full size.</p>
+</header>
+
+<article class="opt rec" aria-labelledby="h-a">
+  <div class="ohead"><b>A</b><h3 id="h-a">Two rows</h3><span class="tag">My pick</span></div>
+  <p>The notes are pinned in pairs, one above the other, and the pairs run sideways, newest first. On a phone two pairs are in view with the edge of the next showing at the right; on a computer about five, with ‹ › at the sides.</p>
+  <div class="shots">
+    <figure class="ph"><a href="wishes-sideways/a-ph.jpg"><img src="wishes-sideways/a-ph.jpg" alt="Phone: two rows of pinned notes, the third pair peeking in at the right edge" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+    <figure class="ph"><a href="wishes-sideways/a-ph-swiped.jpg"><img src="wishes-sideways/a-ph-swiped.jpg" alt="Phone after a swipe: the next pairs of notes" loading="lazy"></a><figcaption>Phone, after a swipe</figcaption></figure>
+    <figure class="dk"><a href="wishes-sideways/a-dk.jpg"><img src="wishes-sideways/a-dk.jpg" alt="Computer: five pairs of notes in two rows, with round arrow buttons at the sides" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+  </div>
+  <div class="facts">
+    <div><h4>Reads as</h4><p>The wall you picked, turned on its side. Four notes on a phone screen, ten on a computer.</p></div>
+    <div><h4>With many wishes</h4><p>The section stays the same height whatever the number. More notes are added as you near the end, so 500 is as quick as 6.</p></div>
+    <div><h4>The catch</h4><p>The notes in a pair differ in height, so the bottom edge is uneven, as on a real pinboard. Long wishes stop at 7 lines with "Read more".</p></div>
+  </div>
+</article>
+
+<article class="opt" aria-labelledby="h-b">
+  <div class="ohead"><b>B</b><h3 id="h-b">On a marigold string</h3></div>
+  <p>One row of notes hanging from a marigold string by wooden pegs, each tilted a little as if it had swung. On a phone one note fills most of the width with the next peeking in; on a computer four or five.</p>
+  <div class="shots">
+    <figure class="ph"><a href="wishes-sideways/b-ph.jpg"><img src="wishes-sideways/b-ph.jpg" alt="Phone: one note hanging from a marigold string, the next peeking in" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+    <figure class="ph"><a href="wishes-sideways/b-ph-swiped.jpg"><img src="wishes-sideways/b-ph-swiped.jpg" alt="Phone after a swipe: the next note on the string" loading="lazy"></a><figcaption>Phone, after a swipe</figcaption></figure>
+    <figure class="dk"><a href="wishes-sideways/b-dk.jpg"><img src="wishes-sideways/b-dk.jpg" alt="Computer: four notes hanging from a marigold string across the screen" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+  </div>
+  <div class="facts">
+    <div><h4>Reads as</h4><p>The most decorated: a toran of wishes, which echoes the garland at the start of the page.</p></div>
+    <div><h4>With many wishes</h4><p>Same as A: one row, more added as you near the end. But on a phone it is one note at a time, so 60 wishes is 60 swipes.</p></div>
+    <div><h4>The catch</h4><p>Fewer wishes in view. A short wish leaves empty sky under the string, which shows most on a phone.</p></div>
+  </div>
+</article>
+
+<section aria-labelledby="h-same">
+  <h2 id="h-same">The same in both</h2>
+  <div class="notes"><ul class="plain">
+    <li><b>Writing:</b> "Write a note" stays above the notes and opens into the form, as in W2. Your note goes first, and the notes slide back to the start to show it.</li>
+    <li><b>Moving:</b> swipe on a phone. On a computer, a sideways swipe on the trackpad or the ‹ › buttons. The mouse wheel still scrolls the page down; the notes don't catch it.</li>
+    <li><b>Where you are:</b> a thin gold line under the notes shows how far along you are, beside "Swipe for more".</li>
+    <li><b>Stopping:</b> the notes settle gently so none is left half cut off at the edge.</li>
+    <li><b>Long wishes:</b> "Read more" opens the whole wish in a sheet.</li>
+  </ul></div>
+</section>
+
+<section class="ask" aria-labelledby="h-need">
+  <h2 id="h-need">What I need from you</h2>
+  <ol class="plain">
+    <li><b>A</b> (two rows) or B (on a marigold string).</li>
+    <li>The Google Sheet's web app address, once it's set up, so the page can read and add wishes.</li>
+  </ol>
+</section>
+</main>

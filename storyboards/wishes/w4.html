@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishes · W4 Diyas on the lake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* W4 · Diyas on the lake. The night lake at the end of the page becomes the wishes: each wish floats on the water as a lit diya,
+   the newest nearest. A card above the water reads them out one by one (7 seconds each, as the photos), and tapping a diya shows its wish.
+   Sending a wish lights a new diya at the front, as the diyas were lit at the start of the page. Only the newest 14 (phone) or 24 (computer)
+   float; the card and "Read all" reach every wish. */
+.lake{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:clamp(54px,8vh,80px) 18px 0;text-align:center;overflow:hidden;isolation:isolate}
+.lk-bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.lk-bg .tw{animation:tw 3.4s ease-in-out infinite alternate}
+.lk-bg .tw:nth-child(3n){animation-duration:4.6s;animation-delay:-2s}
+@keyframes tw{to{opacity:.25}}
+.lk-bg .rip{animation:rip 6s ease-in-out infinite alternate}
+.lk-bg .rip:nth-child(even){animation-duration:4.4s;animation-direction:alternate-reverse}
+/* the card */
+.lk-zone{display:flex;align-items:center;justify-content:center;margin:16px 0 0;height:262px}
+.lk-card{position:relative;display:flex;flex-direction:column;width:min(100%,600px);height:100%;padding:18px 18px 0;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px rgba(242,176,74,.35),0 0 70px -6px rgba(255,196,110,.35),0 30px 60px -30px rgba(0,0,0,.6)}
+.lk-card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,74,.45);border-radius:11px;pointer-events:none}
+.lk-w{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;transition:opacity .25s,transform .25s}
+.lk-w.out{opacity:0;transform:translateY(5px)}
+.lk-w .m{margin:0;font-family:var(--display);font-style:italic;font-size:1.22rem;line-height:1.36;overflow-wrap:anywhere;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.lk-w .m.md{font-size:1.1rem}
+.lk-w .m.lg{font-size:1.02rem}
+.lk-w .n{margin:.5em 0 0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#7a1730}
+.lk-w .n b{font-weight:500}
+.lk-w .n time{margin-left:.6em;letter-spacing:.04em;text-transform:none;color:#9a8070}
+.lk-w .rm{align-self:center;border:0;background:none;padding:2px 4px;margin-top:2px;color:#7a1730;font-size:.72rem;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lk-w .rm[hidden]{display:none}
+.lk-ft{position:relative;flex:none;display:flex;align-items:center;justify-content:center;gap:14px;height:46px;margin:6px -18px 0;border-top:1px solid rgba(122,23,48,.1)}
+.lk-ft[hidden]{display:none}
+.lk-ft button{width:34px;height:34px;border:0;border-radius:50%;background:rgba(122,23,48,.08);color:#7a1730;display:grid;place-items:center;cursor:pointer;padding:0}
+.lk-ft button:hover{background:#7a1730;color:#fff}
+.lk-ft button svg{width:16px;height:16px}
+.lk-pos{min-width:7.5em;margin:0;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#9a8070;font-variant-numeric:tabular-nums}
+.lk-bar{position:absolute;left:18px;right:18px;top:-1px;height:2px;overflow:hidden}
+.lk-bar i{display:block;height:100%;background:#c9a24a;transform:scaleX(0);transform-origin:0 50%}
+.lk-bar i.run{animation:fill var(--dur,7s) linear forwards}
+.lake.hold .lk-bar i.run{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+/* the water and its diyas */
+.lk-hz{flex:none;height:78px}
+.lk-water{position:relative;flex:1;min-height:340px}
+.dy{position:absolute;left:0;top:0;width:64px;height:64px;margin:-50px 0 0 -32px;padding:0;border:0;background:none;cursor:pointer;transform-origin:32px 50px;transform:translate(var(--x),calc(var(--y) + var(--ry,0px))) scale(var(--s));transition:transform 1.5s cubic-bezier(.3,.75,.2,1),opacity 1s,filter .6s;-webkit-tap-highlight-color:transparent}
+.dy.rise{--ry:26px;opacity:0;transition:none}
+.dy.gone{opacity:0;--ry:-14px}
+.dy-in{position:absolute;inset:0;animation:bob 4.2s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes bob{from{transform:translateY(-1.4px) rotate(-1.2deg)}to{transform:translateY(1.4px) rotate(1.2deg)}}
+.dy svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dy .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.5s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes flick{0%{transform:scale(1,1) rotate(-2deg)}35%{transform:scale(.93,1.08) rotate(1.6deg)}70%{transform:scale(1.04,.95) rotate(-1deg)}100%{transform:scale(.97,1.04) rotate(2deg)}}
+.dy-g{position:absolute;left:50%;top:18px;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.5),rgba(255,168,80,.16) 38%,rgba(255,168,80,0) 68%);pointer-events:none;transition:transform .8s,opacity .8s;animation:gl 2.2s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes gl{to{opacity:.78}}
+.dy-r{position:absolute;left:50%;top:56px;width:16px;height:46px;margin-left:-8px;border-radius:50%;background:linear-gradient(rgba(255,205,120,.55),rgba(255,205,120,0));filter:blur(2.5px);pointer-events:none;transition:opacity .8s}
+.dy.unlit .fl,.dy.unlit .dy-g,.dy.unlit .dy-r{opacity:0;animation:none}
+.dy.unlit .fl{transform:scale(0)}
+.dy.ignite .fl{animation:ignite 1.1s cubic-bezier(.3,1.7,.5,1) forwards}
+.dy.ignite .dy-g{animation:bloom 1.8s ease-out forwards}
+@keyframes ignite{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes bloom{0%{opacity:0;transform:scale(.3)}35%{opacity:1;transform:scale(2.3)}100%{opacity:1;transform:scale(1)}}
+.dy.cur .dy-g{transform:scale(1.55)}
+.dy::after{content:"";position:absolute;left:50%;top:52px;width:78px;height:16px;margin:-8px 0 0 -39px;border-radius:50%;border:1.5px solid rgba(255,214,130,.85);opacity:0;pointer-events:none}
+.dy.cur::after{animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{opacity:.9;transform:scale(.45)}100%{opacity:0;transform:scale(1.5)}}
+@media (hover:hover){.dy:hover{filter:brightness(1.25)}}
+.dy:focus-visible{outline:none}
+.dy:focus-visible::after{opacity:1;animation:none;border-color:#fff}
+/* writing and reading all */
+.lk-acts{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));z-index:200;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.lk-acts>*{pointer-events:auto}
+.lk-acts .wbtn{box-shadow:0 0 34px rgba(255,196,110,.45)}
+.lk-all{border:0;background:none;padding:.5em .6em;color:var(--on);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:underline;text-decoration-color:rgba(240,217,160,.5);text-underline-offset:4px;cursor:pointer;text-shadow:0 1px 8px rgba(7,13,31,.9)}
+.lk-all[hidden]{display:none}
+@media (min-width:760px){
+  .lk-zone{height:236px;margin-top:20px}
+  .lk-card{padding:22px 34px 0}
+  .lk-w .m{font-size:1.34rem;-webkit-line-clamp:4}
+  .lk-w .m.md{font-size:1.24rem}.lk-w .m.lg{font-size:1.14rem}
+  .lk-ft{margin:8px -34px 0}
+  .lk-bar{left:34px;right:34px}
+  .lk-hz{height:96px}
+  .lk-acts{flex-direction:row;justify-content:center;gap:18px}
+}
+@media (prefers-reduced-motion:reduce){.dy-in,.dy .fl,.dy-g,.dy.cur::after,.lk-bg .tw,.lk-bg .rip{animation:none}}
+</style>
+</head>
+<body>
+<section class="lake" id="wishes" aria-labelledby="wt">
+  <svg class="lk-bg" id="bg" aria-hidden="true"></svg>
+  <p class="web">Wishes &amp; blessings</p>
+  <h2 class="wtt" id="wt">Light a diya for us</h2>
+  <p class="wct" id="ct"></p>
+  <div class="lk-zone"><div class="lk-card paper" id="card" aria-live="polite">
+    <div class="lk-w" id="wish"><p class="m" id="m"></p><button class="rm" id="rm" type="button" hidden>Read all of it</button><p class="n" id="n"></p></div>
+    <div class="lk-ft" id="ft"><span class="lk-bar"><i id="bar"></i></span><button id="prev" type="button" aria-label="Newer wish"></button><p class="lk-pos" id="pos"></p><button id="next" type="button" aria-label="Older wish"></button></div>
+  </div></div>
+  <div class="lk-hz" aria-hidden="true"></div>
+  <div class="lk-water" id="water"></div>
+  <div class="lk-acts"><button class="wbtn" id="light" type="button"></button><button class="lk-all" id="all" type="button"></button></div>
+</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="flo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#ffab3a"/><stop offset="1" stop-color="#f06a1a"/></linearGradient>
+  <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0612f"/><stop offset="1" stop-color="#7a3518"/></linearGradient>
+</defs></svg>
+<script src="common.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const sec = $('wishes'), bg = $('bg'), water = $('water'), wishEl = $('wish'), mEl = $('m'), nEl = $('n'), rm = $('rm'), ft = $('ft'), bar = $('bar'), pos = $('pos'), ct = $('ct');
+  W.frame(sec, { after: false, end: true });
+  const DUR = 7000, { rng, R, C, palace } = W.draw;
+  $('prev').innerHTML = W.LEFT; $('next').innerHTML = W.RIGHT;
+  $('light').innerHTML = '<svg viewBox="-10 -14 20 20" aria-hidden="true"><path d="M0 -13C3 -8 4.6 -5 3.6 -2.4C3 -1 1.6 0 0 0C-1.6 0 -3 -1 -3.6 -2.4C-4.6 -5 -3 -8 0 -13Z" fill="currentColor"/></svg><span>Light a diya</span>';
+
+  /* ---------- the scene: sky, stars, hills, the palace on the horizon, the water ---------- */
+  function scene() {
+    const w = sec.clientWidth, h = sec.clientHeight, hz = water.offsetTop, r = rng(9), c = W.draw.NIGHT, ph = W.phone();
+    let st = '';
+    for (let i = 0; i < (ph ? 46 : 110); i++) { const x = r() * w, y = r() * (hz - 60); st += C(x.toFixed(0), y.toFixed(0), (.5 + r() * .9).toFixed(2), '#fff', `class="${i % 3 ? '' : 'tw'}" opacity="${(.35 + r() * .5).toFixed(2)}"`); }
+    const hill = (amp, seed, col) => { const q = rng(seed), a = q() * 6, b = q() * 6; let d = `M0 ${hz}`; for (let x = 0; x <= w + 20; x += 20) d += `L${x} ${(hz - amp * (.55 + .3 * Math.sin(x / 95 + a) + .15 * Math.sin(x / 37 + b))).toFixed(1)}`; return `<path d="${d}L${w + 20} ${hz}Z" fill="${col}"/>`; };
+    const pw = ph ? 150 : 230, px = w * (ph ? .5 : .5) - pw / 2, pal = palace(px, hz, pw, c);
+    let lights = '', rips = '';
+    for (let x = 6; x < w; x += 9 + r() * 26) if (Math.abs(x - w / 2) > pw * .62) lights += R(x.toFixed(0), (hz - 3 - r() * 5).toFixed(0), 1.6, 1.6, '#ffd879', `opacity="${(.4 + r() * .5).toFixed(2)}"`);
+    for (let i = 0; i < (ph ? 26 : 60); i++) rips += `<rect class="rip" x="${(r() * w).toFixed(0)}" y="${(hz + 6 + r() * (h - hz - 10)).toFixed(0)}" width="${(10 + r() * 30).toFixed(0)}" height="1.1" fill="#ffd879" opacity="${(.12 + r() * .22).toFixed(2)}"/>`;
+    bg.setAttribute('viewBox', `0 0 ${w} ${h}`); bg.setAttribute('preserveAspectRatio', 'none');
+    bg.innerHTML = `<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="${hz}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#10163a"/><stop offset=".55" stop-color="#2c1f4d"/><stop offset="1" stop-color="#6b3558"/></linearGradient><linearGradient id="wt" x1="0" y1="${hz}" x2="0" y2="${h}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1b2250"/><stop offset="1" stop-color="#0a0f28"/></linearGradient></defs>`
+      + R(0, 0, w, hz, 'url(#sk)') + `<g>${st}</g>` + hill(ph ? 52 : 70, 3, c.h1) + hill(ph ? 30 : 42, 8, c.h2) + lights + pal
+      + R(0, hz, w, h - hz, 'url(#wt)') + `<g transform="translate(0 ${2 * hz}) scale(1 -1)" opacity=".26">${pal}</g>` + R(0, hz, w, 1.5, '#ffd879', 'opacity=".35"') + `<g>${rips}</g>`;
+  }
+
+  /* ---------- where the diyas float: rows from near to far, newest nearest the middle ---------- */
+  let slots = [];
+  const K = () => W.phone() ? 14 : 24, ROWS = () => W.phone() ? [3, 4, 4, 3] : [5, 6, 7, 6];
+  function place() {
+    const w = water.clientWidth, h = water.clientHeight, rows = ROWS(), r = rng(21), out = [];
+    const near = h - (W.phone() ? 138 : 112), far = Math.max(30, h * .1);
+    rows.forEach((n, i) => {
+      const d = i / (rows.length - 1), y = near + (far - near) * Math.pow(d, .8), s = 1.08 - .62 * d;
+      const m = w * (.09 - .04 * d), span = w - 2 * m, step = span / n, row = [];
+      for (let j = 0; j < n; j++) row.push({ x: m + step * (j + .5) + (i % 2 ? step * .22 : -step * .12) + (r() - .5) * step * .3, y: y + (r() - .5) * 12 * s, s });
+      row.sort((a, b) => Math.abs(a.x - w / 2) - Math.abs(b.x - w / 2));
+      out.push(...row);
+    });
+    slots = out;
+  }
+  const BOWL = '<path d="M-27 -10C-25 3 -13 8.5 0 8.5C13 8.5 25 3 27 -10Z" fill="url(#bowl)"/><ellipse cx="0" cy="-10" rx="27" ry="4.6" fill="#d98048"/><ellipse cx="0" cy="-10" rx="22" ry="3" fill="#4a210f"/><path d="M-23 -3.5C-11 1.5 11 1.5 23 -3.5" stroke="#f2b04a" stroke-width="1.3" fill="none" opacity=".75"/>' + [-14, -7, 0, 7, 14].map(x => C(x, (-.2 + Math.abs(x) * -.02).toFixed(2), 1, '#f2b04a', 'opacity=".8"')).join('') + '<path d="M0 -12.5V-9" stroke="#2a1408" stroke-width="1.6"/>';
+  const FLAME = '<g class="fl"><path d="M0 -47C5.5 -37 9 -29 7.2 -21C6 -15.5 3 -12 0 -12C-3 -12 -6 -15.5 -7.2 -21C-9 -29 -5.5 -37 0 -47Z" fill="url(#flo)"/><path d="M0 -35C2.6 -29 3.6 -24 2.7 -20C2.1 -17.3 1.1 -16.2 0 -16.2C-1.1 -16.2 -2.1 -17.3 -2.7 -20C-3.6 -24 -2.6 -29 0 -35Z" fill="#fffbe6"/></g>';
+  const made = new Map(), dr = rng(33);
+  const diya = (w, unlit) => {
+    const b = W.el('button', 'dy' + (unlit ? ' unlit' : '')); b.type = 'button';
+    b.setAttribute('aria-label', w ? 'Wish from ' + w.name : 'A diya waiting to be lit');
+    b.style.setProperty('--d', (-dr() * 4).toFixed(2) + 's');
+    b.innerHTML = `<span class="dy-in"><span class="dy-r"></span><span class="dy-g"></span><svg viewBox="-32 -50 64 64" aria-hidden="true">${FLAME}${BOWL}</svg></span>`;
+    if (w) b.dataset.id = w.id;
+    return b;
+  };
+  const put = (b, i) => { const p = slots[i]; b.style.setProperty('--x', p.x.toFixed(1) + 'px'); b.style.setProperty('--y', p.y.toFixed(1) + 'px'); b.style.setProperty('--s', p.s.toFixed(3)); b.style.zIndex = Math.round(p.s * 100); };
+  /* show the newest K; a new one rises at the front unlit, the rest drift back one place, the oldest fades away */
+  function float(newId) {
+    const k = Math.min(K(), slots.length), top = W.list.slice(0, k), keep = new Set(top.map(w => w.id));
+    if (!W.list.length) { if (!made.has('empty')) { const b = diya(null, true); water.append(b); made.set('empty', b); } put(made.get('empty'), 0); return; }
+    for (const [id, b] of made) if (!keep.has(id)) { if (id === 'empty' && newId) { made.delete(id); made.set(newId, b); b.dataset.id = newId; continue; } made.delete(id); b.classList.add('gone'); setTimeout(() => b.remove(), 1100); }
+    top.forEach((w, i) => {
+      let b = made.get(w.id);
+      if (!b) { b = diya(w, w.id === newId); if (w.id === newId) b.classList.add('rise'); water.append(b); made.set(w.id, b); }
+      b.setAttribute('aria-label', 'Wish from ' + w.name);
+      put(b, i);
+    });
+    if (newId) { const b = made.get(newId); b.classList.add('unlit'); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.remove('rise'))); }
+  }
+  const ignite = id => { const b = made.get(id); if (!b) return; b.classList.remove('unlit'); if (W.reduce) return; b.classList.add('ignite'); setTimeout(() => b.classList.remove('ignite'), 1900); };
+  water.addEventListener('click', e => { const b = e.target.closest('.dy'); if (!b) return; if (!W.list.length) return lightOne(); const i = W.list.findIndex(w => w.id === b.dataset.id); if (i >= 0) show(i); });
+
+  /* ---------- the card: one wish at a time, newest first, 7 seconds each ---------- */
+  let idx = 0;
+  const holds = new Set(), hold = (why, on) => { on ? holds.add(why) : holds.delete(why); sec.classList.toggle('hold', holds.size > 0); };
+  function show(i, quick) {
+    const n = W.list.length;
+    ft.hidden = n < 2; $('all').hidden = n < 2;
+    made.forEach(b => b.classList.remove('cur'));
+    if (!n) { mEl.className = 'm'; mEl.textContent = 'No diyas lit yet. Light the first one for us.'; nEl.textContent = ''; rm.hidden = true; return; }
+    idx = (i + n) % n; const w = W.list[idx];
+    const fill = () => {
+      mEl.textContent = w.msg; mEl.className = 'm' + (w.msg.length > 210 ? ' lg' : w.msg.length > 130 ? ' md' : '');
+      nEl.textContent = ''; W.el('b', null, nEl, w.name); W.el('time', null, nEl, W.ago(w.t));
+      rm.hidden = mEl.scrollHeight <= mEl.clientHeight + 2;
+      wishEl.classList.remove('out');
+    };
+    if (quick || W.reduce) fill(); else { wishEl.classList.add('out'); setTimeout(fill, 230); }
+    pos.textContent = (idx + 1).toLocaleString('en-IN') + ' of ' + n.toLocaleString('en-IN');
+    const b = made.get(w.id); if (b) b.classList.add('cur');
+    bar.classList.remove('run'); void bar.offsetWidth; if (!W.reduce && n > 1) bar.classList.add('run');
+  }
+  bar.style.setProperty('--dur', DUR + 'ms');
+  bar.addEventListener('animationend', () => show(idx + 1));
+  $('prev').addEventListener('click', () => show(idx - 1));
+  $('next').addEventListener('click', () => show(idx + 1));
+  rm.addEventListener('click', () => W.readOne(W.list[idx]));
+  sec.addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
+  const card = $('card');
+  card.addEventListener('mouseenter', () => hold('hover', true)); card.addEventListener('mouseleave', () => hold('hover', false));
+  card.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') hold('touch', true); });
+  addEventListener('pointerup', () => hold('touch', false)); addEventListener('pointercancel', () => hold('touch', false));
+  W.onSheet.push(sh => { hold('sheet', true); sh.onClose(() => hold('sheet', false)); });
+  W.onVis.push(on => hold('away', !on));
+  document.addEventListener('visibilitychange', () => hold('hidden', document.hidden));
+
+  /* ---------- writing ---------- */
+  const lightOne = () => W.write({ title: 'Light a diya', label: 'Light it' });
+  $('light').addEventListener('click', lightOne);
+  $('all').addEventListener('click', () => W.readAll());
+  W.on((w, mine) => {
+    float(w.id); count();
+    setTimeout(() => ignite(w.id), mine ? 900 : 350);
+    setTimeout(() => show(0), mine ? 700 : 0);
+  });
+  const count = () => { const n = W.list.length; ct.textContent = n ? W.count(n) : ''; $('all').textContent = 'Read all ' + n.toLocaleString('en-IN') + ' wishes'; };
+
+  const layout = () => { scene(); place(); float(); };
+  let lw = 0, lph = W.phone();
+  new ResizeObserver(() => { if (sec.clientWidth === lw && W.phone() === lph) { scene(); return; } lw = sec.clientWidth; const pf = lph !== W.phone(); lph = W.phone(); layout(); if (pf) show(idx, true); }).observe(sec);
+  count(); layout(); show(0, true);
+  if (document.fonts) document.fonts.ready.then(() => { layout(); show(idx, true); });
+})();
+</script>
+</body>
+</html>

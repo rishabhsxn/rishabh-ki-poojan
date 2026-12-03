@@ -1,0 +1,140 @@
+/* Shared by the four wish previews (w1.html to w4.html). Colours, type and buttons follow website/index.html. */
+:root{
+  --maroon:#7a1730; --rose:#a3154d; --gold:#c9a24a; --gold-l:#f0d9a0; --paper:#fdf6e8; --ink:#3b2417; --soft:#7b5a4c; --teal:#3f7f86;
+  --display:"Cormorant Garamond","Times New Roman",serif;
+  --script:"Pinyon Script","Snell Roundhand",cursive;
+  --body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  /* night: the end of the page, after the travel cards */
+  --on:#fff6e9;                         /* text straight on the background */
+  --card:rgba(255,248,238,.95);         /* paper on the background, as the travel cards */
+  --btn-bg:#f0d9a0; --btn-ink:#1a1f45; --btn-hover:#fff3d6;
+  --line:rgba(240,217,160,.55);
+}
+body.day{
+  --on:#7a1730; --card:#fffaf3; --btn-bg:#7a1730; --btn-ink:#fff; --btn-hover:#c2185b; --line:rgba(122,23,48,.35);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+html.lock{overflow:hidden}
+body{margin:0;background:#10163a;color:var(--on);font-family:var(--body);font-weight:300;font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+body.day{background:#fdf4e8}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+body.day :focus-visible{outline-color:var(--maroon)}
+.sky{position:fixed;inset:0;z-index:-1;background:linear-gradient(#10163a,#2c1f4d 55%,#6b3558)}
+body.day .sky{display:none}
+
+/* ---------- the section's heading, as the photo section and Shakti Vilas ---------- */
+.wsec{position:relative;text-align:center;padding:clamp(70px,11vh,120px) 18px clamp(60px,9vh,100px)}
+body.day .wsec{background:linear-gradient(#f9e3cc,#f8dcc0 55%,#f3b98d)}
+.web{margin:0;font-size:.74rem;letter-spacing:.34em;text-transform:uppercase;font-weight:500;color:var(--on);opacity:.88}
+.wtt{margin:.12em 0 .02em;font-family:var(--script);font-weight:400;font-size:clamp(2.7rem,9vw,4rem);line-height:1.1;color:var(--on)}
+body:not(.day) .wtt{text-shadow:0 2px 18px rgba(90,20,40,.35)}
+.wdv{position:relative;display:block;width:96px;height:1px;margin:8px auto 14px;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent)}
+.wdv::after{content:"";position:absolute;left:50%;top:-3.5px;width:7px;height:7px;margin-left:-3.5px;background:var(--gold);transform:rotate(45deg)}
+.wct{margin:0;font-size:.72rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--on);font-variant-numeric:tabular-nums}
+.wct span{opacity:.7}
+
+/* ---------- buttons ---------- */
+.wbtn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;border:0;cursor:pointer;text-decoration:none;font-size:.76rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--btn-ink);background:var(--btn-bg);border-radius:999px;padding:.95em 1.8em;transition:transform .3s,background .3s,opacity .3s;white-space:nowrap}
+.wbtn:hover{transform:translateY(-2px);background:var(--btn-hover)}
+.wbtn[disabled]{opacity:.6;cursor:default;transform:none}
+.wbtn svg{width:1.15em;height:1.15em;flex:none}
+.wbtn.ghost{background:transparent;color:var(--on);box-shadow:inset 0 0 0 1px var(--line)}
+.wbtn.ghost:hover{background:rgba(240,217,160,.12)}
+body.day .wbtn.ghost:hover{background:rgba(122,23,48,.06)}
+/* on paper (inside a card or a sheet) the button is maroon, as "Open in Google Maps" */
+.paper .wbtn{--btn-bg:#7a1730;--btn-ink:#fff;--btn-hover:#c2185b}
+.paper .wbtn.ghost{color:#7a1730;box-shadow:inset 0 0 0 1px rgba(122,23,48,.4)}
+
+/* ---------- the form ---------- */
+.wf{display:flex;flex-direction:column;gap:14px;text-align:left}
+.wfl{display:flex;flex-direction:column;gap:5px;position:relative}
+.wfl>span{font-size:.66rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#7a1730}
+.wf input:not(.whp),.wf textarea{width:100%;border:1px solid rgba(122,23,48,.25);border-radius:10px;background:#fffdf8;color:var(--ink);padding:.7em .85em;font-size:16px;line-height:1.45;font-family:var(--body);font-weight:400;transition:border-color .2s,box-shadow .2s}
+.wf textarea{resize:none;min-height:6.2em;font-family:var(--display);font-style:italic;font-size:18px;line-height:1.4}
+.wf input:focus,.wf textarea:focus{outline:none;border-color:#7a1730;box-shadow:0 0 0 3px rgba(122,23,48,.14)}
+.wf .bad{border-color:#c2185b!important}
+.wf ::placeholder{color:#b49c8c;opacity:1}
+.wcnt{position:absolute;right:10px;bottom:8px;font-style:normal;font-size:.7rem;color:#9a8070;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .2s;pointer-events:none}
+.wcnt.on{opacity:1}
+.wcnt.low{color:#c2185b}
+.whp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.werr{margin:-4px 0 0;font-size:.85rem;color:#c2185b}
+.werr[hidden]{display:none}
+.wfr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.wnote{margin:0;font-size:.8rem;color:#8a6f60;line-height:1.35}
+.wf .wbtn.sent{background:#3f7f86}
+
+/* ---------- one wish ---------- */
+.wi{position:relative;text-align:center;padding:20px 8px 18px}
+.wi+.wi::before{content:"";position:absolute;left:50%;top:0;width:110px;height:1px;margin-left:-55px;background:linear-gradient(90deg,transparent,rgba(201,162,74,.8) 30%,rgba(201,162,74,.8) 70%,transparent)}
+.wi+.wi::after{content:"";position:absolute;left:50%;top:-3px;width:6px;height:6px;margin-left:-3px;background:#c9a24a;transform:rotate(45deg)}
+.wi-m{margin:0;font-family:var(--display);font-style:italic;font-size:1.22rem;line-height:1.38;color:var(--ink);overflow-wrap:anywhere;white-space:pre-line}
+.wi-n{margin:.55em 0 0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#7a1730;line-height:1.4}
+.wi-n b{font-weight:500}
+.wi-n time{display:inline-block;margin-left:.6em;letter-spacing:.04em;text-transform:none;color:#9a8070;font-weight:400}
+.wi.new{animation:arrive 2.6s ease-out}
+@keyframes arrive{0%{background:rgba(242,176,74,.38);transform:translateY(-8px);opacity:0}12%{opacity:1;transform:none}100%{background:rgba(242,176,74,0)}}
+.wend{margin:0;padding:18px 0 6px;font-family:var(--display);font-style:italic;font-size:1rem;color:#9a8070;text-align:center}
+.wempty{margin:0;padding:34px 18px;font-family:var(--display);font-style:italic;font-size:1.25rem;line-height:1.4;color:#7b5a4c;text-align:center}
+
+/* ---------- the sheet: read all, or write. From the bottom on a phone, in the middle on a computer ---------- */
+.wsh{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.wsh-bk{position:absolute;inset:0;background:rgba(12,8,20,.62);opacity:0;transition:opacity .35s;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.wsh-p{position:relative;display:flex;flex-direction:column;width:100%;max-height:88%;background:var(--paper);color:var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -20px 60px -20px rgba(0,0,0,.5);transform:translateY(100%);transition:transform .42s cubic-bezier(.3,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+.wsh-p::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:rgba(122,23,48,.2)}
+.wsh.on .wsh-bk{opacity:1}
+.wsh.on .wsh-p{transform:none}
+.wsh-h{display:flex;align-items:flex-start;gap:12px;padding:22px 16px 10px 22px;border-bottom:1px solid rgba(122,23,48,.1)}
+.wsh-h>div{flex:1;min-width:0}
+.wsh-t{margin:0;font-family:var(--script);font-size:2.1rem;line-height:1.15;color:#7a1730}
+.wsh-s{margin:0;font-size:.68rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#9a8070}
+.wsh-x{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(122,23,48,.07);color:#7a1730;display:grid;place-items:center;cursor:pointer}
+.wsh-x:hover{background:rgba(122,23,48,.15)}
+.wsh-x svg{width:18px;height:18px}
+.wsh-b{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 20px 22px;-webkit-overflow-scrolling:touch}
+.wsh.form .wsh-b{padding-top:16px}
+@media (min-width:760px){
+  .wsh{align-items:center}
+  .wsh-p{width:min(560px,92vw);max-height:84vh;border-radius:18px;transform:translateY(18px) scale(.97);opacity:0;transition:transform .35s cubic-bezier(.3,.8,.2,1),opacity .3s}
+  .wsh-p::before{display:none}
+  .wsh.on .wsh-p{opacity:1}
+  .wsh.one .wsh-p{width:min(520px,92vw)}
+}
+.wsh.one .wi{padding:26px 10px 14px}
+.wsh.one .wi-m{font-size:1.45rem}
+
+/* ---------- the page around the section ---------- */
+.ctx{position:relative;text-align:center}
+.ctx .eb{margin:0;font-size:.74rem;letter-spacing:.34em;text-transform:uppercase;font-weight:500}
+.travel{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:980px;margin:0 auto;padding:40px 24px 0;text-align:left}
+.travel div{background:rgba(255,248,238,.93);color:#3b2417;border-radius:14px;padding:22px 22px 20px}
+.travel h3{font-family:var(--display);font-weight:600;font-size:1.35rem;margin:0 0 .3em;color:#7a1730}
+.travel p{margin:0;font-size:.98rem}
+#night{display:block;width:100%;height:clamp(150px,24vh,230px);-webkit-mask-image:linear-gradient(transparent,#000 42%);mask-image:linear-gradient(transparent,#000 42%)}
+#night .rip{animation:rip 5s ease-in-out infinite alternate}
+.lamp{animation:drift 9s ease-in-out infinite alternate}
+.lamp:nth-child(odd){animation-duration:12s;animation-direction:alternate-reverse}
+@keyframes rip{to{transform:translateX(10px)}}
+@keyframes drift{to{transform:translate(12px,2px)}}
+.ptail{padding:0 20px 70px;background:linear-gradient(#fdf4e8,#f9e3cc);color:#7a1730;overflow:hidden}
+.ptail svg{display:block;width:clamp(230px,64vw,284px);height:auto;margin:-150px auto 0}
+.ptail .sc{font-family:var(--script);font-size:clamp(2.1rem,7vw,2.6rem);line-height:1.05;margin:.5em 0 .1em}
+.ptail .m{margin:0;font-size:.72rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase}
+.vstart{padding:clamp(80px,13vw,150px) 24px 140px;background:linear-gradient(#f3b98d,#e79490 60%,#c97084);color:#fff6e9}
+.vstart .sc{font-family:var(--script);font-size:clamp(2.6rem,8vw,4.2rem);line-height:1.1;margin:.2em 0 .15em;text-shadow:0 2px 18px rgba(90,20,40,.35)}
+.vstart address{font-style:normal;letter-spacing:.06em}
+@media (max-width:640px){.travel{grid-template-columns:1fr}}
+/* the corner buttons stay where they are on the page: mute, with back-to-top above it */
+.ctl{position:fixed;right:max(14px,env(safe-area-inset-right));z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid rgba(240,217,160,.6);background:rgba(14,22,52,.72);color:#f0d9a0;display:grid;place-items:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
+.ctl svg{width:18px;height:18px;overflow:visible}
+.ctl.snd{bottom:max(14px,env(safe-area-inset-bottom))}
+.ctl.top{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 54px)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .lamp,#night .rip,.wi.new{animation:none}
+}
+html.still *{animation:none!important;transition:none!important}

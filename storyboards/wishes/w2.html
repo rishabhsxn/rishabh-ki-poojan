@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishes · W2 Wall of notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* W2 · Wall of notes. Each wish is a small paper note pinned with a marigold, newest at the top left.
+   A few rows show at first; "Show more" adds more, so the page grows instead of scrolling inside a box. */
+.nwrap{max-width:1180px;margin:22px auto 0}
+.nwrite{max-width:560px;margin:0 auto 34px;border-radius:14px;transition:background .3s}
+.nopen{display:flex;align-items:center;justify-content:center;gap:.7em;width:100%;padding:1.05em 1.2em;border:1.5px dashed var(--line);border-radius:14px;background:none;color:var(--on);font-size:.78rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .25s,border-color .25s}
+.nopen:hover{background:rgba(240,217,160,.08);border-color:var(--gold)}
+body.day .nopen:hover{background:rgba(122,23,48,.05)}
+.nopen svg{width:18px;height:18px}
+.nopen .lg{display:none}
+@media (min-width:600px){.nopen .lg{display:inline}}
+.nwrite.open{background:#fff8e9;color:var(--ink);padding:26px 20px 20px;box-shadow:0 18px 40px -22px rgba(0,0,0,.55);position:relative}
+.nwrite.open .nopen{display:none}
+.nfb[hidden]{display:none}
+.nwrite.open::before{content:"";position:absolute;left:50%;top:-11px;width:24px;height:24px;margin-left:-12px;background:var(--pin) center/contain no-repeat}
+.ncancel{border:0;background:none;padding:.4em 0;color:#7a1730;font-size:.8rem;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.nwall{display:flex;gap:12px;align-items:flex-start}
+.ncol{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px}
+.note{position:relative;padding:20px 14px 12px;border-radius:3px 3px 6px 6px;background:var(--c);color:var(--ink);text-align:left;transform:rotate(var(--r));box-shadow:0 12px 22px -14px rgba(0,0,0,.6),0 1px 0 rgba(0,0,0,.04)}
+body.day .note{box-shadow:0 12px 24px -16px rgba(122,23,48,.55),0 0 0 1px rgba(122,23,48,.06)}
+.note::before{content:"";position:absolute;left:50%;top:-10px;width:22px;height:22px;margin-left:-11px;background:var(--pin) center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.note .m{margin:0;font-family:var(--display);font-style:italic;font-size:1.06rem;line-height:1.36;overflow-wrap:anywhere;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9;overflow:hidden}
+.note.open .m{-webkit-line-clamp:unset;display:block}
+.note .rm{display:none;border:0;background:none;padding:2px 0 0;color:#7a1730;font-size:.72rem;letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.note.long .rm{display:inline-block}
+.note.open .rm{display:none}
+.note .n{margin:.35em 0 0;font-family:var(--script);font-size:1.42rem;line-height:1.15;color:#7a1730;text-align:right;overflow-wrap:anywhere}
+.note time{display:block;text-align:right;font-size:.66rem;color:#8a7262;letter-spacing:.04em}
+.note.drop{animation:drop .9s cubic-bezier(.2,.9,.25,1.2)}
+@keyframes drop{0%{opacity:0;transform:translateY(-26px) rotate(7deg) scale(1.12)}60%{opacity:1}100%{opacity:1;transform:rotate(var(--r))}}
+.note.glow{animation:glow 2.4s ease-out}
+@keyframes glow{0%{box-shadow:0 0 0 6px rgba(242,176,74,.7),0 12px 22px -14px rgba(0,0,0,.6)}100%{box-shadow:0 0 0 0 rgba(242,176,74,0),0 12px 22px -14px rgba(0,0,0,.6)}}
+.nmore{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:34px}
+.nmore p{margin:0;font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--on);opacity:.75;font-variant-numeric:tabular-nums}
+.nmore .fin{font-family:var(--display);font-style:italic;font-size:1.05rem;letter-spacing:0;text-transform:none;font-weight:400}
+.nwall .wempty{flex:1;color:var(--on);opacity:.85}
+@media (max-width:420px){.nwall{gap:10px}.note{padding:18px 12px 10px}.note .m{font-size:1.02rem}}
+@media (min-width:900px){.nwall{gap:20px}.ncol{gap:24px}.note{padding:24px 18px 14px}.note .m{font-size:1.12rem;-webkit-line-clamp:10}}
+</style>
+</head>
+<body>
+<section class="wsec" id="wishes" aria-labelledby="wt">
+  <p class="web">Wishes &amp; blessings</p>
+  <h2 class="wtt" id="wt">Leave us a note</h2>
+  <span class="wdv" aria-hidden="true"></span>
+  <p class="wct" id="ct"></p>
+  <div class="nwrap">
+    <div class="nwrite" id="write"><button class="nopen" id="open" type="button" aria-expanded="false"></button><div class="nfb" id="fb" hidden></div></div>
+    <div class="nwall" id="wall" aria-label="Wishes, newest first"></div>
+    <div class="nmore"><button class="wbtn ghost" id="more" type="button">Show more wishes</button><p id="left"></p></div>
+  </div>
+</section>
+<script src="common.js"></script>
+<script>
+(function () {
+  const sec = document.getElementById('wishes'), wall = document.getElementById('wall'), more = document.getElementById('more'), left = document.getElementById('left'), ct = document.getElementById('ct');
+  const write = document.getElementById('write'), openB = document.getElementById('open'), fb = document.getElementById('fb');
+  W.frame(sec);
+  /* the marigold pin */
+  let pin = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 24 24">';
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; pin += `<circle cx="${(Math.cos(a) * 6.4).toFixed(2)}" cy="${(Math.sin(a) * 6.4).toFixed(2)}" r="4.4" fill="${i % 2 ? '#f2a900' : '#f08a2e'}"/>`; }
+  pin += '<circle r="4.6" fill="#f7b928"/><circle r="2.4" fill="#d9760f"/></svg>';
+  document.documentElement.style.setProperty('--pin', `url("data:image/svg+xml,${encodeURIComponent(pin)}")`);
+
+  const COL = ['#fff6e6', '#fde3b0', '#f8d6df', '#d8ece7', '#fdeccf'], ROT = [-1.6, 1.2, -.7, 1.6, -1.1, .6, -1.9, 1];
+  const hash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+  const made = new Map();
+  const note = w => {
+    if (made.has(w.id)) return made.get(w.id);
+    const h = hash(w.id + w.name), n = W.el('article', 'note'); n.style.setProperty('--c', COL[h % COL.length]); n.style.setProperty('--r', ROT[(h >> 3) % ROT.length] + 'deg');
+    W.el('p', 'm', n, w.msg); const rm = W.el('button', 'rm', n, 'Read more'); rm.type = 'button';
+    rm.addEventListener('click', () => n.classList.add('open'));
+    W.el('p', 'n', n, w.name); const t = W.el('time', null, n, W.ago(w.t)); t.dateTime = new Date(w.t).toISOString();
+    made.set(w.id, n); return n;
+  };
+  const cols = () => innerWidth < 600 ? 2 : innerWidth < 1000 ? 3 : 4, page = () => W.phone() ? 8 : 12;
+  let shown = Math.min(W.list.length, page()), C = [], hs = [], k = 0;
+  const place = n => { const j = hs.indexOf(Math.min(...hs)); C[j].append(n); hs[j] += n.offsetHeight + 18; n.classList.toggle('long', !n.classList.contains('open') && n.querySelector('.m').scrollHeight > n.querySelector('.m').clientHeight + 2); };
+  const layout = () => {
+    k = cols(); wall.replaceChildren(); C = []; hs = new Array(k).fill(0);
+    if (!W.list.length) { W.el('p', 'wempty', wall, 'No notes yet. Yours could be the first.'); return foot(); }
+    for (let j = 0; j < k; j++) C.push(W.el('div', 'ncol', wall));
+    for (let i = 0; i < shown; i++) place(note(W.list[i]));
+    foot();
+  };
+  const foot = () => {
+    const n = W.list.length, rest = n - shown;
+    ct.textContent = W.count(n);
+    more.hidden = rest <= 0;
+    more.textContent = rest > page() ? 'Show more wishes' : rest > 0 ? 'Show the last ' + (rest === 1 ? 'one' : rest) : '';
+    left.className = rest > 0 ? '' : 'fin';
+    left.textContent = !n ? '' : rest > 0 ? 'Showing ' + shown + ' of ' + n.toLocaleString('en-IN') : (n > 1 ? 'That’s every wish so far.' : '');
+  };
+  more.addEventListener('click', () => { const to = Math.min(W.list.length, shown + page()); for (; shown < to; shown++) place(note(W.list[shown])); foot(); });
+  addEventListener('resize', () => { if (cols() !== k) layout(); });
+
+  /* writing: the dashed note opens into a form */
+  openB.innerHTML = W.PEN + '<span>Write a note<span class="lg"> for Rishabh &amp; Poojan</span></span>';
+  const f = W.form({ label: 'Pin it up', onSent: () => setTimeout(close, 700) });
+  const cancel = W.el('button', 'ncancel', null, 'Cancel'); cancel.type = 'button'; f.querySelector('.wfr').append(cancel);
+  fb.append(f);
+  const open = () => { write.classList.add('open', 'paper'); fb.hidden = false; openB.setAttribute('aria-expanded', 'true'); (f.elements.name.value ? f.elements.msg : f.elements.name).focus(); };
+  const close = () => { write.classList.remove('open', 'paper'); fb.hidden = true; openB.setAttribute('aria-expanded', 'false'); };
+  openB.addEventListener('click', open); cancel.addEventListener('click', () => { close(); openB.focus(); });
+
+  /* a new wish goes up at the top left: yours drops in, someone else's glows */
+  W.on((w, mine) => {
+    shown++; layout();
+    const n = made.get(w.id); n.classList.add(mine ? 'drop' : 'glow');
+    n.addEventListener('animationend', () => n.classList.remove('drop', 'glow'), { once: true });
+  });
+  layout();
+  if (document.fonts) document.fonts.ready.then(layout);
+})();
+</script>
+</body>
+</html>
