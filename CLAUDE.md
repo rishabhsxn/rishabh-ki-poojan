@@ -41,6 +41,12 @@ After rebuilding, check:
 - On a phone-sized and a desktop-sized window, open the stories and look at a portrait photo, a landscape photo and the cover crop. Confirm any rotated photos are upright.
 - Keep the files in proportion: around 300 KB or less per 1280 file, and about 5 MB for twelve photos at all sizes.
 
+## The opening: palace, morning lake, boat
+
+- The `.stage` height sets how long the opening holds the screen: 230vh on phones and 240vh from 760 px wide, which is 1.3 and 1.4 screens of scrolling. The scroll points in `onScroll` (palace) and `dayDraw` (morning lake) are in screens scrolled, not fractions of the stage, so they stay put if the height changes.
+- The palace gives way to the morning lake over the first half screen. Once the lake has settled (`BA`), the boat sails across by itself in `SAIL` ms (about 4 s on a phone, longer on wide screens). Scrolling only hurries it; scrolling back up to the palace resets it. With reduced motion it follows the scroll and the date shows whole.
+- Hints: on the lit palace, a pill in the place of the light button (`.onward`, "Swipe up" / "Scroll down"). On the lake, the same pill (`#dhint`) shows whenever the page has been still for 1 s, from where the palace pill goes until the stage lets go: "Swipe up to reveal date" until the boat sets off; nothing while the boat reveals the date; then "Swipe up for events" from 1 s after the whole date is showing. It stops after the guest has reached the lane.
+
 ## Stories viewer settings
 
 - `DUR` in `index.html`: how long each photo shows (7000 ms).

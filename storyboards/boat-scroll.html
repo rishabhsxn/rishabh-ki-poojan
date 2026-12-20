@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The boat, in fewer swipes</title>
+<meta name="claude:search" content="A storyboard for a wedding invitation website: three ways to shorten a scroll-driven scene where a boat crosses a lake and reveals the date, and four styles of hint telling guests to keep swiping up. Phone and computer screenshots with each option drawn in, bars comparing how much scrolling each takes, and the decisions to make.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* The boat scene: how long it holds the screen now, three ways to shorten it, and four hints that say "keep swiping up".
+   Pictures are screenshots of the live page (website/index.html, as on main at 9002548) at 390 x 844 (phone, 2x) and 1440 x 900 (computer),
+   taken after lighting the diyas. Each hint was added to the live page's DOM and photographed in place, so it sits exactly where it would go.
+   The scroll bars below are drawn from the page's own timings (the 470vh stage and the progress points in update()). */
+:root{
+  --paper:#f5eee3; --card:#fffaf3; --ink:#2a1c18; --soft:#6c5a50; --line:#e4d5c1;
+  --accent:#7a1730; --pick:#c2185b; --pick-bg:#fbe2ec; --bezel:#1d1720;
+  --display:"Cormorant Garamond","Times New Roman",serif;
+  --body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  /* the scroll bars */
+  --s-lake:#4b3f7a; --s-empty:#9fd6cf; --s-date:#7a1730; --s-hold:#ecd9ae; --s-leave:#f1a48f; --s-saved:#d9cbb6;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#17121a; --card:#211a25; --ink:#f2e7d8; --soft:#b8a797; --line:#3b3040;
+  --accent:#f2a2b6; --pick:#ff86b4; --pick-bg:#3d1d2c; --bezel:#050306; --s-saved:#4a3f4f; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;font-size:1.02rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:clamp(40px,6vw,64px)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+h3{font-size:clamp(1.4rem,3vw,1.75rem);font-weight:600}
+p{margin:0;max-width:72ch}
+b{font-weight:500}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--soft);font-size:1.06rem}
+header,section{display:flex;flex-direction:column;gap:16px}
+.tag{font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--pick);background:var(--pick-bg);border-radius:999px;padding:.25em .75em;white-space:nowrap}
+
+.opt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.6vw,26px);display:flex;flex-direction:column;gap:16px}
+.opt.rec{border:2px solid var(--pick)}
+.ohead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ohead b{font-family:var(--display);font-size:2rem;font-weight:600;color:var(--accent);line-height:1}
+
+/* rows of frames at equal height: each column's share is its picture's width / height (phone .462, computer 1.6) */
+.shots{display:grid;gap:clamp(8px,1.4vw,16px);align-items:start}
+.shots.film{grid-template-columns:repeat(6,minmax(0,1fr))}
+.shots.film3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shots.hint{grid-template-columns:.462fr .462fr .462fr 1.6fr}
+.shots.b3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px}
+.shots.zoom{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fr{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:#0a1226;line-height:0;cursor:zoom-in}
+.ph .fr{border-radius:14px;box-shadow:0 0 0 4px var(--bezel)}
+.fr img{display:block;width:100%;height:auto}
+figcaption{font-size:.78rem;color:var(--soft);letter-spacing:.02em;line-height:1.4}
+figcaption b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;font-size:.94rem}
+.facts h4{margin:0 0 2px;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.facts p{max-width:none}
+@media (max-width:760px){
+  .shots.film{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .shots.hint{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .shots.hint figure.dk{grid-column:1/-1}
+  .shots.zoom{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+ul.plain,ol.plain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,22px);align-items:start}
+.two .notes{display:flex;flex-direction:column;gap:8px}
+.two .notes b.t{font-family:var(--display);font-size:1.3rem;font-weight:600;color:var(--accent)}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+
+/* the scroll bars: 0 to 4.7 screens of scrolling, from the lit palace to the rickshaw lane holding the screen */
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:10px;border-radius:3px;display:inline-block}
+.bars{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px 12px;align-items:center}
+.bars .lab{font-size:.78rem;color:var(--soft);line-height:1.25}
+.bars .lab b{display:block;color:var(--ink);font-weight:500;font-size:.86rem}
+.bar{position:relative;height:30px}
+.seg{position:absolute;top:4px;bottom:4px}
+.seg:first-child{border-radius:5px 0 0 5px}
+.seg.end{border-radius:0 5px 5px 0}
+.seg.lake{background:var(--s-lake)}.seg.empty{background:var(--s-empty)}.seg.date{background:var(--s-date)}.seg.hold{background:var(--s-hold)}.seg.leave{background:var(--s-leave)}
+.seg.auto{background:repeating-linear-gradient(135deg,var(--s-empty) 0 5px,#c9ebe6 5px 10px)}
+.seg.auto::after{content:"sails by itself";position:absolute;inset:0;display:grid;place-items:center;font-size:.66rem;font-weight:500;letter-spacing:.06em;color:#174b52;white-space:nowrap;overflow:hidden}
+.seg.saved{background:repeating-linear-gradient(135deg,transparent 0 4px,var(--s-saved) 4px 5px);border:1px dashed var(--s-saved);border-left:0;border-radius:0 5px 5px 0}
+.seg.saved::after{content:attr(data-t);position:absolute;inset:0;display:grid;place-items:center;font-size:.7rem;color:var(--soft);white-space:nowrap;overflow:hidden}
+.mk{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink)}
+.mk::after{content:attr(data-t);position:absolute;left:5px;top:-1px;font-size:.66rem;font-weight:500;color:var(--ink);white-space:nowrap;line-height:1}
+.mk.stop{background:var(--pick);width:3px;margin-left:-1.5px}
+.mk.stop::before{content:"";position:absolute;left:-4px;top:-7px;border:5.5px solid transparent;border-top:7px solid var(--pick)}
+.mk.stop::after{color:var(--pick)}
+.scale{position:relative;height:18px;font-size:.68rem;color:var(--soft)}
+.scale span{position:absolute;top:0;transform:translateX(-50%)}
+.scale span:first-child{transform:none}
+.scale span::before{content:"";position:absolute;left:50%;top:-6px;width:1px;height:5px;background:var(--soft)}
+.scale span:first-child::before{left:0}
+.tot{font-size:.86rem;color:var(--soft)}
+.tot b{color:var(--ink)}
+
+/* full-size view */
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(10,8,14,.86)}
+dialog .big{display:block;max-width:96vw;max-height:94vh;width:auto;height:94vh;border-radius:10px}
+dialog .big.wide{width:96vw;height:auto}
+</style>
+
+<main>
+<header>
+  <p class="eyebrow">Storyboard · The boat · decided: B (sails by itself), hint 1, also on the palace</p>
+  <h1>The boat, in fewer swipes</h1>
+  <p class="lede">After the diyas are lit, the morning lake holds the screen while the boat crosses and leaves the date. Right now that takes 3.7 screen-heights of scrolling, then one more while the lake slides away and the lane comes in. Below: why it is that long, three ways to shorten it, and four ways to tell guests to keep swiping up. The pictures are the live page on a phone (390 × 844) and a computer (1440 × 900). Each hint is drawn into the page in its exact place. Tap a picture to see it full size.</p>
+</header>
+
+<section aria-labelledby="h-now">
+  <h2 id="h-now">Why it takes so long now</h2>
+  <p>The whole opening is one tall block, 4.7 screens long, and 3.7 of those hold the screen still while things change. The boat's crossing alone takes 2.4 screens. It starts out of sight to the left, so on a phone the first screen of the crossing is a small boat on empty water. The date only starts to appear after <b>1.9 screens</b> and is complete after <b>2.9</b>. Then the screen stays still for another 0.8 screens before it lets go.</p>
+  <div class="shots film">
+    <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/now-palace-phone.jpg" alt="Phone: the lit palace with Scroll down at the bottom left" loading="lazy"></button><figcaption><b>0</b> · lit palace</figcaption></figure>
+    <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/now-lake-phone.jpg" alt="Phone: the morning lake, the boat just coming in at the left edge" loading="lazy"></button><figcaption><b>1.2 screens</b> · boat comes in</figcaption></figure>
+    <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/now-empty-phone.jpg" alt="Phone: the boat in the middle of empty water, no date yet" loading="lazy"></button><figcaption><b>1.9</b> · still no date</figcaption></figure>
+    <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/now-half-phone.jpg" alt="Phone: half the date shows behind the boat" loading="lazy"></button><figcaption><b>2.3</b> · half the date</figcaption></figure>
+    <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/now-date-phone.jpg" alt="Phone: the whole date on the lake, the boat gone" loading="lazy"></button><figcaption><b>3.5</b> · the date, still held</figcaption></figure>
+    <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/now-leave-phone.jpg" alt="Phone: the lake sliding up as the rickshaw lane comes in" loading="lazy"></button><figcaption><b>4.2</b> · lane coming in</figcaption></figure>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span><i style="background:var(--s-lake)"></i>Palace gives way to the morning lake</span>
+    <span><i style="background:var(--s-empty)"></i>Boat on empty water</span>
+    <span><i style="background:var(--s-date)"></i>Date appears behind the boat</span>
+    <span><i style="background:var(--s-hold)"></i>Date done, screen still held</span>
+    <span><i style="background:var(--s-leave)"></i>Lake slides away, lane comes in</span>
+  </div>
+  <div class="bars" data-bars="now"></div>
+  <p>On a computer the lake is wider, so the boat reaches the date sooner (2.0 to 2.4 screens) but keeps sailing across the right half until 3.3. That is why the computer feels only a bit long and the phone feels very long.</p>
+  <div class="shots film3">
+    <figure><button class="fr" type="button"><img src="boat-scroll/now-empty-desk.jpg" alt="Computer: the boat on the left of a wide lake, no date yet" loading="lazy"></button><figcaption><b>1.7 screens</b> · boat on its way</figcaption></figure>
+    <figure><button class="fr" type="button"><img src="boat-scroll/now-half-desk.jpg" alt="Computer: the boat crossing the date, the first half of it showing" loading="lazy"></button><figcaption><b>2.2</b> · date appearing</figcaption></figure>
+    <figure><button class="fr" type="button"><img src="boat-scroll/now-date-desk.jpg" alt="Computer: the date on the lake, the boat gone" loading="lazy"></button><figcaption><b>3.5</b> · the date, still held</figcaption></figure>
+  </div>
+</section>
+
+<section aria-labelledby="h-len">
+  <h2 id="h-len">1 · Shorter: three ways</h2>
+  <p>All three keep the same pictures: the palace, the daybreak, the boat and the date. They change how much scrolling each part takes. Each bar is on the same scale as above, and the dashed part is the scrolling saved.</p>
+
+  <article class="opt rec" aria-labelledby="o-b">
+    <div class="ohead"><b>B</b><h3 id="o-b">The boat sails by itself</h3><span class="tag">Recommended</span></div>
+    <p>Half a screen of scrolling brings in the morning lake, as now but quicker. Once the lake has settled, the boat sets off by itself and crosses in about 4 seconds. The date is complete after about 3 seconds. A guest who stops scrolling still sees the date arrive. A guest who keeps scrolling moves the boat along faster, never slower.</p>
+    <div class="bars" data-bars="B"></div>
+    <div class="shots b3">
+      <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/now-lake-phone.jpg" alt="Phone: the lake has settled and the boat sets off from the left edge" loading="lazy"></button><figcaption><b>0 s</b> · lake settles, boat sets off</figcaption></figure>
+      <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/now-half-phone.jpg" alt="Phone: the boat halfway, half the date showing" loading="lazy"></button><figcaption><b>about 2 s</b> · no scrolling needed</figcaption></figure>
+      <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/now-date-phone.jpg" alt="Phone: the whole date, the boat gone" loading="lazy"></button><figcaption><b>about 4 s</b> · the date, then swipe on</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><h4>Reads as</h4><p>One swipe brings the morning. The boat delivers the date like a short film, with the song playing. One more swipe moves on to the celebrations.</p></div>
+      <div><h4>What changes</h4><p>The screen holds for about 1.3 screens on a phone and 1.4 on a computer, down from 3.7. Scrolling back up past the lake brings the boat back to the start, ready to sail again. With reduced motion turned on, the date simply appears.</p></div>
+      <div><h4>Why this one</h4><p>It is the shortest, and it takes away the moment of a still boat on empty water. That moment is where guests think the page has stopped. The hint (section 2) is then only needed once the date is done.</p></div>
+    </div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-a">
+    <div class="ohead"><b>A</b><h3 id="o-a">The same scene, in less than half the scrolling</h3></div>
+    <p>Nothing new, only tighter timing. The daybreak comes in over half a screen, and the boat crosses in under one screen on a phone, so it moves at close to the pace of the thumb. The date is complete after 1.2 screens instead of 2.9.</p>
+    <div class="bars" data-bars="A"></div>
+    <div class="facts">
+      <div><h4>Reads as</h4><p>The same as today, only brisker. The boat still follows the finger, forwards and back.</p></div>
+      <div><h4>What changes</h4><p>The screen holds for 1.6 screens on a phone and 1.8 on a computer, down from 3.7. Only numbers change: the length of the opening block and the points where each part starts and ends.</p></div>
+      <div><h4>The catch</h4><p>The guest still has to keep scrolling through the crossing. Someone who stops halfway sees a boat waiting on the water, so the hint matters more here.</p></div>
+    </div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-c">
+    <div class="ohead"><b>C</b><h3 id="o-c">Like A, and the page settles on the date</h3></div>
+    <p>A's timing, plus two resting points: the lit palace and the finished date (the pink pins). If the finger lifts between them, the page carries on to the nearer one by itself. This uses the browser's own scroll snapping, so it keeps the phone's natural feel.</p>
+    <div class="bars" data-bars="C"></div>
+    <div class="facts">
+      <div><h4>Reads as</h4><p>One swipe from the palace lands on the date, the way the lane already settles on each doorway when you swipe sideways.</p></div>
+      <div><h4>What changes</h4><p>The same lengths as A, plus two invisible markers that the page snaps to.</p></div>
+      <div><h4>The catch</h4><p>The page sometimes moves on its own, which some guests find odd. Phones and browsers snap a little differently, so it needs checking on an iPhone and an Android phone. Snapping must also stay off the lane and the photographs further down.</p></div>
+    </div>
+  </article>
+  <p class="tot" data-tot></p>
+</section>
+
+<section aria-labelledby="h-hint">
+  <h2 id="h-hint">2 · A hint to keep swiping up</h2>
+  <p>A small sign at the points where the screen holds still. On phones it says <b>Swipe up</b>, because that is the gesture. On computers it says <b>Scroll</b>. The lane's hint already works this way ("Swipe up or sideways to ride along"). It goes away as soon as the guest scrolls. Each style is shown in three places:</p>
+  <ul class="plain">
+    <li><b>On the palace</b>, in place of today's small "Scroll down ↓" at the bottom left, so guests learn the hint at the start.</li>
+    <li><b>Halfway across the lake</b>, if the guest stops. This only matters with A or C. With B the boat doesn't wait.</li>
+    <li><b>Under the finished date</b>, to say there is more: "Swipe up for the celebrations".</li>
+  </ul>
+
+  <article class="opt rec" aria-labelledby="o-h1">
+    <div class="ohead"><b>1</b><h3 id="o-h1">The lane's pill</h3><span class="tag">Recommended</span></div>
+    <p>The same dark pill and moving dot as the lane's "Swipe up or sideways to ride along", at the top of the sky. On the palace it takes the place and look of the "Tap to light the diyas" button, so the button seems to turn into the hint.</p>
+    <div class="shots hint">
+      <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/h1-palace-phone.jpg" alt="Phone, palace: a gold-edged pill at the bottom left reading Swipe up" loading="lazy"></button><figcaption>Palace</figcaption></figure>
+      <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/h1-empty-phone.jpg" alt="Phone, halfway: a dark pill at the top reading Swipe up to sail the boat" loading="lazy"></button><figcaption>Halfway (A, C)</figcaption></figure>
+      <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/h1-date-phone.jpg" alt="Phone, date: a dark pill at the top reading Swipe up for the celebrations" loading="lazy"></button><figcaption>Date done</figcaption></figure>
+      <figure class="dk"><button class="fr" type="button"><img src="boat-scroll/h1-date-desk.jpg" alt="Computer, date: a dark pill at the top reading Scroll on for the celebrations" loading="lazy"></button><figcaption>Date done, computer</figcaption></figure>
+    </div>
+    <div class="shots zoom"><figure><button class="fr" type="button"><img src="boat-scroll/z1-palace.jpg" alt="Close-up, palace: the gold-edged pill at the bottom left" loading="lazy"></button><figcaption>Close-up, palace</figcaption></figure><figure><button class="fr" type="button"><img src="boat-scroll/z1-empty.jpg" alt="Close-up, halfway: the dark pill at the top of the sky" loading="lazy"></button><figcaption>Close-up, halfway</figcaption></figure><figure><button class="fr" type="button"><img src="boat-scroll/z1-date.jpg" alt="Close-up, date done: the dark pill at the top of the sky" loading="lazy"></button><figcaption>Close-up, date done</figcaption></figure></div>
+    <div class="facts">
+      <div><h4>Reads as</h4><p>Words that say what comes next, in a style guests will meet again on the lane.</p></div>
+      <div><h4>Why this one</h4><p>One hint style for the whole page. It is the only one that can say <i>why</i> to swipe ("for the celebrations").</p></div>
+      <div><h4>The catch</h4><p>A box on top of the scene rather than part of it. It sits in the sky, away from the date, so it doesn't crowd it.</p></div>
+    </div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-h2">
+    <div class="ohead"><b>2</b><h3 id="o-h2">Chevrons</h3></div>
+    <p>Three stacked arrows at the bottom centre that light up one after another, pointing up on phones and down on computers. Under them, "Swipe up" or "Scroll" in the page's small spaced capitals. Gold on the palace, maroon on the lake.</p>
+    <div class="shots hint">
+      <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/h2-palace-phone.jpg" alt="Phone, palace: gold chevrons pointing up at the bottom centre, Swipe up" loading="lazy"></button><figcaption>Palace</figcaption></figure>
+      <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/h2-empty-phone.jpg" alt="Phone, halfway: maroon chevrons at the bottom centre, Swipe up" loading="lazy"></button><figcaption>Halfway (A, C)</figcaption></figure>
+      <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/h2-date-phone.jpg" alt="Phone, date: maroon chevrons under the date, Swipe up" loading="lazy"></button><figcaption>Date done</figcaption></figure>
+      <figure class="dk"><button class="fr" type="button"><img src="boat-scroll/h2-date-desk.jpg" alt="Computer, date: maroon chevrons pointing down, Scroll" loading="lazy"></button><figcaption>Date done, computer</figcaption></figure>
+    </div>
+    <div class="shots zoom"><figure><button class="fr" type="button"><img src="boat-scroll/z2-palace.jpg" alt="Close-up, palace: the gold chevrons" loading="lazy"></button><figcaption>Close-up, palace</figcaption></figure><figure><button class="fr" type="button"><img src="boat-scroll/z2-empty.jpg" alt="Close-up, halfway: the maroon chevrons under the boat" loading="lazy"></button><figcaption>Close-up, halfway</figcaption></figure><figure><button class="fr" type="button"><img src="boat-scroll/z2-date.jpg" alt="Close-up, date done: the maroon chevrons under the date" loading="lazy"></button><figcaption>Close-up, date done</figcaption></figure></div>
+    <div class="facts">
+      <div><h4>Reads as</h4><p>The familiar "there's more below" sign. Small, and understood without reading.</p></div>
+      <div><h4>What changes</h4><p>The same sign in all three places. Only its colour follows the scene.</p></div>
+      <div><h4>The catch</h4><p>Generic, the same as on many websites. It doesn't say what comes next.</p></div>
+    </div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-h3">
+    <div class="ohead"><b>3</b><h3 id="o-h3">A hand</h3></div>
+    <p>A finger that slides upwards in a soft round badge, as in Instagram's "swipe up". On the lake it sits high in the empty sky. On the palace it sits at the bottom. On computers it is a mouse with its wheel turning.</p>
+    <div class="shots hint">
+      <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/h3-palace-phone.jpg" alt="Phone, palace: a hand with a finger pointing up in a round badge at the bottom, Swipe up" loading="lazy"></button><figcaption>Palace</figcaption></figure>
+      <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/h3-empty-phone.jpg" alt="Phone, halfway: a hand in a white badge in the sky, Swipe up" loading="lazy"></button><figcaption>Halfway (A, C)</figcaption></figure>
+      <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/h3-date-phone.jpg" alt="Phone, date: a hand in a white badge in the sky, Swipe up" loading="lazy"></button><figcaption>Date done</figcaption></figure>
+      <figure class="dk"><button class="fr" type="button"><img src="boat-scroll/h3-date-desk.jpg" alt="Computer, date: a mouse in a white badge in the sky, Scroll" loading="lazy"></button><figcaption>Date done, computer</figcaption></figure>
+    </div>
+    <div class="shots zoom"><figure><button class="fr" type="button"><img src="boat-scroll/z3-palace.jpg" alt="Close-up, palace: the hand badge at the bottom" loading="lazy"></button><figcaption>Close-up, palace</figcaption></figure><figure><button class="fr" type="button"><img src="boat-scroll/z3-empty.jpg" alt="Close-up, halfway: the hand badge in the sky" loading="lazy"></button><figcaption>Close-up, halfway</figcaption></figure><figure><button class="fr" type="button"><img src="boat-scroll/z3-date.jpg" alt="Close-up, date done: the hand badge in the sky" loading="lazy"></button><figcaption>Close-up, date done</figcaption></figure></div>
+    <div class="facts">
+      <div><h4>Reads as</h4><p>The clearest of the four, even for guests who don't read English or don't notice small text.</p></div>
+      <div><h4>What changes</h4><p>A moving finger (in a still picture it's shown with its trail). It uses the sky, which is empty on a phone.</p></div>
+      <div><h4>The catch</h4><p>The largest of the four, and the most like an app's tutorial.</p></div>
+    </div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-h4">
+    <div class="ohead"><b>4</b><h3 id="o-h4">Written on the water</h3></div>
+    <p>The hint uses the invitation's own italic lettering. Halfway across, the date's empty place reads "Swipe up, and the boat brings the date", and the boat's wake wipes it away as the date appears. Under the finished date: "swipe up for the celebrations". On the palace: "swipe up" in gold.</p>
+    <div class="shots hint">
+      <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/h4-palace-phone.jpg" alt="Phone, palace: swipe up in gold italic at the bottom centre with a small arrow" loading="lazy"></button><figcaption>Palace</figcaption></figure>
+      <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/h4-empty-phone.jpg" alt="Phone, halfway: Swipe up, and the boat brings the date, written where the date will appear" loading="lazy"></button><figcaption>Halfway (A, C)</figcaption></figure>
+      <figure class="ph"><button class="fr" type="button"><img src="boat-scroll/h4-date-phone.jpg" alt="Phone, date: swipe up for the celebrations in small italic under the countdown" loading="lazy"></button><figcaption>Date done</figcaption></figure>
+      <figure class="dk"><button class="fr" type="button"><img src="boat-scroll/h4-date-desk.jpg" alt="Computer, date: scroll on for the celebrations in small italic under the countdown" loading="lazy"></button><figcaption>Date done, computer</figcaption></figure>
+    </div>
+    <div class="shots zoom"><figure><button class="fr" type="button"><img src="boat-scroll/z4-palace.jpg" alt="Close-up, palace: swipe up in gold italic" loading="lazy"></button><figcaption>Close-up, palace</figcaption></figure><figure><button class="fr" type="button"><img src="boat-scroll/z4-empty.jpg" alt="Close-up, halfway: Swipe up, and the boat brings the date, where the date will appear" loading="lazy"></button><figcaption>Close-up, halfway</figcaption></figure><figure><button class="fr" type="button"><img src="boat-scroll/z4-date.jpg" alt="Close-up, date done: swipe up for the celebrations under the countdown" loading="lazy"></button><figcaption>Close-up, date done</figcaption></figure></div>
+    <div class="facts">
+      <div><h4>Reads as</h4><p>Part of the invitation rather than an instruction. The most graceful choice.</p></div>
+      <div><h4>What changes</h4><p>Words only, set like "Friday · Udaipur". Halfway, they sit ahead of the boat, which then reveals the date over them.</p></div>
+      <div><h4>The catch</h4><p>The quietest, and easy to miss under the date on a small phone, the very place it is needed most.</p></div>
+    </div>
+  </article>
+
+  <div class="two">
+    <div class="notes"><b class="t">When · after a pause</b><span class="tag" style="align-self:flex-start">Recommended</span><p>The hint fades in only if the guest has not scrolled for 2 seconds while the screen is held, and fades out the moment they scroll. Guests who are already scrolling never see it. Guests who stop get a nudge.</p></div>
+    <div class="notes"><b class="t">When · straight away</b><p>The hint shows as soon as each held moment begins (the date is done, the palace is lit), and goes once the guest scrolls. This is how the lane's hint works today. It is seen by everyone, and it is on screen at the same moment as the date.</p></div>
+  </div>
+</section>
+
+<section class="ask" aria-labelledby="h-ask">
+  <h2 id="h-ask">What I need from you</h2>
+  <ol class="plain">
+    <li>How to shorten it: <b>B</b> (sails by itself), A (tighter timing) or C (A plus settling on the date)?</li>
+    <li>Which hint: <b>1</b> (the lane's pill), 2 (chevrons), 3 (a hand) or 4 (written on the water)?</li>
+    <li>When it shows: <b>after a 2-second pause</b>, or straight away?</li>
+    <li>Should the same hint replace "Scroll down ↓" on the palace? (Recommended: yes, so guests learn it once.)</li>
+  </ol>
+</section>
+</main>
+<dialog id="big" aria-label="Full size"></dialog>
+<script>
+/* scroll bars, in screens of scrolling from the lit palace; MAX is today's total to the lane */
+const MAX = 4.7;
+const NOW = {
+  phone: [['lake', 0, .89], ['empty', .89, 1.85], ['date', 1.85, 2.86], ['hold', 2.86, 3.7], ['leave', 3.7, 4.7]],
+  desk: [['lake', 0, .89], ['empty', .89, 1.99], ['date', 1.99, 2.44], ['hold', 2.44, 3.7], ['leave', 3.7, 4.7]],
+};
+const BARS = {
+  now: { phone: { segs: NOW.phone, done: 2.86 }, desk: { segs: NOW.desk, done: 2.44 } },
+  A: { phone: { segs: [['lake', 0, .45], ['empty', .45, .8], ['date', .8, 1.18], ['hold', 1.18, 1.6], ['leave', 1.6, 2.6]], done: 1.18 },
+       desk: { segs: [['lake', 0, .45], ['empty', .45, .95], ['date', .95, 1.15], ['hold', 1.15, 1.8], ['leave', 1.8, 2.8]], done: 1.15 } },
+  B: { phone: { segs: [['lake', 0, .45], ['auto', .45, 1.0], ['hold', 1.0, 1.3], ['leave', 1.3, 2.3]] },
+       desk: { segs: [['lake', 0, .45], ['auto', .45, 1.1], ['hold', 1.1, 1.4], ['leave', 1.4, 2.4]] } },
+  C: { phone: { segs: [['lake', 0, .45], ['empty', .45, .8], ['date', .8, 1.18], ['hold', 1.18, 1.6], ['leave', 1.6, 2.6]], stops: [0, 1.18] },
+       desk: { segs: [['lake', 0, .45], ['empty', .45, .95], ['date', .95, 1.15], ['hold', 1.15, 1.8], ['leave', 1.8, 2.8]], stops: [0, 1.15] } },
+};
+const pc = x => (x / MAX * 100).toFixed(2) + '%';
+const f1 = x => (Math.round(x * 10) / 10).toString();
+function bar(b) {
+  const segs = b.segs, end = segs[segs.length - 1][2];
+  let h = segs.map(([k, a, z], i) => `<div class="seg ${k}${i === segs.length - 1 ? ' end' : ''}" style="left:${pc(a)};width:${pc(z - a)}"></div>`).join('');
+  if (end < MAX - .01) h += `<div class="seg saved" data-t="${f1(MAX - end)} screens less" style="left:${pc(end)};width:${pc(MAX - end)}"></div>`;
+  if (b.done !== undefined && !b.stops) h += `<div class="mk" data-t="date done · ${f1(b.done)}" style="left:${pc(b.done)}"></div>`;
+  if (b.stops) h += b.stops.map((s, i) => `<div class="mk stop" data-t="${i ? 'settles here · ' + f1(s) : ''}" style="left:${pc(s)}"></div>`).join('');
+  return h;
+}
+const NAMES = { lake: 'palace to lake', empty: 'boat on empty water', date: 'date appears', hold: 'date done, held', leave: 'lane comes in', auto: 'boat sails by itself' };
+function describe(b) { return b.segs.map(([k, a, z]) => `${NAMES[k]} ${f1(a)} to ${f1(z)}`).join(', '); }
+document.querySelectorAll('[data-bars]').forEach(el => {
+  const o = BARS[el.dataset.bars];
+  el.innerHTML = [['phone', 'Phone'], ['desk', 'Computer']].map(([k, n]) => {
+    const b = o[k], end = b.segs[b.segs.length - 1][2];
+    return `<div class="lab"><b>${n}</b>${f1(end)} screens</div><div class="bar" role="img" aria-label="${n}, in screens of scrolling: ${describe(b)}">${bar(b)}</div>`;
+  }).join('') + `<div></div><div class="scale" aria-hidden="true">${[0, 1, 2, 3, 4].map(s => `<span style="left:${pc(s)}">${s ? s : '0 screens'}</span>`).join('')}</div>`;
+});
+document.querySelector('[data-tot]').innerHTML = 'From the lit palace to the lane, in screens of scrolling: <b>now 4.7</b> on both · <b>B</b> 2.3 phone, 2.4 computer · <b>A</b> 2.6 phone, 2.8 computer · <b>C</b> as A, but a single swipe reaches the date.';
+
+/* full size */
+const dlg = document.getElementById('big');
+document.addEventListener('click', e => {
+  if (e.target.closest('dialog')) { dlg.close(); return; }
+  const b = e.target.closest('.fr'); if (!b) return;
+  const n = b.firstElementChild.cloneNode(true); n.classList.add('big'); n.loading = 'eager';
+  const r = b.getBoundingClientRect(); if (r.width / r.height > innerWidth / innerHeight) n.classList.add('wide');
+  dlg.replaceChildren(n); dlg.showModal();
+});
+</script>
+</html>

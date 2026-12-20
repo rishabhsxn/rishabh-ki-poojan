@@ -39,7 +39,10 @@ a{color:var(--diya)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--diya);outline-offset:4px}
 
 /* ---------- Hero ---------- */
-.stage{position:relative;height:470vh}
+/* the stage holds the screen for 1.3 screens on a phone, 1.4 on anything wider: half a screen for the palace to give way to the morning lake,
+   then the boat sails across by itself (see dayDraw) */
+.stage{position:relative;height:230vh}
+@media (min-width:760px){.stage{height:240vh}}
 .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;cursor:pointer;background:#070d1f;user-select:none;-webkit-user-select:none}
 .hero.lit{cursor:default}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -61,7 +64,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--diya);outline-offse
 .hero-bottom{position:absolute;left:clamp(18px,5vw,56px);bottom:clamp(22px,4.5vh,44px);pointer-events:none}
 .pill{pointer-events:auto;font:inherit;font-size:.8rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--marble);background:rgba(10,18,38,.55);border:1px solid rgba(242,176,74,.7);border-radius:999px;padding:.85em 1.6em;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .pill:hover{background:rgba(242,176,74,.18)}
-.onward{pointer-events:auto;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--marble);padding:.85em 0;display:none;text-shadow:0 1px 10px rgba(7,13,31,.9)}
+/* once lit, the button's place shows a pill in its likeness, "Swipe up" (or "Scroll down" with a mouse), from when the page lets go */
+.onward{pointer-events:none;display:none;align-items:center;gap:.7em;font-size:.8rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--marble);background:rgba(10,18,38,.55);border:1px solid rgba(242,176,74,.7);border-radius:999px;padding:.55em 1.5em .55em .9em;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.onward svg{flex:none;width:28px;height:28px;overflow:visible}
 .hero.flying .hero-bottom{visibility:hidden}
 /* corner controls: the music button keeps the corner once the song starts; back-to-top stacks above it */
 .ctl{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid rgba(240,217,160,.6);background:rgba(14,22,52,.72);color:#f0d9a0;display:grid;place-items:center;cursor:pointer;opacity:0;--lift:0px;transform:translateY(calc(var(--lift) + 12px));pointer-events:none;transition:opacity .4s,transform .4s,background .3s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -76,7 +81,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--diya);outline-offse
 .snd[aria-pressed="true"] .w{opacity:0;animation:none}
 .snd[aria-pressed="true"] .x{opacity:1}
 .hero.lit #light{display:none}
-.hero.lit .onward{display:inline-block}
+.hero.lit .onward{display:inline-flex;animation:hintin 1.2s ease 3.4s both}
+@keyframes hintin{from{opacity:0}}
 
 /* ---------- After the palace: everything below sits on the same night water ---------- */
 .sink{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(rgba(7,13,31,0),var(--water));pointer-events:none}
@@ -158,13 +164,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--diya);outline-offse
 .ev .dress{width:58cqw;display:block;margin:1.5cqw auto 0}
 .rick{position:absolute;bottom:5%;left:max(4%,calc(50% - 330px));height:24%;aspect-ratio:220/150;will-change:transform;pointer-events:none}
 .rick svg{width:100%;height:100%;overflow:visible}
-.lhint{position:absolute;left:50%;top:max(14px,2.2%);z-index:3;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(43,20,28,.84);color:#fff6e9;font-size:.74rem;line-height:1.3;letter-spacing:.04em;white-space:nowrap;pointer-events:none;transition:opacity .6s}
-.lhint svg{flex:none;width:28px;height:28px;overflow:visible}
+.lhint,.dhint{position:absolute;left:50%;top:max(14px,2.2%);z-index:3;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(43,20,28,.84);color:#fff6e9;font-size:.74rem;line-height:1.3;letter-spacing:.04em;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.lhint svg,.dhint svg{flex:none;width:28px;height:28px;overflow:visible}
 .lhint .dt{animation:updown 2.6s ease-in-out infinite}
 @keyframes updown{0%{transform:translate(0,7px);opacity:0}12%{opacity:1}42%,55%{transform:translate(0,-7px)}85%{transform:translate(-10px,-7px);opacity:1}100%{transform:translate(-10px,-7px);opacity:0}}
-.lhint .fine{display:none}
-@media (hover:hover) and (pointer:fine){.lhint .fine{display:inline}.lhint .coarse{display:none}}
+:is(.lhint,.dhint,.onward) .fine{display:none}
+@media (hover:hover) and (pointer:fine){:is(.lhint,.dhint,.onward) .fine{display:inline}:is(.lhint,.dhint,.onward) .coarse{display:none}}
 .lhint.gone{opacity:0}
+/* the same pill over the daybreak and the morning lake, when a guest stops (see hintTick): "Swipe up to reveal date" until the boat sets off, then, once the whole date is showing, "Swipe up for events" */
+.dhint{opacity:0}
+.dhint.on{opacity:1}
+.dhint:not(.go) .k-go,.dhint.go .k-sail{display:none}
+.dhint .dt,.onward .dt{animation:rise 2.6s ease-in-out infinite}
+@keyframes rise{0%{transform:translate(0,7px);opacity:0}15%{opacity:1}60%{transform:translate(0,-7px);opacity:1}85%,100%{transform:translate(0,-7px);opacity:0}}
 .ldots{position:absolute;left:0;right:0;bottom:max(6px,1.2%);z-index:3;display:flex;justify-content:center;gap:2px}
 .ldots button{position:relative;width:26px;height:26px;border:0;padding:0;background:none;display:grid;place-items:center;cursor:pointer}
 .ldots i{width:8px;height:8px;border-radius:50%;background:rgba(122,23,48,.28);transition:background .3s,transform .3s}
@@ -350,7 +362,7 @@ html.static *{transition:none!important}
   html{scroll-behavior:auto}
   .pre,.post,.hero.lit .pre,.hero.lit .post{transition:none}
   .rv,.pn .r{transition:none;opacity:1;transform:none;filter:none}
-  .lamp,#day .rp,#day .bob,#night .rip,.lhint .dt,.snd .w2,.pring,.sv-sl.kb .fg,.wl-note.drop,.wl-note.glow{animation:none}
+  .lamp,#day .rp,#day .bob,#night .rip,.lhint .dt,.dhint .dt,.onward .dt,.hero.lit .onward,.snd .w2,.pring,.sv-sl.kb .fg,.wl-note.drop,.wl-note.glow{animation:none}
 }
 </style>
 </head>
@@ -373,10 +385,11 @@ html.static *{transition:none!important}
   </div>
   <div class="hero-bottom">
     <button id="light" class="pill" type="button">Tap to light the diyas</button>
-    <span class="onward">Scroll down ↓</span>
+    <span class="onward"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 24V4" fill="none" stroke="#fff6e9" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="2 2.5"/><circle class="dt" cx="14" cy="14" r="4.5" fill="#fff6e9"/></svg><span class="coarse">Swipe up</span><span class="fine">Scroll down</span></span>
   </div>
   <div id="glow" aria-hidden="true"></div>
   <div id="day"><div class="L" id="dscn"><svg class="L" id="dsky" viewBox="0 0 400 700" aria-hidden="true"></svg><svg class="L" id="dnoon" viewBox="0 0 400 700" aria-hidden="true"></svg><svg class="L" id="dland" viewBox="0 0 400 700" aria-hidden="true"></svg><svg class="L rp" id="drip0" viewBox="0 0 400 700" aria-hidden="true"></svg><svg class="L rp" id="drip1" viewBox="0 0 400 700" aria-hidden="true"></svg></div><svg class="L" id="dboat" viewBox="0 0 400 700" aria-hidden="true"></svg><div class="L" id="ddtw"><svg class="L" id="ddt" viewBox="0 0 400 700" role="img" aria-label="Save the date: Friday 29 January 2027, Udaipur"></svg></div></div>
+  <div class="dhint" id="dhint" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M14 24V4" fill="none" stroke="#fff6e9" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="2 2.5"/><circle class="dt" cx="14" cy="14" r="4.5" fill="#fff6e9"/></svg><span class="coarse k-sail">Swipe up to reveal date</span><span class="coarse k-go">Swipe up for events</span><span class="fine k-sail">Scroll to reveal date</span><span class="fine k-go">Scroll for events</span></div>
 </div>
 </header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="archClip" clipPathUnits="objectBoundingBox"><path id="acp"/></clipPath></defs></svg>
@@ -848,20 +861,22 @@ html.static *{transition:none!important}
     var done=clamp((fly-.93)/.07);if(done>0){g.globalAlpha=done;g.fillStyle='#f6ead2';g.fillRect(0,0,W,H);g.globalAlpha=1;}
   }
 
-  /* once the daybreak starts to cover the palace (8% of the way down the stage) the palace is no longer redrawn:
+  /* s is how far the page has scrolled into the stage, in screens. The camera pushes in over the first .3 of a screen,
+     while the daybreak covers the palace (it starts at .1 and is whole at .3; see dayDraw in the scenery script).
+     Once the daybreak starts to cover the palace the palace is no longer redrawn:
      its last frame is scaled up instead, which the graphics chip does almost for free; scrolling back up redraws it */
-  var FREEZE=.08,frozen=0;
+  var FREEZE=.1,frozen=0;
   function freezeFrame(){var f=fly;fly=frozen;draw(performance.now());fly=f;cv.style.transformOrigin=Cx.toFixed(1)+'px '+Cy.toFixed(1)+'px';}
   function onScroll(){
-    var range=stage.offsetHeight-hero.offsetHeight,top=stage.getBoundingClientRect().top,P=range>0?clamp(-top/range):0;
-    var q=clamp(P/.2);fly=q*q*(3-2*q)*.11;covered=P>.22;
-    var fz=P>FREEZE&&!reduce&&litAt!==null;
+    var s=Math.max(0,-stage.getBoundingClientRect().top/hero.offsetHeight);
+    var q=clamp(s/.3);fly=q*q*(3-2*q)*.11;covered=s>.33;
+    var fz=s>FREEZE&&!reduce&&litAt!==null;
     if(fz&&!frozen){frozen=fly;freezeFrame();}
     if(fz)cv.style.transform='translateZ(0) scale('+((DF-frozen*CMAX)/(DF-fly*CMAX)).toFixed(4)+')';
     else if(frozen){frozen=0;cv.style.transform='';}
     if(!covered&&!fz&&visible&&!raf&&!reduce)raf=requestAnimationFrame(loop);
-    if(P>.02&&litAt===null)ignite();
-    hero.classList.toggle('flying',P>.05);
+    if(s>.03&&litAt===null)ignite();
+    hero.classList.toggle('flying',s>.07);
     if(reduce)draw(0);
   }
   function loop(now){
@@ -1169,13 +1184,13 @@ if (STATIC) document.documentElement.classList.add('static');
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
 document.querySelectorAll('.rv').forEach(e => io.observe(e));
 const hstage = $('#stage'), hero = $('#hero'), day = $('#day'), glow = $('#glow'), dscn = $('#dscn'), dboat = $('#dboat'), ddt = $('#ddt'), noon = $('#dnoon'), ddtw = $('#ddtw'), htop = hero.querySelector('.hero-top');
-const ride = $('#ride'), lane = $('#lane'), rick = $('#rick'), dusk = $('#dusk'), lhint = $('#lhint'), ground = lane.querySelector('.ground'), eve = $('#eve'), nite = $('#nite');
+const ride = $('#ride'), lane = $('#lane'), rick = $('#rick'), dusk = $('#dusk'), lhint = $('#lhint'), dhint = $('#dhint'), ground = lane.querySelector('.ground'), eve = $('#eve'), nite = $('#nite');
 let VW = 1, VH = 1, U = 1, OX = 0, M = {}, cen = [];
 const absTop = el => el.getBoundingClientRect().top + scrollY;
 function measure() {
   VW = hero.clientWidth; VH = hero.clientHeight; U = Math.min(VW / 400, VH / 700); OX = (VW - 400 * U) / 2;
   const oy = (VH - 700 * U) / 2, hz = window.__hz || VH * .6;
-  M = { ht: absTop(hstage), hl: hstage.offsetHeight - VH, sh: hz - (oy + HOR * U), rt: absTop(ride), rl: ride.offsetHeight - lane.offsetHeight, lw: lane.clientWidth, et: absTop(eve), el: Math.max(innerHeight / 2, eve.offsetHeight - $('#wishes').offsetHeight - innerHeight) };   /* night falls over the venue; the wishes below it are all night (half a screen at least, so a very tall screen gets there too) */
+  M = { ht: absTop(hstage), hl: hstage.offsetHeight - VH, L: (hstage.offsetHeight - VH) / VH, sh: hz - (oy + HOR * U), rt: absTop(ride), rl: ride.offsetHeight - lane.offsetHeight, lw: lane.clientWidth, et: absTop(eve), el: Math.max(innerHeight / 2, eve.offsetHeight - $('#wishes').offsetHeight - innerHeight) };   /* night falls over the venue; the wishes below it are all night (half a screen at least, so a very tall screen gets there too) */
   cen = panels.map(p => p.offsetLeft + p.offsetWidth / 2);
 }
 
@@ -1275,33 +1290,67 @@ addEventListener('keydown', e => {
   const k = Math.round(fAt(scrollY));
   if (e.key === 'ArrowRight') { laneGo(k + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { laneGo(k - 1); e.preventDefault(); }
 });
-function update(y) {
-  /* daybreak over the same lake, then the boat crosses and the date is left in its wake */
-  const p = clamp((y - M.ht) / M.hl);
-  if (p < 1.01) {
-    const d = ez(seg(p, .07, .2));
-    day.style.opacity = d; day.style.visibility = d > 0 ? 'visible' : 'hidden';
-    glow.style.opacity = Math.sin(Math.PI * seg(p, .05, .24)) * .9;
-    htop.style.opacity = 1 - seg(p, .05, .11);
-    const sh = M.sh * (1 - ez(seg(p, .16, .34)));
-    day.style.transform = `translate3d(0,${sh.toFixed(1)}px,0)`;
-    dscn.style.transform = `scale(${(1.07 - ez(seg(p, .07, .34)) * .07).toFixed(4)})`;
-    noon.style.opacity = seg(p, .3, .75).toFixed(3);
-    const half = VW / U / 2, bx = lerp(200 - half - 80, 200 + half + 90, seg(p, .24, .9));
-    dboat.style.transform = `translate3d(${(bx * U).toFixed(1)}px,0,0)`;
-    const cut = calm && !STATIC ? 0 : Math.max(0, VW - (OX + (bx - 62) * U));        /* the date shows only behind the boat: a window slides, the date stays put */
-    ddtw.style.transform = `translate3d(${(-cut).toFixed(1)}px,0,0)`; ddt.style.transform = `translate3d(${cut.toFixed(1)}px,0,0)`;
-  }
+/* ----- daybreak over the same lake, then the boat crosses and the date is left in its wake.
+   s is how far the page has scrolled into the stage, in screens. The palace gives way to the morning lake over the first half screen.
+   Once the lake has settled (at BA) the boat sets off by itself and crosses in SAIL ms, so nobody has to scroll for the date.
+   Scrolling on moves it faster, never back; scrolling back up to the palace brings it back to the start.
+   With reduced motion it doesn't sail by itself: it follows the scroll, and the date shows whole. ----- */
+const BA = .45, DATE_R = 318;   /* the lake has settled, in screens; the date's right edge, in the scene's 400-wide units */
+let t0 = null, boatB = 0, dateDone = false, doneAt = 0;
+const sailing = () => t0 !== null && boatB < 1;
+function dayDraw(y, now) {
+  const s = Math.max(0, (y - M.ht) / VH);
+  const d = ez(seg(s, .1, .3));
+  day.style.opacity = d; day.style.visibility = d > 0 ? 'visible' : 'hidden';
+  glow.style.opacity = Math.sin(Math.PI * seg(s, .07, .36)) * .9;
+  htop.style.opacity = 1 - seg(s, .07, .16);
+  const sh = M.sh * (1 - ez(seg(s, .24, BA)));
+  day.style.transform = `translate3d(0,${sh.toFixed(1)}px,0)`;
+  dscn.style.transform = `scale(${(1.07 - ez(seg(s, .1, BA)) * .07).toFixed(4)})`;
+  /* the boat goes from just off the left edge to just off the right one: about 4 s on a phone, 5.7 on a 1440-wide screen (the date is whole after about 3.2 and 3.6) */
+  const half = VW / U / 2, x0 = 200 - half - 80, x1 = 200 + half + 90, SAIL = Math.min(6500, 3200 + 1.5 * (x1 - x0) * U);
+  const bs = seg(s, BA, Math.max(BA + .2, M.L - .3));       /* where the scroll alone would put it: across by .3 of a screen before the stage lets go */
+  if (s < .1) t0 = null;
+  else if (t0 === null && s >= BA && !calm) t0 = now;
+  let b = bs;
+  if (t0 !== null) { const bt = clamp((now - t0) / SAIL); if (bs > bt) t0 = now - bs * SAIL; b = Math.max(bt, bs); }   /* scrolling ahead moves the clock on with it */
+  boatB = b;
+  noon.style.opacity = seg(b, .09, .77).toFixed(3);
+  const bx = lerp(x0, x1, b);
+  dboat.style.transform = `translate3d(${(bx * U).toFixed(1)}px,0,0)`;
+  const cut = calm && !STATIC ? 0 : Math.max(0, VW - (OX + (bx - 62) * U));        /* the date shows only behind the boat: a window slides, the date stays put */
+  ddtw.style.transform = `translate3d(${(-cut).toFixed(1)}px,0,0)`; ddt.style.transform = `translate3d(${cut.toFixed(1)}px,0,0)`;
+  const done = calm && !STATIC ? d > .95 : bx - 62 >= DATE_R;   /* the whole date is showing behind the boat (with reduced motion, once the daybreak is in) */
+  if (done && !dateDone) doneAt = now; dateDone = done;
+}
+function update(y, now = performance.now()) {
+  dayDraw(y, now);
   laneDraw(y);
   /* evening comes on over the venue */
   const e = clamp((y - M.et) / M.el);
   nite.style.opacity = seg(e, .3, .62); eve.classList.toggle('lit', e > .16);
 }
+/* The lake's hint: from where the palace's pill goes (.07 of a screen) until the stage lets go, whenever the page has been still for 1 s.
+   Until the boat sets off it says "Swipe up to reveal date" (a short swipe can stop the page before the lake has settled, and then nothing moves).
+   While the boat is revealing the date it doesn't show. Once the whole date is showing it says "Swipe up for events", from 1 s after the date is whole.
+   With reduced motion the date shows whole as soon as the daybreak is in (.3 of a screen), so "Swipe up for events" can come from there.
+   It goes the moment the page scrolls, and stops for good once the guest has been down to the lane. */
+let sy = scrollY, still = 0, hintOn = false, sawLane = false;
+function hintTick(now) {
+  const s = (scrollY - M.ht) / VH;
+  if (s > M.L + .5) sawLane = true;
+  const go = dateDone, revealing = !go && t0 !== null;
+  const on = !sawLane && s > .07 && s <= M.L + .02 && now - still > 1000 && !revealing && (!go || now - doneAt > 1000);
+  if (on !== hintOn) { hintOn = on; if (on) dhint.classList.toggle('go', go); dhint.classList.toggle('on', on); }   /* the wording changes only as it comes in, never while it fades out */
+}
 let cy = scrollY, last = -1;
 const EASE = matchMedia('(pointer: coarse)').matches ? .5 : .14;   /* a phone's scrolling already glides, so follow it closely; ease mouse-wheel steps on a computer */
 function frame(now) {
   if (gl) glideStep(now);
-  const t = scrollY; cy += (t - cy) * (calm || follow ? 1 : EASE); if (Math.abs(t - cy) < .3) cy = t; if (cy !== last) { update(cy); last = cy; }
+  const t = scrollY; if (t !== sy) { sy = t; still = now; }
+  cy += (t - cy) * (calm || follow ? 1 : EASE); if (Math.abs(t - cy) < .3) cy = t;
+  if (cy !== last) { update(cy, now); last = cy; } else if (sailing()) dayDraw(cy, now);
+  hintTick(now);
   requestAnimationFrame(frame);
 }
 addEventListener('resize', () => { measure(); last = -1; }); new ResizeObserver(() => { measure(); last = -1; }).observe(document.body);
