@@ -1357,9 +1357,10 @@ function useList(d) {
     cimg.sizes = Math.ceil(cov.offsetWidth * .81) + 'px'; cimg.srcset = srcset(c); cimg.src = smallest(c);
     whenReady(cimg).then(() => cimg.classList.add('ld'));
     meta.textContent = `${list.length} photos · ${fine.matches ? 'click' : 'tap'} to watch`;
-    /* the story ring: n segments with small gaps, the first starting just right of the top */
+    /* the story ring: n segments with small gaps, the first starting just right of the top, in Instagram's colours: yellow at the bottom left to purple at the top right
+       (the gradient runs top left to bottom right because the ring is turned a quarter back, and the gradient turns with it) */
     const n = list.length, sr = 121.5, gap = n > 1 ? 9 : 0, sl = 2 * Math.PI * sr / n;
-    $('#pseg').innerHTML = `<defs><linearGradient id="pgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2a900"/><stop offset=".5" stop-color="#d81b60"/><stop offset="1" stop-color="#7a1730"/></linearGradient></defs><circle cx="142" cy="142" r="${sr}" fill="none" stroke="url(#pgr)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(sl - gap).toFixed(2)} ${gap}" transform="rotate(${(-90 + gap / 2 / sr * 57.2958).toFixed(2)} 142 142)"/>`;
+    $('#pseg').innerHTML = `<defs><linearGradient id="pgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><circle cx="142" cy="142" r="${sr}" fill="none" stroke="url(#pgr)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(sl - gap).toFixed(2)} ${gap}" transform="rotate(${(-90 + gap / 2 / sr * 57.2958).toFixed(2)} 142 142)"/>`;
     cov.disabled = false; cov.setAttribute('aria-label', `Watch our story, ${list.length} photos`);
     try { if (localStorage.getItem('rp-story-seen') === sig) cov.classList.add('seen'); } catch (e) {}
 }
