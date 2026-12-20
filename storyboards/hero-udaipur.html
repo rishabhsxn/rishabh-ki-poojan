@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Udaipur under the names</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Five ways to stop UDAIPUR crowding the names on the lit first screen. Pictures are screenshots of the local page (website/index.html) with each option drawn in,
+   at 390 x 844 and 360 x 640 (top 440 px) and 1440 x 900 (a crop round the names). */
+:root{
+  --paper:#f5eee3; --card:#fffaf3; --ink:#2a1c18; --soft:#6c5a50; --line:#e4d5c1;
+  --accent:#7a1730; --on-accent:#fff8ef; --pick:#c2185b; --pick-bg:#fbe2ec; --bezel:#1d1720; --gold:#b8892e;
+  --display:"Cormorant Garamond","Times New Roman",serif;
+  --body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --deva:"Tiro Devanagari Hindi","Kohinoor Devanagari",serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#17121a; --card:#211a25; --ink:#f2e7d8; --soft:#b8a797; --line:#3b3040;
+  --accent:#f2a2b6; --on-accent:#2a0f1a; --pick:#ff86b4; --pick-bg:#3d1d2c; --bezel:#050306; --gold:#e0b85a; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;font-size:1.02rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:clamp(40px,6vw,64px)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+h3{font-size:clamp(1.4rem,3vw,1.75rem);font-weight:600}
+p{margin:0;max-width:72ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--soft);font-size:1.06rem}
+header,section{display:flex;flex-direction:column;gap:16px}
+.deva{font-family:var(--deva);font-weight:400;letter-spacing:.02em;white-space:nowrap}
+.tag{font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--pick);background:var(--pick-bg);border-radius:999px;padding:.25em .75em;white-space:nowrap}
+
+/* the drawing */
+.sym{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:clamp(12px,2vw,22px);align-items:stretch}
+.tile{border-radius:16px;display:grid;place-items:center;padding:clamp(18px,4vw,36px);border:1px solid var(--line)}
+.tile svg{width:min(100%,180px);height:auto}
+.tile.cream{background:#fdf6e8;color:#c9a24a}
+.tile.night{background:#0a1226;color:#f0d9a0;border-color:transparent}
+.tile.night svg{filter:drop-shadow(0 0 6px rgba(242,176,74,.6)) drop-shadow(0 0 18px rgba(242,176,74,.3))}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+ul.plain{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+.notes ul.plain{gap:6px;font-size:.95rem}
+@media (max-width:760px){.sym{grid-template-columns:1fr 1fr}.sym .notes{grid-column:1/-1}}
+
+/* one placement */
+.opt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.6vw,26px);display:flex;flex-direction:column;gap:16px}
+.opt.rec{border:2px solid var(--pick)}
+.ohead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ohead b{font-family:var(--display);font-size:2rem;font-weight:600;color:var(--accent);line-height:1}
+.shots{display:grid;grid-template-columns:.462fr 1.174fr 1.6fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+.shots.tall{grid-template-columns:.462fr 1.5fr 1.6fr}
+.shots.gate{grid-template-columns:.462fr .96fr 1.6fr}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+figure a{display:block;border-radius:12px;overflow:hidden;background:#0a1226;line-height:0}
+figure.ph a{border-radius:14px;box-shadow:0 0 0 4px var(--bezel)}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:.78rem;color:var(--soft);letter-spacing:.02em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;font-size:.94rem}
+.facts h4{margin:0 0 2px;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.facts p{max-width:none}
+@media (max-width:760px){
+  .shots,.shots.tall,.shots.gate{grid-template-columns:.462fr 1.15fr}
+  .shots figure.dk{grid-column:1/-1}
+  .facts{grid-template-columns:1fr}
+}
+
+/* forms on the card */
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.forms figure{padding:10px;border-radius:18px;border:1px solid transparent}
+.forms figure.rec{border-color:var(--pick);background:var(--card)}
+.forms .lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.forms .lab b{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--accent);line-height:1.15}
+@media (max-width:760px){.forms{grid-template-columns:1fr}}
+
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;gap:12px}
+ol.plain{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+
+.shots3{display:grid;grid-template-columns:1.696fr 1.696fr 2.8fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+@media (max-width:760px){.shots3{grid-template-columns:1fr 1fr}.shots3 figure.dk{grid-column:1/-1}}
+.phones6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.4vw,16px)}
+@media (max-width:760px){.phones6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.phones6 b{font-family:var(--display);font-size:1.15rem;font-weight:600;color:var(--accent)}
+.done{background:var(--card);border:1px solid var(--line);border-left:4px solid #3f7f86;border-radius:12px;padding:14px 18px;font-size:.95rem}
+.opt .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.opt .facts{grid-template-columns:1fr}}
+
+.trio{display:grid;grid-template-columns:1.266fr .462fr 1.6fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+.duo{display:grid;grid-template-columns:.462fr 1.587fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+@media (max-width:760px){.trio{grid-template-columns:1.266fr .462fr}.trio figure.dk{grid-column:1/-1}.duo{grid-template-columns:1fr}}
+figure.art a{background:#f8eedc}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,16px)}
+.phones4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
+@media (max-width:760px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.phones4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid3 b,.phones4 b{font-family:var(--display);font-size:1.15rem;font-weight:600;color:var(--accent)}
+.pose{display:grid;grid-template-columns:1.266fr .462fr 1.266fr .462fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+@media (max-width:760px){.pose{grid-template-columns:1.266fr .462fr}}
+.tri{display:grid;grid-template-columns:.886fr .818fr 2.38fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+@media (max-width:760px){.tri{grid-template-columns:.886fr .818fr}.tri figure.dk{grid-column:1/-1}}
+figure.ph a{background:#0a1226}
+</style>
+
+<main>
+<header>
+  <p class="eyebrow">Storyboard · The title · picked: B</p>
+  <h1>Udaipur under the names</h1>
+  <p class="lede">On a phone, UDAIPUR sits too close to Poojan once the diyas are lit. Here are five ways to fix it, each on the lit first screen on a phone, a small phone (360 × 640) and a computer. Tap a picture to open it full size.</p>
+  <p class="done"><b>Built:</b> B, the gold divider between the names and UDAIPUR, is in <code>website/index.html</code>.</p>
+</header>
+<section aria-labelledby="h-each">
+  <h2 id="h-each">The options</h2>
+  <article class="opt" aria-labelledby="o-now">
+    <div class="ohead"><b>Now</b><h3 id="o-now">As it is</h3></div>
+    <p>UDAIPUR in small capitals, just under the names. On a phone the tail of the j in Poojan hangs down almost onto it.</p>
+    <div class="tri">
+      <figure class="ph"><a href="hero-udaipur/now-phone.jpg"><img src="hero-udaipur/now-phone.jpg" alt="As it is, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="ph"><a href="hero-udaipur/now-small.jpg"><img src="hero-udaipur/now-small.jpg" alt="As it is, small phone" loading="lazy"></a><figcaption>Small phone</figcaption></figure>
+      <figure class="dk"><a href="hero-udaipur/now-desk.jpg"><img src="hero-udaipur/now-desk.jpg" alt="As it is, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>The problem</h4><p>The gap is set as a share of the small text, so it is the same on every screen, but on a phone Poojan is on a line of its own and its j reaches down into the gap.</p></div></div>
+  </article>
+  <article class="opt" aria-labelledby="o-space">
+    <div class="ohead"><b>A</b><h3 id="o-space">More space</h3></div>
+    <p>The same UDAIPUR, moved down to leave a clear gap under the names.</p>
+    <div class="tri">
+      <figure class="ph"><a href="hero-udaipur/space-phone.jpg"><img src="hero-udaipur/space-phone.jpg" alt="More space, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="ph"><a href="hero-udaipur/space-small.jpg"><img src="hero-udaipur/space-small.jpg" alt="More space, small phone" loading="lazy"></a><figcaption>Small phone</figcaption></figure>
+      <figure class="dk"><a href="hero-udaipur/space-desk.jpg"><img src="hero-udaipur/space-desk.jpg" alt="More space, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>The smallest change. It fixes the crowding, but the line can look as if it has drifted away from the names.</p></div></div>
+  </article>
+  <article class="opt rec" aria-labelledby="o-divider">
+    <div class="ohead"><b>B</b><h3 id="o-divider">A gold divider</h3><span class="tag">Recommended</span></div>
+    <p>A thin gold line with a small diamond between the names and UDAIPUR, the same divider as under <i>Us, so far</i> and <i>Leave us a note</i>.</p>
+    <div class="tri">
+      <figure class="ph"><a href="hero-udaipur/divider-phone.jpg"><img src="hero-udaipur/divider-phone.jpg" alt="A gold divider, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="ph"><a href="hero-udaipur/divider-small.jpg"><img src="hero-udaipur/divider-small.jpg" alt="A gold divider, small phone" loading="lazy"></a><figcaption>Small phone</figcaption></figure>
+      <figure class="dk"><a href="hero-udaipur/divider-desk.jpg"><img src="hero-udaipur/divider-desk.jpg" alt="A gold divider, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>A deliberate pause rather than a gap. UDAIPUR stays in the same small capitals as <i>Welcome to the wedding of</i> above, so the names are framed top and bottom.</p></div><div><h4>Movement</h4><p>It fades in with the names.</p></div></div>
+  </article>
+  <article class="opt" aria-labelledby="o-italic">
+    <div class="ohead"><b>C</b><h3 id="o-italic">"in Udaipur", in italics</h3></div>
+    <p>Lower case, in the italic serif, in pale gold, so it reads as the end of the sentence: <i>Welcome to the wedding of Rishabh &amp; Poojan in Udaipur</i>.</p>
+    <div class="tri">
+      <figure class="ph"><a href="hero-udaipur/italic-phone.jpg"><img src="hero-udaipur/italic-phone.jpg" alt=""in Udaipur", in italics, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="ph"><a href="hero-udaipur/italic-small.jpg"><img src="hero-udaipur/italic-small.jpg" alt=""in Udaipur", in italics, small phone" loading="lazy"></a><figcaption>Small phone</figcaption></figure>
+      <figure class="dk"><a href="hero-udaipur/italic-desk.jpg"><img src="hero-udaipur/italic-desk.jpg" alt=""in Udaipur", in italics, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>Softer and more personal. Because it is a different kind of type from the names, it does not crowd them even close up.</p></div><div><h4>Watch out</h4><p>Before the tap the page already says <i>to a wedding in Udaipur</i>, so the words repeat.</p></div></div>
+  </article>
+  <article class="opt" aria-labelledby="o-at">
+    <div class="ohead"><b>D</b><h3 id="o-at">"At Udaipur"</h3></div>
+    <p>Your suggestion: AT UDAIPUR in the same small capitals, with the extra space of A.</p>
+    <div class="tri">
+      <figure class="ph"><a href="hero-udaipur/at-phone.jpg"><img src="hero-udaipur/at-phone.jpg" alt=""At Udaipur", phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="ph"><a href="hero-udaipur/at-small.jpg"><img src="hero-udaipur/at-small.jpg" alt=""At Udaipur", small phone" loading="lazy"></a><figcaption>Small phone</figcaption></figure>
+      <figure class="dk"><a href="hero-udaipur/at-desk.jpg"><img src="hero-udaipur/at-desk.jpg" alt=""At Udaipur", computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>Clear, and common on Indian wedding cards. The space does the work of fixing the crowding; the word itself does not change it.</p></div><div><h4>Watch out</h4><p>Elsewhere the page says <i>in Udaipur</i>, so I would match that: either word works with this layout.</p></div></div>
+  </article>
+  <article class="opt" aria-labelledby="o-dates">
+    <div class="ohead"><b>E</b><h3 id="o-dates">Dates and place</h3></div>
+    <p>28–29 JAN · UDAIPUR, with the extra space of A, so the first screen also says when.</p>
+    <div class="tri">
+      <figure class="ph"><a href="hero-udaipur/dates-phone.jpg"><img src="hero-udaipur/dates-phone.jpg" alt="Dates and place, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="ph"><a href="hero-udaipur/dates-small.jpg"><img src="hero-udaipur/dates-small.jpg" alt="Dates and place, small phone" loading="lazy"></a><figcaption>Small phone</figcaption></figure>
+      <figure class="dk"><a href="hero-udaipur/dates-desk.jpg"><img src="hero-udaipur/dates-desk.jpg" alt="Dates and place, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>The most useful: guests see when and where before scrolling.</p></div><div><h4>Watch out</h4><p>The boat further down brings the date as a surprise (<i>Save the date, 29 January 2027</i>); this gives it away early.</p></div></div>
+  </article>
+</section>
+<section class="ask" aria-labelledby="h-ask">
+  <h2 id="h-ask">What I need from you</h2>
+  <ol class="plain"><li><b>Which one:</b> A to E. The wording of one can go with the layout of another, for example the divider of B with <i>In Udaipur</i>.</li></ol>
+  <p>I'll then build it in the local page and check it on phones and a computer. Nothing is pushed until you say so.</p>
+</section>
+</main>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Sangeet outfits</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Sangeet outfits for the lane card: five drawings plus the current one. Each option: close-up of the drawing, the live card on a phone (390 x 844) and a computer (1440 x 900). Pictures are screenshots of the local page (website/index.html) with the drawing swapped in. */
+:root{
+  --paper:#f5eee3; --card:#fffaf3; --ink:#2a1c18; --soft:#6c5a50; --line:#e4d5c1;
+  --accent:#7a1730; --on-accent:#fff8ef; --pick:#c2185b; --pick-bg:#fbe2ec; --bezel:#1d1720; --gold:#b8892e;
+  --display:"Cormorant Garamond","Times New Roman",serif;
+  --body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --deva:"Tiro Devanagari Hindi","Kohinoor Devanagari",serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#17121a; --card:#211a25; --ink:#f2e7d8; --soft:#b8a797; --line:#3b3040;
+  --accent:#f2a2b6; --on-accent:#2a0f1a; --pick:#ff86b4; --pick-bg:#3d1d2c; --bezel:#050306; --gold:#e0b85a; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;font-size:1.02rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:clamp(40px,6vw,64px)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+h3{font-size:clamp(1.4rem,3vw,1.75rem);font-weight:600}
+p{margin:0;max-width:72ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--soft);font-size:1.06rem}
+header,section{display:flex;flex-direction:column;gap:16px}
+.deva{font-family:var(--deva);font-weight:400;letter-spacing:.02em;white-space:nowrap}
+.tag{font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--pick);background:var(--pick-bg);border-radius:999px;padding:.25em .75em;white-space:nowrap}
+
+/* the drawing */
+.sym{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:clamp(12px,2vw,22px);align-items:stretch}
+.tile{border-radius:16px;display:grid;place-items:center;padding:clamp(18px,4vw,36px);border:1px solid var(--line)}
+.tile svg{width:min(100%,180px);height:auto}
+.tile.cream{background:#fdf6e8;color:#c9a24a}
+.tile.night{background:#0a1226;color:#f0d9a0;border-color:transparent}
+.tile.night svg{filter:drop-shadow(0 0 6px rgba(242,176,74,.6)) drop-shadow(0 0 18px rgba(242,176,74,.3))}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+ul.plain{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+.notes ul.plain{gap:6px;font-size:.95rem}
+@media (max-width:760px){.sym{grid-template-columns:1fr 1fr}.sym .notes{grid-column:1/-1}}
+
+/* one placement */
+.opt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.6vw,26px);display:flex;flex-direction:column;gap:16px}
+.opt.rec{border:2px solid var(--pick)}
+.ohead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ohead b{font-family:var(--display);font-size:2rem;font-weight:600;color:var(--accent);line-height:1}
+.shots{display:grid;grid-template-columns:.462fr 1.174fr 1.6fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+.shots.tall{grid-template-columns:.462fr 1.5fr 1.6fr}
+.shots.gate{grid-template-columns:.462fr .96fr 1.6fr}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+figure a{display:block;border-radius:12px;overflow:hidden;background:#0a1226;line-height:0}
+figure.ph a{border-radius:14px;box-shadow:0 0 0 4px var(--bezel)}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:.78rem;color:var(--soft);letter-spacing:.02em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;font-size:.94rem}
+.facts h4{margin:0 0 2px;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.facts p{max-width:none}
+@media (max-width:760px){
+  .shots,.shots.tall,.shots.gate{grid-template-columns:.462fr 1.15fr}
+  .shots figure.dk{grid-column:1/-1}
+  .facts{grid-template-columns:1fr}
+}
+
+/* forms on the card */
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.forms figure{padding:10px;border-radius:18px;border:1px solid transparent}
+.forms figure.rec{border-color:var(--pick);background:var(--card)}
+.forms .lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.forms .lab b{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--accent);line-height:1.15}
+@media (max-width:760px){.forms{grid-template-columns:1fr}}
+
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;gap:12px}
+ol.plain{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+
+.shots3{display:grid;grid-template-columns:1.696fr 1.696fr 2.8fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+@media (max-width:760px){.shots3{grid-template-columns:1fr 1fr}.shots3 figure.dk{grid-column:1/-1}}
+.phones6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.4vw,16px)}
+@media (max-width:760px){.phones6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.phones6 b{font-family:var(--display);font-size:1.15rem;font-weight:600;color:var(--accent)}
+.done{background:var(--card);border:1px solid var(--line);border-left:4px solid #3f7f86;border-radius:12px;padding:14px 18px;font-size:.95rem}
+.opt .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.opt .facts{grid-template-columns:1fr}}
+
+.trio{display:grid;grid-template-columns:1.266fr .462fr 1.6fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+.duo{display:grid;grid-template-columns:.462fr 1.587fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+@media (max-width:760px){.trio{grid-template-columns:1.266fr .462fr}.trio figure.dk{grid-column:1/-1}.duo{grid-template-columns:1fr}}
+figure.art a{background:#f8eedc}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,16px)}
+.phones4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
+@media (max-width:760px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.phones4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid3 b,.phones4 b{font-family:var(--display);font-size:1.15rem;font-weight:600;color:var(--accent)}
+.pose{display:grid;grid-template-columns:1.266fr .462fr 1.266fr .462fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+@media (max-width:760px){.pose{grid-template-columns:1.266fr .462fr}}
+</style>
+
+<main>
+<header>
+  <p class="eyebrow">Storyboard · Sangeet outfits · picked: 3, with his jacket open</p>
+  <h1>Outfits for the Sangeet card</h1>
+  <p class="lede">Five new drawings for the Sangeet dress code, <i>Indo-western / Lehenga</i>. Each is shown close up, then on the live card on a phone and on a computer. All five stand still, like the Engagement couple; dancing is a separate choice at the end. The drawing that is on the local page now comes first, for comparison. Tap a picture to open it full size.</p>
+  <p class="done"><b>Built:</b> the black and gold of 3, standing, with his jacket worn open over a champagne kurta and scattered with gold sparkles, is in the local <code>website/index.html</code>.</p>
+</header>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">All of them, close up</h2>
+  <div class="grid3"><figure class="art"><a href="sangeet-outfits/now-art.jpg"><img src="sangeet-outfits/now-art.jpg" alt="Navy jacket cut on the slant, purple lehenga, dancing, close up" loading="lazy"></a><figcaption><b>Now</b> Navy jacket cut on the slant, purple lehenga, dancing</figcaption></figure><figure class="art"><a href="sangeet-outfits/v1-art.jpg"><img src="sangeet-outfits/v1-art.jpg" alt="Long open jacket and sequinned lehenga, close up" loading="lazy"></a><figcaption><b>1</b> Long open jacket and sequinned lehenga</figcaption></figure><figure class="art"><a href="sangeet-outfits/v2-art.jpg"><img src="sangeet-outfits/v2-art.jpg" alt="Bandhgala and mirror work, close up" loading="lazy"></a><figcaption><b>2</b> Bandhgala and mirror work</figcaption></figure><figure class="art"><a href="sangeet-outfits/v3-art.jpg"><img src="sangeet-outfits/v3-art.jpg" alt="Black and gold, close up" loading="lazy"></a><figcaption><b>3</b> Black and gold</figcaption></figure><figure class="art"><a href="sangeet-outfits/v4-art.jpg"><img src="sangeet-outfits/v4-art.jpg" alt="Draped kurta and cape lehenga, close up" loading="lazy"></a><figcaption><b>4</b> Draped kurta and cape lehenga</figcaption></figure><figure class="art"><a href="sangeet-outfits/v5-art.jpg"><img src="sangeet-outfits/v5-art.jpg" alt="Matching purples, close up" loading="lazy"></a><figcaption><b>5</b> Matching purples</figcaption></figure></div>
+</section>
+
+<section aria-labelledby="h-each">
+  <h2 id="h-each">Each one</h2>
+  <article class="opt" aria-labelledby="o-now">
+    <div class="ohead"><b>Now</b><h3 id="o-now">Navy jacket cut on the slant, purple lehenga, dancing</h3></div>
+    <p>What is on the local page now (not pushed): he wears a navy Indo-western jacket cut on the slant, with a beard; she wears a purple lehenga with a pink choli and dupatta. Both have an arm up.</p>
+    <div class="trio">
+      <figure class="art"><a href="sangeet-outfits/now-art.jpg"><img src="sangeet-outfits/now-art.jpg" alt="Navy jacket cut on the slant, purple lehenga, dancing, close up" loading="lazy"></a><figcaption>Close up</figcaption></figure>
+      <figure class="ph"><a href="sangeet-outfits/now-phone.jpg"><img src="sangeet-outfits/now-phone.jpg" alt="Navy jacket cut on the slant, purple lehenga, dancing on the Sangeet card, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="sangeet-outfits/now-desk.jpg"><img src="sangeet-outfits/now-desk.jpg" alt="Navy jacket cut on the slant, purple lehenga, dancing on the Sangeet card, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>Lively, but the navy jacket reads more like a coat than Indo-western, and the beard and raised arms make him look busier than the Engagement couple.</p></div></div>
+  </article>
+  <article class="opt rec" aria-labelledby="o-v1">
+    <div class="ohead"><b>1</b><h3 id="o-v1">Long open jacket and sequinned lehenga</h3><span class="tag">Recommended</span></div>
+    <p>He wears a long wine-velvet jacket, open over an ivory kurta and dhoti pants, with gold borders. She wears a deep purple lehenga scattered with gold sequins, a gold blouse, and a sheer lilac dupatta over both elbows.</p>
+    <div class="trio">
+      <figure class="art"><a href="sangeet-outfits/v1-art.jpg"><img src="sangeet-outfits/v1-art.jpg" alt="Long open jacket and sequinned lehenga, close up" loading="lazy"></a><figcaption>Close up</figcaption></figure>
+      <figure class="ph"><a href="sangeet-outfits/v1-phone.jpg"><img src="sangeet-outfits/v1-phone.jpg" alt="Long open jacket and sequinned lehenga on the Sangeet card, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="sangeet-outfits/v1-desk.jpg"><img src="sangeet-outfits/v1-desk.jpg" alt="Long open jacket and sequinned lehenga on the Sangeet card, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>The open long jacket is the look most people picture for Indo-western, and the sequins say evening party. Wine and purple sit well on the purple wall.</p></div><div><h4>Compared with Engagement</h4><p>Same size and stance. His jacket and her lehenga are both long, so the pair looks dressed up, not festive-day.</p></div></div>
+  </article>
+  <article class="opt" aria-labelledby="o-v2">
+    <div class="ohead"><b>2</b><h3 id="o-v2">Bandhgala and mirror work</h3></div>
+    <p>He wears an emerald bandhgala with gold buttons and a brooch chain, churidar and a trimmed beard. She wears a fuchsia lehenga with mirror work, an emerald blouse and dupatta, and her hair in a bun with a gajra.</p>
+    <div class="trio">
+      <figure class="art"><a href="sangeet-outfits/v2-art.jpg"><img src="sangeet-outfits/v2-art.jpg" alt="Bandhgala and mirror work, close up" loading="lazy"></a><figcaption>Close up</figcaption></figure>
+      <figure class="ph"><a href="sangeet-outfits/v2-phone.jpg"><img src="sangeet-outfits/v2-phone.jpg" alt="Bandhgala and mirror work on the Sangeet card, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="sangeet-outfits/v2-desk.jpg"><img src="sangeet-outfits/v2-desk.jpg" alt="Bandhgala and mirror work on the Sangeet card, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>The most colourful and traditional. The mirror work is easy to read even small.</p></div><div><h4>Watch out</h4><p>A buttoned bandhgala can read as formal wear rather than Indo-western.</p></div></div>
+  </article>
+  <article class="opt" aria-labelledby="o-v3">
+    <div class="ohead"><b>3</b><h3 id="o-v3">Black and gold</h3></div>
+    <p>He wears a black Indo-western cut on the slant, with heavy gold zari, gold mojaris and a brooch chain. She wears a champagne lehenga scattered with sequins, a black blouse and a black border, and a sheer gold dupatta.</p>
+    <div class="trio">
+      <figure class="art"><a href="sangeet-outfits/v3-art.jpg"><img src="sangeet-outfits/v3-art.jpg" alt="Black and gold, close up" loading="lazy"></a><figcaption>Close up</figcaption></figure>
+      <figure class="ph"><a href="sangeet-outfits/v3-phone.jpg"><img src="sangeet-outfits/v3-phone.jpg" alt="Black and gold on the Sangeet card, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="sangeet-outfits/v3-desk.jpg"><img src="sangeet-outfits/v3-desk.jpg" alt="Black and gold on the Sangeet card, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>The most night-time party of the five, and the strongest contrast on the cream arch.</p></div><div><h4>Watch out</h4><p>The least traditional. Black is avoided at weddings by some families.</p></div></div>
+  </article>
+  <article class="opt" aria-labelledby="o-v4">
+    <div class="ohead"><b>4</b><h3 id="o-v4">Draped kurta and cape lehenga</h3></div>
+    <p>He wears a powder-blue kurta with a draped panel across the front and charcoal trousers. She wears a lilac lehenga with a sheer cape edged in pearls instead of a dupatta.</p>
+    <div class="trio">
+      <figure class="art"><a href="sangeet-outfits/v4-art.jpg"><img src="sangeet-outfits/v4-art.jpg" alt="Draped kurta and cape lehenga, close up" loading="lazy"></a><figcaption>Close up</figcaption></figure>
+      <figure class="ph"><a href="sangeet-outfits/v4-phone.jpg"><img src="sangeet-outfits/v4-phone.jpg" alt="Draped kurta and cape lehenga on the Sangeet card, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="sangeet-outfits/v4-desk.jpg"><img src="sangeet-outfits/v4-desk.jpg" alt="Draped kurta and cape lehenga on the Sangeet card, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>The most modern. It shows that Indo-western is open to women too, not only lehengas.</p></div><div><h4>Watch out</h4><p>Cooler colours than the rest of the lane, and the cape is subtle at phone size.</p></div></div>
+  </article>
+  <article class="opt" aria-labelledby="o-v5">
+    <div class="ohead"><b>5</b><h3 id="o-v5">Matching purples</h3></div>
+    <p>He wears a plum jacket open over ivory, the same cut as 1. She wears a lilac lehenga with a plum border, a plum blouse and a plum dupatta across her.</p>
+    <div class="trio">
+      <figure class="art"><a href="sangeet-outfits/v5-art.jpg"><img src="sangeet-outfits/v5-art.jpg" alt="Matching purples, close up" loading="lazy"></a><figcaption>Close up</figcaption></figure>
+      <figure class="ph"><a href="sangeet-outfits/v5-phone.jpg"><img src="sangeet-outfits/v5-phone.jpg" alt="Matching purples on the Sangeet card, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="sangeet-outfits/v5-desk.jpg"><img src="sangeet-outfits/v5-desk.jpg" alt="Matching purples on the Sangeet card, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>Calm and coordinated: the couple matches the purple Sangeet wall.</p></div><div><h4>Watch out</h4><p>The quietest of the five. Without sequins it reads less like an evening party.</p></div></div>
+  </article>
+</section>
+
+<section aria-labelledby="h-pose">
+  <h2 id="h-pose">Standing or dancing</h2>
+  <p>Any of the five can dance: he lifts one arm and she lifts the other, as in the drawing on the page now. Here is 1 both ways. Standing matches the Engagement couple; dancing says Sangeet at a glance.</p>
+  <div class="pose">
+    <figure class="art"><a href="sangeet-outfits/v1-art.jpg"><img src="sangeet-outfits/v1-art.jpg" alt="Option 1 standing, close up" loading="lazy"></a><figcaption><b>A</b> Standing</figcaption></figure>
+    <figure class="ph"><a href="sangeet-outfits/v1-phone.jpg"><img src="sangeet-outfits/v1-phone.jpg" alt="Option 1 standing, phone" loading="lazy"></a><figcaption>Standing, phone</figcaption></figure>
+    <figure class="art"><a href="sangeet-outfits/v1d-art.jpg"><img src="sangeet-outfits/v1d-art.jpg" alt="Option 1 dancing, close up" loading="lazy"></a><figcaption><b>B</b> Dancing</figcaption></figure>
+    <figure class="ph"><a href="sangeet-outfits/v1d-phone.jpg"><img src="sangeet-outfits/v1d-phone.jpg" alt="Option 1 dancing, phone" loading="lazy"></a><figcaption>Dancing, phone</figcaption></figure>
+  </div>
+</section>
+
+<section aria-labelledby="h-common">
+  <h2 id="h-common">The same for every option</h2>
+  <ul class="plain">
+    <li>The drawing takes the same place and size as the Engagement couple. The card's text stays as it is: <i>Thu 28 Jan · 7 PM onwards</i> and <i>Dress code: Indo-western / Lehenga</i>.</li>
+    <li>Colours can move between options, for example the cut of 1 in the black and gold of 3, or her lehenga from 2 with his jacket from 1.</li>
+    <li>The drawings are part of the page, so nothing extra loads.</li>
+  </ul>
+</section>
+
+<section class="ask" aria-labelledby="h-ask">
+  <h2 id="h-ask">What I need from you</h2>
+  <ol class="plain">
+    <li><b>The outfits:</b> 1 to 5, or keep the one on the page now. Mix his and hers from different options if you like.</li>
+    <li><b>The pose:</b> A standing or B dancing.</li>
+  </ol>
+  <p>I'll then put it on the Sangeet card in the local page and check it on a phone and a computer. Nothing is pushed until you say so.</p>
+</section>
+</main>

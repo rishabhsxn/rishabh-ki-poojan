@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Photo cover: tap to watch</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Ways to show that the round photo cover opens the stories. Each option: the live page on a phone (390 x 844, touch) and a crop of a computer (1440 x 900). Pictures are screenshots of the local page with the option drawn in. */
+:root{
+  --paper:#f5eee3; --card:#fffaf3; --ink:#2a1c18; --soft:#6c5a50; --line:#e4d5c1;
+  --accent:#7a1730; --on-accent:#fff8ef; --pick:#c2185b; --pick-bg:#fbe2ec; --bezel:#1d1720; --gold:#b8892e;
+  --display:"Cormorant Garamond","Times New Roman",serif;
+  --body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --deva:"Tiro Devanagari Hindi","Kohinoor Devanagari",serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#17121a; --card:#211a25; --ink:#f2e7d8; --soft:#b8a797; --line:#3b3040;
+  --accent:#f2a2b6; --on-accent:#2a0f1a; --pick:#ff86b4; --pick-bg:#3d1d2c; --bezel:#050306; --gold:#e0b85a; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;font-size:1.02rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:clamp(40px,6vw,64px)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+h3{font-size:clamp(1.4rem,3vw,1.75rem);font-weight:600}
+p{margin:0;max-width:72ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--soft);font-size:1.06rem}
+header,section{display:flex;flex-direction:column;gap:16px}
+.deva{font-family:var(--deva);font-weight:400;letter-spacing:.02em;white-space:nowrap}
+.tag{font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--pick);background:var(--pick-bg);border-radius:999px;padding:.25em .75em;white-space:nowrap}
+
+/* the drawing */
+.sym{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:clamp(12px,2vw,22px);align-items:stretch}
+.tile{border-radius:16px;display:grid;place-items:center;padding:clamp(18px,4vw,36px);border:1px solid var(--line)}
+.tile svg{width:min(100%,180px);height:auto}
+.tile.cream{background:#fdf6e8;color:#c9a24a}
+.tile.night{background:#0a1226;color:#f0d9a0;border-color:transparent}
+.tile.night svg{filter:drop-shadow(0 0 6px rgba(242,176,74,.6)) drop-shadow(0 0 18px rgba(242,176,74,.3))}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+ul.plain{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+.notes ul.plain{gap:6px;font-size:.95rem}
+@media (max-width:760px){.sym{grid-template-columns:1fr 1fr}.sym .notes{grid-column:1/-1}}
+
+/* one placement */
+.opt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.6vw,26px);display:flex;flex-direction:column;gap:16px}
+.opt.rec{border:2px solid var(--pick)}
+.ohead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ohead b{font-family:var(--display);font-size:2rem;font-weight:600;color:var(--accent);line-height:1}
+.shots{display:grid;grid-template-columns:.462fr 1.174fr 1.6fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+.shots.tall{grid-template-columns:.462fr 1.5fr 1.6fr}
+.shots.gate{grid-template-columns:.462fr .96fr 1.6fr}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+figure a{display:block;border-radius:12px;overflow:hidden;background:#0a1226;line-height:0}
+figure.ph a{border-radius:14px;box-shadow:0 0 0 4px var(--bezel)}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:.78rem;color:var(--soft);letter-spacing:.02em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;font-size:.94rem}
+.facts h4{margin:0 0 2px;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.facts p{max-width:none}
+@media (max-width:760px){
+  .shots,.shots.tall,.shots.gate{grid-template-columns:.462fr 1.15fr}
+  .shots figure.dk{grid-column:1/-1}
+  .facts{grid-template-columns:1fr}
+}
+
+/* forms on the card */
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.forms figure{padding:10px;border-radius:18px;border:1px solid transparent}
+.forms figure.rec{border-color:var(--pick);background:var(--card)}
+.forms .lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.forms .lab b{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--accent);line-height:1.15}
+@media (max-width:760px){.forms{grid-template-columns:1fr}}
+
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;gap:12px}
+ol.plain{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+
+.shots3{display:grid;grid-template-columns:1.696fr 1.696fr 2.8fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+@media (max-width:760px){.shots3{grid-template-columns:1fr 1fr}.shots3 figure.dk{grid-column:1/-1}}
+.phones6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.4vw,16px)}
+@media (max-width:760px){.phones6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.phones6 b{font-family:var(--display);font-size:1.15rem;font-weight:600;color:var(--accent)}
+.done{background:var(--card);border:1px solid var(--line);border-left:4px solid #3f7f86;border-radius:12px;padding:14px 18px;font-size:.95rem}
+.opt .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.opt .facts{grid-template-columns:1fr}}
+
+.trio{display:grid;grid-template-columns:1.266fr .462fr 1.6fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+.duo{display:grid;grid-template-columns:.462fr 1.587fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+@media (max-width:760px){.trio{grid-template-columns:1.266fr .462fr}.trio figure.dk{grid-column:1/-1}.duo{grid-template-columns:1fr}}
+figure.art a{background:#f8eedc}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,16px)}
+.phones4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
+@media (max-width:760px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.phones4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid3 b,.phones4 b{font-family:var(--display);font-size:1.15rem;font-weight:600;color:var(--accent)}
+.pose{display:grid;grid-template-columns:1.266fr .462fr 1.266fr .462fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+@media (max-width:760px){.pose{grid-template-columns:1.266fr .462fr}}
+</style>
+
+<main>
+<header>
+  <p class="eyebrow">Storyboard · Photographs · picked: 6, raised</p>
+  <h1>Making the photo cover look tappable</h1>
+  <p class="lede">Right now the only sign that the round photo opens the stories is the small line <i>12 photos · tap to watch</i> under it. Here are seven ways to make it obvious, each drawn on the live page on a phone and on a computer. Several can be combined. Tap a picture to open it full size.</p>
+  <p class="done"><b>Built:</b> the story ring (6), with the cover raised on a cream medallion with a soft shadow, is in the local <code>website/index.html</code>.</p>
+</header>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">All of them on a phone</h2>
+  <div class="phones4"><figure class="ph"><a href="photo-tap/now-phone.jpg"><img src="photo-tap/now-phone.jpg" alt="As it is, phone" loading="lazy"></a><figcaption><b>Now</b> As it is</figcaption></figure><figure class="ph"><a href="photo-tap/play-phone.jpg"><img src="photo-tap/play-phone.jpg" alt="Play button on the photo, phone" loading="lazy"></a><figcaption><b>1</b> Play button on the photo</figcaption></figure><figure class="ph"><a href="photo-tap/badge-phone.jpg"><img src="photo-tap/badge-phone.jpg" alt="Play badge on the ring, phone" loading="lazy"></a><figcaption><b>2</b> Play badge on the ring</figcaption></figure><figure class="ph"><a href="photo-tap/button-phone.jpg"><img src="photo-tap/button-phone.jpg" alt=""Watch our story" button, phone" loading="lazy"></a><figcaption><b>3</b> "Watch our story" button</figcaption></figure><figure class="ph"><a href="photo-tap/hint-phone.jpg"><img src="photo-tap/hint-phone.jpg" alt="Tap hint, phone" loading="lazy"></a><figcaption><b>4</b> Tap hint</figcaption></figure><figure class="ph"><a href="photo-tap/ripple-phone.jpg"><img src="photo-tap/ripple-phone.jpg" alt="Ripples, phone" loading="lazy"></a><figcaption><b>5</b> Ripples</figcaption></figure><figure class="ph"><a href="photo-tap/rings-phone.jpg"><img src="photo-tap/rings-phone.jpg" alt="Story rings, phone" loading="lazy"></a><figcaption><b>6</b> Story rings</figcaption></figure><figure class="ph"><a href="photo-tap/combo-phone.jpg"><img src="photo-tap/combo-phone.jpg" alt="Badge and button (2 + 3), phone" loading="lazy"></a><figcaption><b>7</b> Badge and button (2 + 3)</figcaption></figure></div>
+</section>
+
+<section aria-labelledby="h-each">
+  <h2 id="h-each">Each one</h2>
+  <article class="opt" aria-labelledby="o-now">
+    <div class="ohead"><b>Now</b><h3 id="o-now">As it is</h3></div>
+    <p>The only hint is the small line under the cover: <i>12 photos · tap to watch</i> (<i>click to watch</i> on a computer).</p>
+    <div class="duo">
+      <figure class="ph"><a href="photo-tap/now-phone.jpg"><img src="photo-tap/now-phone.jpg" alt="As it is, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="photo-tap/now-desk.jpg"><img src="photo-tap/now-desk.jpg" alt="As it is, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>The problem</h4><p>The cover looks like a picture, not a button. The hint is small and sits below the fold of attention, under "Our story".</p></div></div>
+  </article>
+  <article class="opt" aria-labelledby="o-play">
+    <div class="ohead"><b>1</b><h3 id="o-play">Play button on the photo</h3></div>
+    <p>A frosted round button with a maroon ▶ in the middle of the cover photo.</p>
+    <div class="duo">
+      <figure class="ph"><a href="photo-tap/play-phone.jpg"><img src="photo-tap/play-phone.jpg" alt="Play button on the photo, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="photo-tap/play-desk.jpg"><img src="photo-tap/play-desk.jpg" alt="Play button on the photo, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>Everyone knows ▶ means "this plays", so it is the clearest symbol.</p></div><div><h4>Watch out</h4><p>It sits over Rishabh in the current cover photo. It would need the cover crop moved, or a different cover.</p></div></div>
+  </article>
+  <article class="opt" aria-labelledby="o-badge">
+    <div class="ohead"><b>2</b><h3 id="o-badge">Play badge on the ring</h3></div>
+    <p>A maroon round ▶ badge sitting on the marigold ring, bottom right, with a cream edge.</p>
+    <div class="duo">
+      <figure class="ph"><a href="photo-tap/badge-phone.jpg"><img src="photo-tap/badge-phone.jpg" alt="Play badge on the ring, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="photo-tap/badge-desk.jpg"><img src="photo-tap/badge-desk.jpg" alt="Play badge on the ring, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>Clear without covering the photo, like the badge on a profile picture.</p></div><div><h4>Watch out</h4><p>It is a symbol only. Some guests may still not know what happens when they tap it.</p></div></div>
+  </article>
+  <article class="opt" aria-labelledby="o-button">
+    <div class="ohead"><b>3</b><h3 id="o-button">"Watch our story" button</h3></div>
+    <p>The script line "Our story" becomes a maroon button with ▶ <i>Watch our story</i>, in the same style as <i>Open in Google Maps</i>. <i>12 photos</i> sits under it.</p>
+    <div class="duo">
+      <figure class="ph"><a href="photo-tap/button-phone.jpg"><img src="photo-tap/button-phone.jpg" alt=""Watch our story" button, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="photo-tap/button-desk.jpg"><img src="photo-tap/button-desk.jpg" alt=""Watch our story" button, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>The plainest for everyone, older relatives included: it is a button, and it says what it does.</p></div><div><h4>Behaviour</h4><p>The button and the photo both open the stories.</p></div></div>
+  </article>
+  <article class="opt" aria-labelledby="o-hint">
+    <div class="ohead"><b>4</b><h3 id="o-hint">Tap hint</h3></div>
+    <p>A dark pill over the bottom of the ring, <i>Tap to watch our story</i>, with a pulsing dot. It is the same look as the <i>Swipe up or sideways to ride along</i> hint in the lane.</p>
+    <div class="duo">
+      <figure class="ph"><a href="photo-tap/hint-phone.jpg"><img src="photo-tap/hint-phone.jpg" alt="Tap hint, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="photo-tap/hint-desk.jpg"><img src="photo-tap/hint-desk.jpg" alt="Tap hint, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>Matches the lane, so guests have already learnt it.</p></div><div><h4>Movement</h4><p>The dot pulses. The hint goes away once the stories have been opened.</p></div></div>
+  </article>
+  <article class="opt" aria-labelledby="o-ripple">
+    <div class="ohead"><b>5</b><h3 id="o-ripple">Ripples</h3></div>
+    <p>Soft orange rings ripple out from the marigolds every few seconds. The pictures show two rings frozen mid-ripple.</p>
+    <div class="duo">
+      <figure class="ph"><a href="photo-tap/ripple-phone.jpg"><img src="photo-tap/ripple-phone.jpg" alt="Ripples, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="photo-tap/ripple-desk.jpg"><img src="photo-tap/ripple-desk.jpg" alt="Ripples, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>Draws the eye, like something waiting to be opened.</p></div><div><h4>Watch out</h4><p>On its own it does not say what will happen. It is best added to 2 or 3. It stops once the stories have been watched, and for anyone who turns off motion.</p></div></div>
+  </article>
+  <article class="opt" aria-labelledby="o-rings">
+    <div class="ohead"><b>6</b><h3 id="o-rings">Story rings</h3></div>
+    <p>Twelve segments in a gold-to-maroon gradient round the photo, one for each photo, as on Instagram stories.</p>
+    <div class="duo">
+      <figure class="ph"><a href="photo-tap/rings-phone.jpg"><img src="photo-tap/rings-phone.jpg" alt="Story rings, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="photo-tap/rings-desk.jpg"><img src="photo-tap/rings-desk.jpg" alt="Story rings, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>Instagram users will recognise it at once; others may not.</p></div><div><h4>Could also</h4><p>Each segment greys out once its photo has been seen.</p></div></div>
+  </article>
+  <article class="opt rec" aria-labelledby="o-combo">
+    <div class="ohead"><b>7</b><h3 id="o-combo">Badge and button (2 + 3)</h3><span class="tag">Recommended</span></div>
+    <p>Both: the ▶ badge on the ring tells people the photo plays, and the button says it in words.</p>
+    <div class="duo">
+      <figure class="ph"><a href="photo-tap/combo-phone.jpg"><img src="photo-tap/combo-phone.jpg" alt="Badge and button (2 + 3), phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="photo-tap/combo-desk.jpg"><img src="photo-tap/combo-desk.jpg" alt="Badge and button (2 + 3), computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>Why this one</h4><p>It works for every guest, whether they go by the symbol or the words, and it keeps the photo clear.</p></div><div><h4>Optional</h4><p>Add the ripples (5) at a slow pace, stopping after the first watch.</p></div></div>
+  </article>
+</section>
+
+<section aria-labelledby="h-common">
+  <h2 id="h-common">The same for every option</h2>
+  <ul class="plain">
+    <li>The whole ring stays tappable, as now.</li>
+    <li>On a computer, the words say <i>click</i> instead of <i>tap</i>, as they do now.</li>
+    <li>Nothing extra loads: the badge, button, hint and rings are drawn by the page. Photos still load only as they do today.</li>
+    <li>After someone has watched all the photos, the ring turns beige as it does now, and any animation stops.</li>
+  </ul>
+</section>
+
+<section class="ask" aria-labelledby="h-ask">
+  <h2 id="h-ask">What I need from you</h2>
+  <ol class="plain">
+    <li><b>Which option,</b> or which combination: 1 to 7.</li>
+    <li><b>If 4 or 5:</b> should the hint or ripples stop after the first tap, or only after all the photos have been watched?</li>
+  </ol>
+  <p>I'll then build it in the local page and check it on a phone and a computer. Nothing is pushed until you say so.</p>
+</section>
+</main>

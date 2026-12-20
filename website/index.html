@@ -53,7 +53,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--diya);outline-offse
 .eyebrow{margin:0 0 .6em;font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;color:var(--moon);font-weight:400}
 .names{margin:0;font-family:var(--title);font-weight:400;font-size:clamp(2.5rem,9.4vw,5.2rem);line-height:1;letter-spacing:.02em;color:var(--marble);text-shadow:0 0 28px rgba(242,176,74,.5),0 0 90px rgba(242,176,74,.28);display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.28em}
 .names .amp{font-size:.5em;color:var(--diya)}
-.when{margin:.9em 0 0;font-size:.9rem;letter-spacing:.3em;text-transform:uppercase;font-weight:400;color:var(--marble)}
+/* a gold line with a diamond between the names and the place: on a phone the j of Poojan hangs down towards it */
+.hdv{position:relative;display:block;width:96px;height:1px;margin:1.15em auto 0;background:linear-gradient(90deg,transparent,var(--diya) 30%,var(--diya) 70%,transparent)}
+.hdv::after{content:"";position:absolute;left:50%;top:-3px;width:6px;height:6px;margin-left:-3px;background:var(--diya);transform:rotate(45deg)}
+.when{margin:.85em 0 0;font-size:.9rem;letter-spacing:.3em;text-transform:uppercase;font-weight:400;color:var(--marble)}
 .when span{color:var(--diya);padding:0 .5em}
 .hero-bottom{position:absolute;left:clamp(18px,5vw,56px);bottom:clamp(22px,4.5vh,44px);pointer-events:none}
 .pill{pointer-events:auto;font:inherit;font-size:.8rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--marble);background:rgba(10,18,38,.55);border:1px solid rgba(242,176,74,.7);border-radius:999px;padding:.85em 1.6em;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
@@ -130,7 +133,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--diya);outline-offse
 .on .gar{transform:none}
 .str{position:absolute;left:0;top:8%;width:100%;height:20%;overflow:visible}
 /* the blessings card on the first wall */
-.plq{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%) scale(var(--k,1));width:min(86%,440px);background:#fdf6e8;border-radius:10px;padding:clamp(16px,3.4vh,34px) clamp(14px,5%,32px);text-align:center;box-shadow:0 0 0 1px rgba(63,127,134,.9) inset,0 0 0 7px #fdf6e8 inset,0 0 0 8px rgba(63,127,134,.5) inset}
+.plq{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%) scale(var(--k,1));width:min(86%,440px);container-type:inline-size;background:#fdf6e8;border-radius:10px;padding:clamp(16px,3.4vh,34px) clamp(14px,5%,32px);text-align:center;box-shadow:0 0 0 1px rgba(63,127,134,.9) inset,0 0 0 7px #fdf6e8 inset,0 0 0 8px rgba(63,127,134,.5) inset}
 /* Ganesh ji and ॥ श्री गणेशाय नमः ॥ open the card, as on a printed wedding card */
 .plq .gan{display:block;width:clamp(38px,5vh,48px);height:auto;margin:0 auto;color:#c9a24a}
 .plq .mnt{font-family:"Tiro Devanagari Hindi","Kohinoor Devanagari",serif;font-size:clamp(.82rem,2vh,.98rem);line-height:1.3;letter-spacing:.04em;color:#a3154d;margin:.35em 0 .9em}
@@ -138,7 +141,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--diya);outline-offse
 .plq .lead{font-family:var(--display);font-style:italic;font-size:clamp(.95rem,2.4vh,1.2rem);margin:.5em 0 .1em;color:var(--soft)}
 .plq .who{font-size:clamp(2.2rem,7vh,3.6rem);color:#a3154d}
 .plq .of{margin:.1em 0 0;font-size:clamp(.72rem,1.7vh,.86rem);color:var(--soft);letter-spacing:.04em}
-.plq .of b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(1rem,2.6vh,1.3rem);color:var(--ink);letter-spacing:.01em}
+.plq .of b{display:block;white-space:nowrap;font-family:var(--display);font-weight:600;font-size:min(clamp(1rem,2.6vh,1.3rem),5.5cqw);color:var(--ink);letter-spacing:.01em}   /* each pair of parents on one line: on a phone the names shrink to fit the card (one line is 17.6em wide) */
 .plq .amp{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,3vh,1.7rem);color:#c9a24a;margin:.25em 0 .05em;line-height:1}
 .plq .tail{font-family:var(--display);font-style:italic;font-size:clamp(.95rem,2.3vh,1.15rem);color:var(--soft);margin:.7em 0 0}
 .ev .ic{width:20cqw;height:20cqw}
@@ -149,6 +152,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--diya);outline-offse
 .ev.hasd .in{padding-top:23cqw}
 .ev.hasd .ic{width:13cqw;height:13cqw}
 .ev.hasd .sc{font-size:14.5cqw}
+.ev.hasd.long .sc{font-size:13.2cqw}
+.ev.two .sc{font-size:12.4cqw;line-height:.95}
+.ev .sc .amp{font-family:var(--display);font-style:italic;font-size:.6em;color:#c9a24a}   /* the "&" as on the blessings card: the script's own reads like a d */
 .ev .dress{width:58cqw;display:block;margin:1.5cqw auto 0}
 .rick{position:absolute;bottom:5%;left:max(4%,calc(50% - 330px));height:24%;aspect-ratio:220/150;will-change:transform;pointer-events:none}
 .rick svg{width:100%;height:100%;overflow:visible}
@@ -174,13 +180,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--diya);outline-offse
 .pics .pt{font-size:clamp(2.7rem,9vw,3.5rem);margin:.22em 0 .05em}
 .pdv{position:relative;display:block;width:96px;height:1px;margin:6px auto 34px;background:linear-gradient(90deg,transparent,#c9a24a 30%,#c9a24a 70%,transparent)}
 .pdv::after{content:"";position:absolute;left:50%;top:-3.5px;width:7px;height:7px;margin-left:-3.5px;background:#c9a24a;transform:rotate(45deg)}
-.pcov{position:relative;display:block;width:clamp(230px,64vw,284px);aspect-ratio:1;margin:0 auto;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.pcov{position:relative;display:block;width:clamp(230px,64vw,284px);aspect-ratio:1;margin:0 auto;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+/* raised off the page: a cream medallion under the marigolds, with a soft shadow, so the cover reads as something to press */
+.pcov::before{content:"";position:absolute;inset:3.5%;border-radius:50%;background:#fdf6ec;box-shadow:0 18px 34px -12px rgba(122,23,48,.5),0 6px 14px -6px rgba(122,23,48,.3);transition:box-shadow .35s}
+@media (hover:hover){.pcov:not([disabled]):hover{transform:translateY(-3px)}.pcov:not([disabled]):hover::before{box-shadow:0 26px 44px -12px rgba(122,23,48,.55),0 8px 18px -6px rgba(122,23,48,.3)}}
+.pcov:not([disabled]):active{transform:scale(.97)}
+/* the story ring: a segment for each photo, as on Instagram, between the photo and the marigolds; it turns beige with them once watched */
+.pseg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.pcov.seen .pseg circle{stroke:#dcc8a0}
 .pcov[disabled]{cursor:default}
 .pcov:focus-visible{outline:2px solid #7a1730;outline-offset:6px}
 .pring{position:absolute;inset:0;width:100%;height:100%;animation:spin 70s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .pcov.seen .bd{fill:#dcc8a0}
-.pimg{position:absolute;inset:8.5%;overflow:hidden;border-radius:50%;background:#ead9c4 center/cover}
+.pimg{position:absolute;inset:9.6%;overflow:hidden;border-radius:50%;background:#ead9c4 center/cover}
 .pimg img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
 .pimg img.ld{opacity:1}
 @media (hover:hover){.pcov:not([disabled]):hover .pimg img{transform:scale(1.05)}}
@@ -253,8 +266,7 @@ html.svopen{overflow:hidden}
 .fac{display:block;width:min(100%,620px);margin:34px auto 0}
 .fac .w{fill:#8d4f5c;transition:fill 1.4s}
 .lit .fac .w{fill:#ffd879}
-.venue .tm{font-family:var(--display);font-style:italic;font-size:1.15rem;margin:22px 0 18px}
-.venue .btn{background:#7a1730;color:#fff}
+.venue .btn{margin-top:30px;background:#7a1730;color:#fff}
 .venue .btn:hover{background:#c2185b}
 .travel{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:70px;text-align:left}
 .travel div{background:rgba(255,248,238,.93);color:#3b2417;border-radius:14px;padding:22px 22px 20px}
@@ -355,6 +367,7 @@ html.static *{transition:none!important}
     <div class="post">
       <p class="eyebrow">Welcome to the wedding of</p>
       <h1 class="names"><span>Rishabh</span><span class="amp">&amp;</span><span>Poojan</span></h1>
+      <span class="hdv" aria-hidden="true"></span>
       <p class="when">Udaipur</p>
     </div>
   </div>
@@ -387,6 +400,7 @@ html.static *{transition:none!important}
   <button class="pcov" id="pcov" type="button" aria-label="Watch our story" disabled>
     <svg class="pring" id="pring" viewBox="0 0 284 284" aria-hidden="true"></svg>
     <span class="pimg"><img id="pcimg" alt="" decoding="async"></span>
+    <svg class="pseg" id="pseg" viewBox="0 0 284 284" aria-hidden="true"></svg>
   </button>
   <p class="sc pst">Our story</p>
   <p class="pmeta" id="pmeta">Photos</p>
@@ -400,7 +414,6 @@ html.static *{transition:none!important}
       <p class="sc rv">Shakti Vilas</p>
       <address class="rv">by Trulyy · Debari, Udaipur, Rajasthan 313024</address>
       <svg class="fac rv" id="fac" viewBox="0 0 600 300" aria-hidden="true"></svg>
-      <p class="tm rv">Exact timings will be added here soon.</p>
       <a class="btn rv" href="https://www.google.com/maps/search/?api=1&query=Shakti+Vilas+by+Trulyy+Debari+Udaipur" target="_blank" rel="noopener">Open in Google Maps</a>
       <div class="travel" id="travel">
         <div class="rv"><h3>By air</h3><p>Maharana Pratap Airport (UDR) is the nearest airport.</p></div>
@@ -902,10 +915,10 @@ html.static *{transition:none!important}
 /* ===== After the palace: invitation, boat, lane, place. Edit the events here. ===== */
 (function(){
 const EVENTS = [
-  { name: 'Engagement', when: 'Thu 28 Jan · Morning', note: 'Dress code: Rajasthani', icon: 'ring', dress: true, wall: '#ea93a8', shade: '#d06f88', color: '#a3154d' },
-  { name: 'Sangeet', when: 'Thu 28 Jan · Evening', note: 'Music, dancing and dinner', icon: 'dhol', wall: '#8171b5', shade: '#63519a', color: '#4b3a86', lit: true },
-  { name: 'Carnival Haldi', when: 'Fri 29 Jan · Morning', note: 'Wear something you can get yellow', icon: 'haldi', wall: '#f2c14e', shade: '#d9a52f', color: '#b86a00', strings: true },
-  { name: 'Shubh Vivah', when: 'Fri 29 Jan · Evening', note: 'The wedding', icon: 'kalash', wall: '#cf5148', shade: '#a8322c', color: '#8e1b2c', lit: true },
+  { name: 'Engagement', when: 'Thu 28 Jan · 11 AM onwards', note: 'Dress code: Rajasthani', icon: 'ring', art: 'rajasthani', wall: '#ea93a8', shade: '#d06f88', color: '#a3154d' },
+  { name: 'Sangeet', when: 'Thu 28 Jan · 7 PM onwards', note: 'Dress code: Indo-western / Lehenga', icon: 'dhol', art: 'sangeet', wall: '#8171b5', shade: '#63519a', color: '#4b3a86', lit: true },
+  { name: 'Carnival Haldi', when: 'Fri 29 Jan · 10 AM onwards', note: 'Dress code: Pastels, like green or purple', icon: 'haldi', art: 'haldi', wall: '#f2c14e', shade: '#d9a52f', color: '#b86a00', strings: true },
+  { name: 'Varmala & Reception', when: 'Fri 29 Jan · 7 PM onwards', note: 'The wedding', icon: 'kalash', art: 'varmala', wall: '#cf5148', shade: '#a8322c', color: '#8e1b2c', lit: true },
 ];
 const $ = s => document.querySelector(s);
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, seg = (p, a, b) => clamp((p - a) / (b - a)), ez = t => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
@@ -947,6 +960,86 @@ ${R(91.600, 30, 4.800, 6.400, SKIN)}${C(94, 24.600, 7.600, SKIN)}
 ${C(91.200, 24.200, .8, HAIR)}${C(96.800, 24.200, .8, HAIR)}<path d="M92.600 28.400q1.400 1 2.800 0" fill="none" stroke="#a3154d" stroke-width=".9" stroke-linecap="round"/><circle cx="95.800" cy="26.600" r="1" fill="none" stroke="#c9a24a" stroke-width=".6"/>
 <path d="M80.800 24q.6-12.400 13.200-12.400t13.200 12.400q-3-9-13.200-9t-13.200 9Z" fill="#f2a900"/><path d="M81.400 23q2.400-8.600 12.600-8.600t12.600 8.600" fill="none" stroke="#d81b60" stroke-width=".9"/>
 <path d="M103.400 38.400q-8 10.400-20.400 14l-.2 2.600q14-3 21.400-12.600Z" fill="#f2a900" opacity=".92"/></svg>`;
+/* Sangeet, Indo-western or lehenga, in black and gold: he wears a black jacket scattered with gold sparkles, open over a champagne kurta;
+   she wears a champagne lehenga scattered with sequins, a black choli and a sheer gold dupatta. */
+const ZARI = '#e0b046', JET = '#1d1a22', GLINT = '#f6dc8a';
+const spark = (x, y, s, c) => `<path d="M${x} ${y - s}L${x + s * .28} ${y - s * .28}L${x + s} ${y}L${x + s * .28} ${y + s * .28}L${x} ${y + s}L${x - s * .28} ${y + s * .28}L${x - s} ${y}L${x - s * .28} ${y - s * .28}Z" fill="${c}"/>`;
+/* points scattered over her lehenga, inside its flare */
+const onSkirt = (n, seed, y0, y1) => { const r = rng(seed); return Array.from({ length: n }, () => { const y = y0 + r() * (y1 - y0), t = (y - 54) / 35.6, a = 84.8 - 15.6 * t, b = 103.2 + 15.6 * t; return [+(a + r() * (b - a)).toFixed(1), +y.toFixed(1)]; }); };
+const SANGEET = `<svg class="dress" viewBox="0 0 130 96" role="img" aria-label="Indo-western and lehenga in black and gold: a man in a sparkling black jacket worn open over a kurta, a woman in a sequinned champagne lehenga">
+<ellipse cx="36" cy="92" rx="17" ry="1.8" fill="#4a2418" opacity=".13"/><ellipse cx="94" cy="92" rx="28" ry="2" fill="#4a2418" opacity=".13"/>
+<path d="M29.2 60h6.6l-1 29h-4.2ZM36.2 60h6.6l-1.4 29h-4.2Z" fill="${JET}"/><path d="M28.6 88.6h6.9q1 2.8-1 2.8h-6.6q-1.2-1.6.7-2.8ZM36.5 88.6h6.9q1.9 1.2.7 2.8h-6.6q-2 0-1-2.8Z" fill="${ZARI}"/>
+<path d="M27.4 36.6Q36 33.6 44.6 36.6L45.6 72Q36 74 26.4 72Z" fill="#e6c987"/>${[40, 44.4, 48.8].map(y => C(36, y, .8, JET)).join('')}
+<path d="M26 36.4Q30.4 34.6 33.8 34.4Q31 56 32.4 83L21.2 81.4Q22.2 58 26 36.4ZM46 36.4Q41.6 34.6 38.2 34.4Q41 56 39.6 83L50.8 81.4Q49.8 58 46 36.4Z" fill="${JET}"/>
+<path d="M33.8 34.4Q31 56 32.4 83L21.2 81.4M38.2 34.4Q41 56 39.6 83L50.8 81.4" fill="none" stroke="${ZARI}" stroke-width="1.5"/>
+${[[28.6, 45], [25.4, 53.6], [29.8, 61], [24.4, 69.4], [29, 76.6], [43.4, 45], [46.6, 53.6], [42.2, 61], [47.6, 69.4], [43, 76.6]].map(p => spark(p[0], p[1], 1.25, ZARI)).join('')}
+${[[26.4, 48.6], [30.6, 52], [27.4, 58], [25.6, 64.4], [30.4, 67.4], [26.6, 74.6], [45.4, 48.6], [41.4, 52], [44.6, 58], [46.4, 64.4], [41.6, 67.4], [45.4, 74.6]].map(p => C(p[0], p[1], .5, GLINT)).join('')}
+<path d="M26.5 37q-5.5 10-4.6 24.6l4 .2q-.2-12 3-20ZM45.5 37q5.5 10 4.6 24.6l-4 .2q.2-12-3-20Z" fill="${JET}"/><path d="M21.9 60.4h4.1M46 60.4h4.1" stroke="${ZARI}" stroke-width="1.6"/>
+${[[24.6, 44], [23.4, 52], [47.4, 44], [48.6, 52]].map(p => C(p[0], p[1], .5, GLINT)).join('')}${C(23.8, 63, 2.3, SKIN)}${C(48.2, 63, 2.3, SKIN)}
+${R(33.4, 29.5, 5.2, 6, SKIN)}${C(36, 23.6, 8, SKIN)}${C(33, 23.4, .85, HAIR)}${C(39, 23.4, .85, HAIR)}<path d="M34.2 28q1.8 1.3 3.6 0" fill="none" stroke="#7a3a2a" stroke-width=".9" stroke-linecap="round"/>
+<path d="M27.9 23.8Q26.8 13.8 36 13.4Q45.2 13.6 44.1 23.8Q43.6 17.6 36 17.2Q28.4 17.6 27.9 23.8Z" fill="${HAIR}"/><path d="M31.4 15.6q5-1.6 10 .2" fill="none" stroke="#4a3020" stroke-width=".5"/>
+<path d="M94 15q-10.8 0-10.6 12.4l-1 21q11.6 3.2 23.2 0l-1-21q.2-12.4-10.6-12.4Z" fill="${HAIR}"/><path d="M86.2 37q-4.8 1.4-6 10l-4 30.4q4 2.4 8 .2l2.2-28.4q.4-6.6 1.6-11.6Z" fill="#e8c77a" opacity=".7"/>
+<path d="M82.6 54h22.8L121 89.6q-27 5.4-54 0Z" fill="#d9b46a"/>${onSkirt(26, 11, 58, 83).map(p => C(p[0], p[1], .6, '#fff6dc')).join('')}${onSkirt(6, 20, 60, 80).map(p => spark(p[0], p[1], 1.6, '#fffaf0')).join('')}
+<path d="M68.6 85.4q25.4 5 50.8 0" fill="none" stroke="${JET}" stroke-width="2.8"/><path d="M70.6 80.6q23.4 4.4 46.8 0" fill="none" stroke="${JET}" stroke-width=".8"/>
+<path d="M85.4 37.6q-4.6 8-2.8 17.4l3.2-.2q-.6-8 2.2-13.6ZM102.6 37.6q4.6 8 2.8 17.4l-3.2-.2q.6-8-2.2-13.6Z" fill="${SKIN}"/><path d="M82.4 51.4l3.4-.4M82.6 53.2l3.4-.4M102.2 51l3.4.4M102 52.8l3.4.4" stroke="${ZARI}" stroke-width="1"/>
+<path d="M84 49.8h20l1.4 4.6H82.6Z" fill="${SKIN}"/><path d="M85 37q9-3.4 18 0l1.3 13.4H83.7Z" fill="${JET}"/><path d="M90.4 36l3.6 4.6 3.6-4.6" fill="${SKIN}"/><path d="M83.7 50.2h20.6" stroke="${ZARI}" stroke-width="1.2"/><path d="M90.2 36q3.8 6.4 7.6 0" fill="none" stroke="${ZARI}" stroke-width=".8"/>
+${R(82.8, 53.2, 22.4, 1.9, JET)}<path d="M82.8 54.1h22.4" stroke="${ZARI}" stroke-width=".7"/>
+${R(91.6, 30, 4.8, 6.4, SKIN)}${C(94, 24.6, 7.6, SKIN)}<path d="M86.2 24.6q-.4-9.6 7.8-9.6t7.8 9.6q-2.6-5.6-7.8-6q-5.2.4-7.8 6Z" fill="${HAIR}"/>
+${C(91.2, 24.2, .8, HAIR)}${C(96.8, 24.2, .8, HAIR)}<path d="M92.6 28.4q1.4 1 2.8 0" fill="none" stroke="#a3154d" stroke-width=".9" stroke-linecap="round"/>
+<path d="M86.6 27.4v2.6M101.4 27.4v2.6" stroke="${ZARI}" stroke-width=".6"/>${C(86.6, 30.8, 1.2, ZARI)}${C(101.4, 30.8, 1.2, ZARI)}<path d="M91.6 35.4q2.4 1.4 4.8 0" fill="none" stroke="${ZARI}" stroke-width="1.3"/></svg>`;
+
+/* Carnival Haldi, pastels: he wears a mint kurta, she a lilac lehenga with a pink dupatta, flowers for jewellery and a pinwheel from the carnival. There is haldi on their cheeks. */
+const HALDI = `<svg class="dress" viewBox="0 0 130 96" role="img" aria-label="Pastels: a man in a mint green kurta and a woman in a lilac lehenga holding a pinwheel">
+<ellipse cx="36" cy="92" rx="17" ry="1.8" fill="#4a2418" opacity=".13"/><ellipse cx="94" cy="92" rx="28" ry="2" fill="#4a2418" opacity=".13"/>
+<path d="M30.6 70h4.6v19h-4.6ZM36.8 70h4.6v19h-4.6Z" fill="#f3e6cd"/><path d="M28.6 88.6h6.9q1 2.8-1 2.8h-6.6q-1.2-1.6.7-2.8ZM36.5 88.6h6.9q1.9 1.2.7 2.8h-6.6q-2 0-1-2.8Z" fill="#b5612a"/>
+<path d="M26.5 37q-5.5 10-4.6 24.6l4 .2q-.2-12 3-20ZM45.5 37q5.5 10 4.6 24.6l-4 .2q.2-12-3-20Z" fill="#86c29c"/>${C(23.8, 63, 2.3, SKIN)}${C(48.2, 63, 2.3, SKIN)}
+<path d="M26 36.4Q36 32.6 46 36.4L48.4 73.2Q36 76 23.6 73.2Z" fill="#9fd3b2"/><path d="M23.8 71.4Q36 74.2 48.2 71.4" fill="none" stroke="#6aa883" stroke-width="1.2"/><path d="M36 35.4V50" stroke="#6aa883" stroke-width="1"/>
+${[39, 43.4, 47.8].map(y => C(36, y, .85, '#fffaf0')).join('')}<path d="M32.4 34.6h7.2l-.5 2.6h-6.2Z" fill="#6aa883"/>
+${C(41.4, 57.6, 1.7, '#f5c400')}${C(43.2, 59, 1, '#f5c400')}${C(40.2, 59.8, .7, '#f5c400')}${C(29.8, 47.4, 1.3, '#f5c400')}${C(31, 46.2, .8, '#f5c400')}
+${R(33.4, 29.5, 5.2, 6, SKIN)}${C(36, 23.6, 8, SKIN)}${C(33, 23.2, .85, HAIR)}${C(39, 23.2, .85, HAIR)}
+<ellipse cx="31.4" cy="26.6" rx="1.9" ry="1.1" fill="#f5c400" opacity=".9"/><ellipse cx="40.6" cy="26.6" rx="1.9" ry="1.1" fill="#f5c400" opacity=".9"/><path d="M33.4 27.4q2.6 3.2 5.2 0Z" fill="#8e2a2a"/>
+<path d="M27.9 24Q26.4 14.4 35.6 13.8Q45.6 13.4 44.2 24Q43.4 19 40.6 17.6Q36.6 20.6 31 18.6Q28.8 20.4 27.9 24Z" fill="${HAIR}"/>
+<path d="M82.6 54h22.8L121 89.6q-27 5.4-54 0Z" fill="#c4afe8"/><path d="M68.6 85.4q25.4 5 50.8 0" fill="none" stroke="#9d86d2" stroke-width="3.2"/>
+${[[86, 62], [94, 60], [102, 62], [82, 70], [90, 69], [98, 69], [106, 70], [78, 77], [87, 77], [96, 77], [105, 77], [112, 77]].map((p, i) => C(p[0], p[1], 1.1, i % 3 ? '#fffaf0' : '#9fd3b2')).join('')}
+<path d="M85.400 37.600q-4.600 8-2.800 17.400l3.200-.200q-.600-8 2.200-13.600Z" fill="${SKIN}"/>${C(83.6, 52.4, 1.2, '#f08a2e')}${C(85.6, 52.2, 1.2, '#f2a900')}
+<path d="M111.2 44V19.6" stroke="#8a6a2a" stroke-width="1.2"/>${[0, 90, 180, 270].map((a, i) => `<path d="M111.2 19.4q5-6.4 7.8 0Z" fill="${['#c2185b', '#3f7f86', '#f2a900', '#e2508f'][i]}" transform="rotate(${a} 111.2 19.4)"/>`).join('')}${C(111.2, 19.4, .9, '#fff3c9')}
+<path d="M102.6 39.4L107.6 48.6L110.8 42.4" fill="none" stroke="${SKIN}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>${C(111.2, 41.6, 2.1, SKIN)}${C(108.6, 45.2, 1.2, '#f08a2e')}${C(109.6, 43.6, 1.2, '#f2a900')}
+<path d="M85 37q9-3.400 18 0l2.200 17.600H82.800Z" fill="#9fd3b2"/><path d="M90.400 36l3.600 4.600 3.600-4.600" fill="${SKIN}"/><path d="M82.800 54h22.400" stroke="#6aa883" stroke-width="1.800"/>
+<path d="M103.400 38.400q-8 10.400-20.400 14l-.200 2.600q14-3 21.400-12.600Z" fill="#f4b6cc" opacity=".92"/>
+${R(91.6, 30, 4.8, 6.4, SKIN)}${C(94, 24.6, 7.6, SKIN)}
+${[[91, 37.6], [94, 39.2], [97, 37.6]].map((p, i) => C(p[0], p[1], 1.25, i % 2 ? '#f08a2e' : '#f2a900')).join('')}
+<path d="M86.2 24.6q-.4-9.6 7.8-9.6t7.8 9.6q-2.6-5.6-7.8-6q-5.2.4-7.8 6Z" fill="${HAIR}"/>
+${[[87, 21.8], [88.4, 18.6], [91, 16.4], [94, 15.6], [97, 16.4], [99.6, 18.6], [101, 21.8]].map((p, i) => C(p[0], p[1], 1.35, i % 2 ? '#f08a2e' : '#f2a900')).join('')}
+${C(91.2, 24.2, .8, HAIR)}${C(96.8, 24.2, .8, HAIR)}<ellipse cx="89.8" cy="27" rx="1.5" ry=".9" fill="#f5c400" opacity=".9"/><ellipse cx="98.2" cy="27" rx="1.5" ry=".9" fill="#f5c400" opacity=".9"/>
+<path d="M92.4 28.2q1.6 2.2 3.2 0Z" fill="#a3154d"/>${C(86.6, 28.8, 1.3, '#f08a2e')}${C(101.4, 28.8, 1.3, '#f08a2e')}</svg>`;
+
+/* Varmala & Reception: the bride and groom, each wearing the varmala the other put on them. He wears a gold sherwani and a red safa; she wears a red lehenga, the dupatta over her head. */
+const vgar = (x0, x1, y0, bot) => { let o = ''; const cy = 2 * bot - y0, n = 17; for (let i = 0; i <= n; i++) { const t = i / n, x = (1 - t) * (1 - t) * x0 + 2 * t * (1 - t) * (x0 + x1) / 2 + t * t * x1, y = (1 - t) * (1 - t) * y0 + 2 * t * (1 - t) * cy + t * t * y0; o += C(x.toFixed(2), y.toFixed(2), 1.75, i % 2 ? '#d81b60' : '#fffaf0'); } return o; };
+const VARMALA = `<svg class="dress" viewBox="0 0 130 96" role="img" aria-label="The bride and groom wearing their varmalas: he in a sherwani and safa, she in a red lehenga">
+<ellipse cx="36" cy="92" rx="17" ry="1.8" fill="#4a2418" opacity=".13"/><ellipse cx="94" cy="92" rx="28" ry="2" fill="#4a2418" opacity=".13"/>
+<path d="M30.6 74h4.6v15h-4.6ZM36.8 74h4.6v15h-4.6Z" fill="#f3e6cd"/><path d="M28.6 88.6h6.9q1 2.8-1 2.8h-6.6q-1.2-1.6.7-2.8ZM36.5 88.6h6.9q1.9 1.2.7 2.8h-6.6q-2 0-1-2.8Z" fill="#8e1b2c"/>
+<path d="M26.5 37q-5.5 10-4.6 24.6l4 .2q-.2-12 3-20ZM45.5 37q5.5 10 4.6 24.6l-4 .2q.2-12-3-20Z" fill="#e2b75c"/>${C(23.8, 63, 2.3, SKIN)}${C(48.2, 63, 2.3, SKIN)}
+<path d="M26 36.4Q36 32.6 46 36.4L49.8 76.4Q36 80.4 22.2 76.4Z" fill="#ecc66e"/><path d="M22.4 74.6Q36 78.6 49.6 74.6" fill="none" stroke="#b8862b" stroke-width="1.8"/><path d="M36 35V79" stroke="#b8862b" stroke-width="1"/>
+${[[30, 50], [42, 52], [28.6, 64], [43.4, 66], [32, 70], [40.4, 71]].map(p => C(p[0], p[1], .8, '#c99a3a')).join('')}${[40, 46, 52, 58, 64].map(y => C(36, y, 1.05, '#8e1b2c')).join('')}
+<path d="M27 36l5.4-1.8 2.2 34.6-5.6.8Z" fill="#8e1b2c"/><path d="M29 69.6l5.6-.8" stroke="#f2a900" stroke-width="1.6"/><path d="M32 34.6h8l-1 3.2h-6Z" fill="#b8862b"/>
+${R(33.4, 29.5, 5.2, 6, SKIN)}${C(36, 23.6, 8, SKIN)}${C(33, 22.8, .85, HAIR)}${C(39, 22.8, .85, HAIR)}
+<path d="M32.6 26.6q1.7-1.2 3.4 0q1.7-1.2 3.4 0q-1.7 1.2-3.4.3q-1.7.9-3.4-.3Z" fill="${HAIR}"/><path d="M34.4 28.8q1.6 1 3.2 0" fill="none" stroke="#7a3a2a" stroke-width=".8" stroke-linecap="round"/>
+<path d="M26.6 20.6q-1.8-12.6 9.4-13.2q11.2.6 9.4 13.2q-9.4-5.4-18.8 0Z" fill="#c8102e"/><path d="M27.6 17.6q8.4-6.2 17-.8M29.4 12.8q6.4-4.2 13.4-.8" fill="none" stroke="#f2c14e" stroke-width="1.3"/>
+<path d="M44.6 17.6q6.2 3.4 5.2 17.4l-3.6-1q.6-8.6-3.4-13.4Z" fill="#c8102e"/>${C(36, 10.6, 1.9, '#f2c14e')}${C(36, 10.6, .8, '#8e1b2c')}<path d="M36 8.8q-1.6-6 2.6-8.4q1.6 5-2.6 8.4Z" fill="#fff3c9"/>
+${vgar(29.4, 42.6, 35.8, 66)}
+<path d="M94 11.6q-12.6 0-13.6 14.4q-1.4 16-5.4 36l9 2q1-17 3-27q1.4-7.6 7-9.6q5.6 2 7 9.6q2 10 3 27l9-2q-4-20-5.4-36q-1-14.4-13.6-14.4Z" fill="#b3122e"/><path d="M75 62l9 2M104 64l9-2" stroke="#f2a900" stroke-width="1.4"/>
+<path d="M82.6 54h22.8L121 89.6q-27 5.4-54 0Z" fill="#c8102e"/><path d="M68.6 85.4q25.4 5 50.8 0" fill="none" stroke="#f2a900" stroke-width="3.6"/><path d="M70.6 80.2q23.4 4.4 46.8 0" fill="none" stroke="#f2a900" stroke-width="1.1"/>
+${[[86, 62], [94, 60], [102, 62], [82, 70], [90, 69], [98, 69], [106, 70], [78, 76.6], [87, 76.6], [96, 76.6], [105, 76.6], [112, 76.6]].map(p => C(p[0], p[1], 1.1, '#f2c14e')).join('')}
+<path d="M85.400 37.600q-4.600 8-2.800 17.400l3.200-.200q-.600-8 2.200-13.600ZM102.600 37.600q4.600 8 2.800 17.400l-3.200-.200q.600-8-2.200-13.600Z" fill="${SKIN}"/>
+<path d="M82.8 46.4l3.4-.4M82.6 48.2l3.4-.4M82.4 50l3.4-.4M82.4 51.8l3.4-.4M82.6 53.6l3.4-.4M102 46l3.4.4M102.2 47.8l3.4.4M102.3 49.6l3.4.4M102.3 51.4l3.4.4M102.1 53.2l3.4.4" stroke="#c8102e" stroke-width="1"/><path d="M82.4 50l3.4-.4M102.3 49.6l3.4.4" stroke="#f2a900" stroke-width="1"/>
+<path d="M85 37q9-3.400 18 0l2.200 17.600H82.800Z" fill="#8e1b2c"/><path d="M90.400 36l3.600 4.600 3.600-4.600" fill="${SKIN}"/><path d="M82.800 54h22.400" stroke="#f2a900" stroke-width="1.800"/>
+${R(91.6, 30, 4.8, 6.4, SKIN)}${C(94, 24.6, 7.6, SKIN)}
+<path d="M86.200 24.600q-.400-9.600 7.800-9.600t7.800 9.600q-2.600-5.600-7.800-6q-5.200.400-7.800 6Z" fill="${HAIR}"/><path d="M94 15v3.4" stroke="#f2a900" stroke-width=".9"/>${C(94, 19.6, 1.8, '#f2a900')}${C(94, 19.6, .8, '#c8102e')}
+${C(91.2, 24.2, .8, HAIR)}${C(96.8, 24.2, .8, HAIR)}<path d="M92.600 28.400q1.400 1 2.800 0" fill="none" stroke="#a3154d" stroke-width=".9" stroke-linecap="round"/>
+<circle cx="96" cy="27.4" r="1.7" fill="none" stroke="#f2a900" stroke-width=".6"/><path d="M97.6 27q2.4-.6 3.8 1.4" fill="none" stroke="#f2a900" stroke-width=".4"/>${C(86.6, 28.6, 1.2, '#f2a900')}${C(101.4, 28.6, 1.2, '#f2a900')}
+<path d="M80.800 24q.600-12.400 13.200-12.400t13.200 12.400q-3-9-13.200-9t-13.200 9Z" fill="#b3122e"/><path d="M81.400 23q2.400-8.600 12.600-8.600t12.600 8.600" fill="none" stroke="#f2a900" stroke-width=".9"/>
+<path d="M90.6 36.4q3.4 4.8 6.8 0" fill="none" stroke="#f2a900" stroke-width="1.2"/>${vgar(86.2, 101.8, 36.4, 61)}</svg>`;
+const ART = { rajasthani: DRESS, sangeet: SANGEET, haldi: HALDI, varmala: VARMALA };
 const lantern = side => `<svg class="lan" style="${side}:5%" viewBox="0 0 30 70" aria-hidden="true"><circle class="gl" cx="15" cy="42" r="26" fill="#ffd879" fill-opacity=".28"/><path d="M15 0V22" stroke="#8a6a2a" stroke-width="1.5"/><path d="M9 22h12l3 6H6Z" fill="#8a6a2a"/><path d="M6 28h18l-3 26H9Z" fill="#c9a24a"/><path class="gl" d="M8 30h14l-2.4 22H10.4Z" fill="#ffe9a8"/><path d="M15 28V54M6 28h18" stroke="#8a6a2a" stroke-width="1"/><path d="M9 54h12l-2 6h-8Z" fill="#8a6a2a"/></svg>`;
 const garland = () => `<svg class="gar" viewBox="0 0 400 60" aria-hidden="true"><path d="M0 4Q200 70 400 4" fill="none" stroke="#6f8f3f" stroke-width="2"/>${Array.from({ length: 27 }, (_, i) => { const t = i / 26, x = t * 400, y = 4 + 66 * 2 * t * (1 - t); return C(x.toFixed(1), y.toFixed(1), 7, i % 2 ? '#f2a900' : '#f08a2e'); }).join('')}</svg>`;
 const strings = lit => `<svg class="str" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => { const x = 24 + i * 44, h = 50 + (i * 37) % 50; return lit ? `<path d="M${x} 0V${h}" stroke="#3a2c5a" stroke-width="1"/>${C(x, h + 6, 6, '#ffd879')}${C(x, h + 6, 14, '#ffd879', 'opacity=".25"')}` : `<path d="M${x} 0V${h}" stroke="#6f8f3f" stroke-width="1.4"/>${[0, 1, 2, 3].map(k => C(x, h - k * 13, 5.5, k % 2 ? '#f2a900' : '#f08a2e')).join('')}`; }).join('')}</svg>`;
@@ -1007,9 +1100,10 @@ function flowers(list, seed) {
 }
 const bougain = s => flowers([[30, 20, 110, 60, 110], [380, 30, 90, 80, 100], [396, 150, 26, 90, 40]], s);
 const P = [];
-P.push(`<div class="pn">${bougain(3)}<div class="dado"></div><div class="plq"><svg class="gan r" viewBox="0 0 100 104" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ganesh ji"><path d="M38 31 C38 22 43 17 50 16 C57 17 62 22 62 31"/><path d="M46.5 16.3 C46.5 12 48.5 9.5 50 6.5 C51.5 9.5 53.5 12 53.5 16.3"/><circle cx="50" cy="3.6" r="1.4" fill="currentColor" stroke="none"/><path d="M35 31 H65"/><path d="M41 25.5 Q50 21.5 59 25.5" opacity=".55"/><path d="M37 36 C25 26 9 32 10 48 C11 62 22 70 33 64 C35 63 36 61 37 59"/><path d="M63 36 C75 26 91 32 90 48 C89 62 78 70 67 64 C65 63 64 61 63 59"/><path d="M30 42 C22 40 18 47 21 54" opacity=".55"/><path d="M70 42 C78 40 82 47 79 54" opacity=".55"/><path d="M38 33 C37.5 42 39 51 43 57"/><path d="M62 33 C62.5 42 61 51 57 57"/><path d="M47 33 Q50 40 53 33"/><circle cx="50" cy="40.5" r="1.1" fill="currentColor" stroke="none"/><path d="M41 44 Q44.5 41.5 47 44"/><path d="M53 44 Q55.5 41.5 59 44"/><path d="M53.5 47 C54 58 52.5 69 56.5 77 C59.5 83 64.5 84 66.5 80.5"/><path d="M46.5 47 C45 60 44 74 49.5 85 C55 95 69 96 73.5 88 C76.5 82 72.5 76.5 66.5 80.5"/><path d="M52.5 55 Q49.5 57 46 55" opacity=".55"/><path d="M52.5 63 Q49 65 45.5 63" opacity=".55"/><path d="M42.5 60 Q40.5 62.5 41 64.5"/><path d="M58 59.5 Q64 65 62 72"/></svg><p class="mnt r" lang="hi" style="--i:1">॥ श्री गणेशाय नमः ॥</p><p class="eb r" style="--i:2">With the blessings of our families</p><p class="lead r" style="--i:3">we invite you to the wedding of</p><p class="sc who r" style="--i:4">Rishabh</p><p class="of r" style="--i:5">son of<b>Anil Saxena &amp; Alpana Saxena</b></p><p class="amp r" style="--i:6">&amp;</p><p class="sc who r" style="--i:7">Poojan</p><p class="of r" style="--i:8">daughter of<b>Paras Ram Soni &amp; Jyoti Soni</b></p><p class="tail r" style="--i:9">Come to Udaipur, bless us, and celebrate with us.</p></div></div>`);
-EVENTS.forEach(e => P.push(`<div class="pn ev${e.lit ? ' lit' : ''}${e.dress ? ' hasd' : ''}${e.name.length > 10 ? ' long' : ''}" style="--wall:${e.wall};--shade:${e.shade};--trim:rgba(255,255,255,.55);--evc:${e.color}">${e.strings ? strings(false) : e.lit ? strings(true) : garland()}${lantern('left')}${lantern('right')}<div class="dado"></div><div class="ar"><div class="in">
-  <svg class="ic r" viewBox="0 0 80 80" aria-hidden="true">${ICON[e.icon]}</svg><h2 class="sc r" style="--i:1">${e.name}</h2><p class="wn r" style="--i:2">${e.when}</p><p class="nt r" style="--i:3">${e.note}</p>${e.dress ? `<div class="r" style="--i:4">${DRESS}</div>` : ''}</div>${TRIM}</div></div>`));
+P.push(`<div class="pn">${bougain(3)}<div class="dado"></div><div class="plq"><svg class="gan r" viewBox="0 0 100 104" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ganesh ji"><path d="M38 31 C38 22 43 17 50 16 C57 17 62 22 62 31"/><path d="M46.5 16.3 C46.5 12 48.5 9.5 50 6.5 C51.5 9.5 53.5 12 53.5 16.3"/><circle cx="50" cy="3.6" r="1.4" fill="currentColor" stroke="none"/><path d="M35 31 H65"/><path d="M41 25.5 Q50 21.5 59 25.5" opacity=".55"/><path d="M37 36 C25 26 9 32 10 48 C11 62 22 70 33 64 C35 63 36 61 37 59"/><path d="M63 36 C75 26 91 32 90 48 C89 62 78 70 67 64 C65 63 64 61 63 59"/><path d="M30 42 C22 40 18 47 21 54" opacity=".55"/><path d="M70 42 C78 40 82 47 79 54" opacity=".55"/><path d="M38 33 C37.5 42 39 51 43 57"/><path d="M62 33 C62.5 42 61 51 57 57"/><path d="M47 33 Q50 40 53 33"/><circle cx="50" cy="40.5" r="1.1" fill="currentColor" stroke="none"/><path d="M41 44 Q44.5 41.5 47 44"/><path d="M53 44 Q55.5 41.5 59 44"/><path d="M53.5 47 C54 58 52.5 69 56.5 77 C59.5 83 64.5 84 66.5 80.5"/><path d="M46.5 47 C45 60 44 74 49.5 85 C55 95 69 96 73.5 88 C76.5 82 72.5 76.5 66.5 80.5"/><path d="M52.5 55 Q49.5 57 46 55" opacity=".55"/><path d="M52.5 63 Q49 65 45.5 63" opacity=".55"/><path d="M42.5 60 Q40.5 62.5 41 64.5"/><path d="M58 59.5 Q64 65 62 72"/></svg><p class="mnt r" lang="hi" style="--i:1">॥ श्री गणेशाय नमः ॥</p><p class="eb r" style="--i:2">With the blessings of our families</p><p class="lead r" style="--i:3">we invite you to the wedding of</p><p class="sc who r" style="--i:4">Rishabh</p><p class="of r" style="--i:5">son of<b>Smt. Alpana Saxena &amp; Late Shri Anil Saxena</b></p><p class="amp r" style="--i:6">&amp;</p><p class="sc who r" style="--i:7">Poojan</p><p class="of r" style="--i:8">daughter of<b>Smt. Jyoti Soni &amp; Shri Paras Ram Soni</b></p><p class="tail r" style="--i:9">Come to Udaipur, bless us, and celebrate with us.</p></div></div>`);
+/* a name with " & " in it goes on two lines */
+EVENTS.forEach(e => { const two = e.name.includes(' & '); P.push(`<div class="pn ev${e.lit ? ' lit' : ''}${e.art ? ' hasd' : ''}${two ? ' two' : e.name.length > 10 ? ' long' : ''}" style="--wall:${e.wall};--shade:${e.shade};--trim:rgba(255,255,255,.55);--evc:${e.color}">${e.strings ? strings(false) : e.lit ? strings(true) : garland()}${lantern('left')}${lantern('right')}<div class="dado"></div><div class="ar"><div class="in">
+  <svg class="ic r" viewBox="0 0 80 80" aria-hidden="true">${ICON[e.icon]}</svg><h2 class="sc r" style="--i:1">${two ? e.name.replace(' & ', '<br><span class="amp">&amp;</span> ') : e.name}</h2><p class="wn r" style="--i:2">${e.when}</p><p class="nt r" style="--i:3">${e.note}</p>${e.art ? `<div class="r" style="--i:4">${ART[e.art]}</div>` : ''}</div>${TRIM}</div></div>`); });
 const track = $('#track'), fillPn = s => `<div class="pn fill"${s ? ` style="${s}"` : ''}><div class="dado"></div></div>`;
 track.innerHTML = fillPn('') + P.join('') + fillPn('--wall:#b9606a;--shade:#9a4a58');
 const panels = [...track.children].slice(1, -1);
@@ -1260,9 +1354,12 @@ function useList(d) {
     const c = list[d.cover || 0];
     cimg.parentNode.style.backgroundImage = `url(${c.lqip})`;
     cimg.style.objectPosition = c.focus || '50% 45%';
-    cimg.sizes = Math.ceil(cov.offsetWidth * .83) + 'px'; cimg.srcset = srcset(c); cimg.src = smallest(c);
+    cimg.sizes = Math.ceil(cov.offsetWidth * .81) + 'px'; cimg.srcset = srcset(c); cimg.src = smallest(c);
     whenReady(cimg).then(() => cimg.classList.add('ld'));
     meta.textContent = `${list.length} photos · ${fine.matches ? 'click' : 'tap'} to watch`;
+    /* the story ring: n segments with small gaps, the first starting just right of the top */
+    const n = list.length, sr = 121.5, gap = n > 1 ? 9 : 0, sl = 2 * Math.PI * sr / n;
+    $('#pseg').innerHTML = `<defs><linearGradient id="pgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2a900"/><stop offset=".5" stop-color="#d81b60"/><stop offset="1" stop-color="#7a1730"/></linearGradient></defs><circle cx="142" cy="142" r="${sr}" fill="none" stroke="url(#pgr)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(sl - gap).toFixed(2)} ${gap}" transform="rotate(${(-90 + gap / 2 / sr * 57.2958).toFixed(2)} 142 142)"/>`;
     cov.disabled = false; cov.setAttribute('aria-label', `Watch our story, ${list.length} photos`);
     try { if (localStorage.getItem('rp-story-seen') === sig) cov.classList.add('seen'); } catch (e) {}
 }
