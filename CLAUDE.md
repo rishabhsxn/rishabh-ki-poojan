@@ -44,8 +44,8 @@ After rebuilding, check:
 ## The opening: palace, morning lake, boat
 
 - The `.stage` height sets how long the opening holds the screen: 230vh on phones and 240vh from 760 px wide, which is 1.3 and 1.4 screens of scrolling. The scroll points in `onScroll` (palace) and `dayDraw` (morning lake) are in screens scrolled, not fractions of the stage, so they stay put if the height changes.
-- The palace gives way to the morning lake over the first half screen. Once the lake has settled (`BA`), the boat sails across by itself in `SAIL` ms (about 4 s on a phone, longer on wide screens). Scrolling only hurries it; scrolling back up to the palace resets it. With reduced motion it follows the scroll and the date shows whole.
-- Hints: on the lit palace, a pill in the place of the light button (`.onward`, "Swipe up" / "Scroll down"). On the lake, the same pill (`#dhint`) shows whenever the page has been still for 1 s, from where the palace pill goes until the stage lets go: "Swipe up to reveal date" until the boat sets off; nothing while the boat reveals the date; then "Swipe up for events" from 1 s after the whole date is showing. It stops after the guest has reached the lane.
+- The palace gives way to the morning lake over the first half screen (`BA`). Then the boat crosses with the scroll alone (no clock), until .1 of a screen before the stage lets go: .75 of a screen on a phone, .85 on wider screens. With reduced motion the date shows whole from the start.
+- Hints: on the lit palace, a pill in the place of the light button (`.onward`, "Swipe up" / "Scroll down"). On the lake, the same pill (`#dhint`, see `hintTick`): "Swipe up to reveal date" ("Scroll down to reveal date" with a mouse) comes in as the palace pill goes and stays until the boat has been moving for 1 s; it comes back only after a return to the palace. "Swipe up for events" ("Scroll for events") comes once the whole date has been showing and the page has been still for 2 s, and goes as soon as the page scrolls. Neither shows once the guest has reached the lane.
 
 ## Stories viewer settings
 
