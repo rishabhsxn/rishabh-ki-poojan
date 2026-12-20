@@ -1,7 +1,7 @@
 # Rishabh & Poojan wedding site
 
-- The live page is `website/index.html`, one self-contained file. Pushing to `main` deploys it to GitHub Pages through `.github/workflows/deploy.yml`, which publishes only `index.html`, `media/vaaroon-clip.mp3` and `website/photos/` (the `.webp` files and `photos.js`).
-- Only when the user asks for one: a full copy of the page goes in `website/versions/vNN-short-name/index.html`, with a row added to `website/versions/README.md`. In the copy, point the song at `../../media/vaaroon-clip.mp3` and set `PHOTOS_BASE` to `'../../photos/'`. Don't make one after every design change.
+- The live page is `website/index.html`, one self-contained file. Pushing to `main` deploys it to GitHub Pages through `.github/workflows/deploy.yml`, which publishes only `index.html`, `media/ishq-hai-clip.mp3` (the song) and `website/photos/` (the `.webp` files and `photos.js`).
+- Only when the user asks for one: a full copy of the page goes in `website/versions/vNN-short-name/index.html`, with a row added to `website/versions/README.md`. In the copy, point the song at `../../media/ishq-hai-clip.mp3` and set `PHOTOS_BASE` to `'../../photos/'`. Don't make one after every design change.
 - Storyboards for proposed changes live in `storyboards/`. The user picks options from a storyboard before anything is built, and pushes changes together once they are final.
 - Make storyboards from still pictures, as in `calendar.html` and `ganesh-garland.html`: screenshots of the live page with each option drawn in, or drawn sketches, for a phone and a computer. Don't build working previews (live iframes or interactive mock-ups, as in `wishes.html`) unless the user asks for them: they take much longer to make and check.
 

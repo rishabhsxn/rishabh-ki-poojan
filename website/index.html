@@ -456,14 +456,14 @@ html.static *{transition:none!important}
   addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(chk);},{passive:true});chk();
   b.addEventListener('click',function(){window.scrollTo({top:0,behavior:calm?'auto':'smooth'});});
 })();
-/* Music: a clip of Vaaroon (0:20 to 2:55 of the song, with a fade in and out made into the file).
+/* Music: a clip of Ishq Hai (0:40 to 1:55 of the song, with a fade in and out made into the file).
    It starts when the diyas are lit and comes round again when it ends.
    The speaker button in the corner fades it out and pauses it, and picks it up again from the same spot;
    the choice is kept while the tab stays open. */
 (function(){
   var a=new Audio(),want=false,off=false,tm=0,b=document.getElementById('snd'),KEY='rp-music-off';
   try{off=sessionStorage.getItem(KEY)==='1';}catch(e){}
-  a.preload='auto';a.loop=true;a.src='media/vaaroon-clip.mp3';a.load();
+  a.preload='auto';a.loop=true;a.src='media/ishq-hai-clip.mp3';a.load();
   /* a third-of-a-second volume fade; iPhones ignore volume, so there the song simply stops or starts */
   function ramp(to,then){
     clearInterval(tm);var from=a.volume,t0=Date.now();
