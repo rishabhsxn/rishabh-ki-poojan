@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&text=%E0%A4%83%E0%A4%97%E0%A4%A3%E0%A4%A8%E0%A4%AE%E0%A4%AF%E0%A4%B0%E0%A4%B6%E0%A4%BE%E0%A5%80%E0%A5%87%E0%A5%8D%E0%A5%A5&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&text=%E0%A4%82%E0%A4%88%E0%A4%95%E0%A4%97%E0%A4%A4%E0%A4%A6%E0%A4%A8%E0%A4%AA%E0%A4%AE%E0%A4%B0%E0%A4%B2%E0%A4%B5%E0%A4%B6%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%BF%E0%A5%80%E0%A5%87%E0%A5%8D&display=swap" rel="stylesheet">   <!-- the Hindi event names: only their letters (add any new name's letters here) -->
 <style>
 /* One visual world: the venue as a lake palace in Udaipur after sunset. Single theme by choice.
    Layout: a pinned scene drawn in depth layers; scrolling moves a camera through them, a gentle push towards the palace; then the invitation on the water, a boat that brings the date, a rickshaw lane for the four functions, and the place. */
@@ -150,18 +151,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--diya);outline-offse
 .plq .of b{display:block;white-space:nowrap;font-family:var(--display);font-weight:600;font-size:min(clamp(1rem,2.6vh,1.3rem),5.5cqw);color:var(--ink);letter-spacing:.01em}   /* each pair of parents on one line: on a phone the names shrink to fit the card (one line is 17.6em wide) */
 .plq .amp{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,3vh,1.7rem);color:#c9a24a;margin:.25em 0 .05em;line-height:1}
 .plq .tail{font-family:var(--display);font-style:italic;font-size:clamp(.95rem,2.3vh,1.15rem);color:var(--soft);margin:.7em 0 0}
-.ev .ic{width:20cqw;height:20cqw}
+.ev .ic{width:20cqw;height:20cqw;flex-shrink:0}
 .ev .sc{font-size:15.3cqw;color:var(--evc,#7a1730);margin:.04em 0 .12em}
 .ev.long .sc{font-size:11.9cqw}
 .ev .wn{font-size:3.5cqw;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--teal-d);margin:0}
 .ev .nt{font-family:var(--display);font-style:italic;font-size:5.6cqw;margin:.35em 0 0}
-.ev.hasd .in{padding-top:23cqw}
+.ev.hasd .in{padding-top:19cqw}   /* starts a little higher than it did, to make room for the Hindi name */
 .ev.hasd .ic{width:13cqw;height:13cqw}
 .ev.hasd .sc{font-size:13cqw}
 .ev.hasd.long .sc{font-size:11.9cqw}
-.ev.two .sc{font-size:11.2cqw;line-height:1.02}
+.ev.two .sc{font-size:9.6cqw;white-space:nowrap}   /* a name with an "&" (Varmala & Reception): one line, a little smaller */
 .ev .sc .amp{font-family:var(--display);font-style:italic;font-size:.6em;color:#c9a24a}   /* the "&" in gold italic, as on the blessings card */
-.ev .dress{width:58cqw;display:block;margin:1.5cqw auto 0}
+/* the Hindi name under the English one, set into a short string of gold dots on each side, as it sits in the garland on the film's cards */
+.ev .hn{display:flex;align-items:center;justify-content:center;gap:2.6cqw;font-family:"Rozha One","Tiro Devanagari Hindi",serif;font-weight:400;font-size:5.8cqw;line-height:1.25;white-space:nowrap;align-self:stretch;color:var(--evc,#7a1730);margin:.05em 0 .5em}   /* the doorway's full width, so the dots shorten only when the name needs the room */
+.ev .hn::before,.ev .hn::after{content:"";flex:0 1 12cqw;min-width:2.5cqw;height:1.8cqw;background:radial-gradient(circle,#f2a01e 0 .62cqw,transparent .7cqw) center/2.5cqw 1.8cqw repeat-x}
+.ev .dress{width:52cqw;display:block;margin:1.5cqw auto 0}
 .rick{position:absolute;bottom:5%;left:max(4%,calc(50% - 330px));height:24%;aspect-ratio:220/150;will-change:transform;pointer-events:none}
 .rick svg{width:100%;height:100%;overflow:visible}
 .lhint,.dhint,.ehint{position:absolute;left:50%;top:max(14px,2.2%);z-index:3;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(43,20,28,.84);color:#fff6e9;font-size:.74rem;line-height:1.3;letter-spacing:.04em;white-space:nowrap;pointer-events:none;transition:opacity .6s}
@@ -932,10 +936,10 @@ html.static *{transition:none!important}
 /* ===== After the palace: invitation, boat, lane, place. Edit the events here. ===== */
 (function(){
 const EVENTS = [
-  { name: 'Engagement', when: 'Thu 28 Jan · 11 AM onwards', note: 'Dress code: Rajasthani', icon: 'ring', art: 'rajasthani', wall: '#ea93a8', shade: '#d06f88', color: '#a3154d' },
-  { name: 'Sangeet', when: 'Thu 28 Jan · 7 PM onwards', note: 'Dress code: Indo-western / Lehenga', icon: 'dhol', art: 'sangeet', wall: '#8171b5', shade: '#63519a', color: '#4b3a86', lit: true },
-  { name: 'Carnival Haldi', when: 'Fri 29 Jan · 10 AM onwards', note: 'Dress code: Pastels, like green or purple', icon: 'haldi', art: 'haldi', wall: '#f2c14e', shade: '#d9a52f', color: '#b86a00', strings: true },
-  { name: 'Varmala & Reception', when: 'Fri 29 Jan · 7 PM onwards', note: 'The wedding', icon: 'kalash', art: 'varmala', wall: '#cf5148', shade: '#a8322c', color: '#8e1b2c', lit: true },
+  { name: 'Engagement', hi: 'सगाई', when: 'Thu 28 Jan · 11 AM onwards', note: 'Dress code: Rajasthani', icon: 'ring', art: 'rajasthani', wall: '#ea93a8', shade: '#d06f88', color: '#a3154d' },
+  { name: 'Sangeet', hi: 'संगीत', when: 'Thu 28 Jan · 7 PM onwards', note: 'Dress code: Indo-western / Lehenga', icon: 'dhol', art: 'sangeet', wall: '#8171b5', shade: '#63519a', color: '#4b3a86', lit: true },
+  { name: 'Carnival Haldi', hi: 'कार्निवल हल्दी', when: 'Fri 29 Jan · 10 AM onwards', note: 'Dress code: Pastels, like green or purple', icon: 'haldi', art: 'haldi', wall: '#f2c14e', shade: '#d9a52f', color: '#b86a00', strings: true },
+  { name: 'Varmala & Reception', hi: 'वरमाला व रिसेप्शन', when: 'Fri 29 Jan · 7 PM onwards', note: 'The wedding', icon: 'kalash', art: 'varmala', wall: '#cf5148', shade: '#a8322c', color: '#8e1b2c', lit: true },
 ];
 const $ = s => document.querySelector(s);
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, seg = (p, a, b) => clamp((p - a) / (b - a)), ez = t => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
@@ -1120,7 +1124,7 @@ const P = [];
 P.push(`<div class="pn">${bougain(3)}<div class="dado"></div><div class="plq"><svg class="gan r" viewBox="0 0 100 104" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ganesh ji"><path d="M38 31 C38 22 43 17 50 16 C57 17 62 22 62 31"/><path d="M46.5 16.3 C46.5 12 48.5 9.5 50 6.5 C51.5 9.5 53.5 12 53.5 16.3"/><circle cx="50" cy="3.6" r="1.4" fill="currentColor" stroke="none"/><path d="M35 31 H65"/><path d="M41 25.5 Q50 21.5 59 25.5" opacity=".55"/><path d="M37 36 C25 26 9 32 10 48 C11 62 22 70 33 64 C35 63 36 61 37 59"/><path d="M63 36 C75 26 91 32 90 48 C89 62 78 70 67 64 C65 63 64 61 63 59"/><path d="M30 42 C22 40 18 47 21 54" opacity=".55"/><path d="M70 42 C78 40 82 47 79 54" opacity=".55"/><path d="M38 33 C37.5 42 39 51 43 57"/><path d="M62 33 C62.5 42 61 51 57 57"/><path d="M47 33 Q50 40 53 33"/><circle cx="50" cy="40.5" r="1.1" fill="currentColor" stroke="none"/><path d="M41 44 Q44.5 41.5 47 44"/><path d="M53 44 Q55.5 41.5 59 44"/><path d="M53.5 47 C54 58 52.5 69 56.5 77 C59.5 83 64.5 84 66.5 80.5"/><path d="M46.5 47 C45 60 44 74 49.5 85 C55 95 69 96 73.5 88 C76.5 82 72.5 76.5 66.5 80.5"/><path d="M52.5 55 Q49.5 57 46 55" opacity=".55"/><path d="M52.5 63 Q49 65 45.5 63" opacity=".55"/><path d="M42.5 60 Q40.5 62.5 41 64.5"/><path d="M58 59.5 Q64 65 62 72"/></svg><p class="mnt r" lang="hi" style="--i:1">॥ श्री गणेशाय नमः ॥</p><p class="eb r" style="--i:2">With the blessings of our families</p><p class="lead r" style="--i:3">we invite you to the wedding of</p><p class="sc who r" style="--i:4">Rishabh</p><p class="of r" style="--i:5">son of<b>Smt. Alpana Saxena &amp; Late Shri Anil Saxena</b></p><p class="amp r" style="--i:6">&amp;</p><p class="sc who r" style="--i:7">Poojan</p><p class="of r" style="--i:8">daughter of<b>Smt. Jyoti Soni &amp; Shri Paras Ram Soni</b></p><p class="tail r" style="--i:9">Come to Udaipur, bless us, and celebrate with us.</p></div></div>`);
 /* a name with " & " in it goes on two lines */
 EVENTS.forEach(e => { const two = e.name.includes(' & '); P.push(`<div class="pn ev${e.lit ? ' lit' : ''}${e.art ? ' hasd' : ''}${two ? ' two' : e.name.length > 10 ? ' long' : ''}" style="--wall:${e.wall};--shade:${e.shade};--trim:rgba(255,255,255,.55);--evc:${e.color}">${e.strings ? strings(false) : e.lit ? strings(true) : garland()}${lantern('left')}${lantern('right')}<div class="dado"></div><div class="ar"><div class="in">
-  <svg class="ic r" viewBox="0 0 80 80" aria-hidden="true">${ICON[e.icon]}</svg><h2 class="sc r" style="--i:1">${two ? e.name.replace(' & ', '<br><span class="amp">&amp;</span> ') : e.name}</h2><p class="wn r" style="--i:2">${e.when}</p><p class="nt r" style="--i:3">${e.note}</p>${e.art ? `<div class="r" style="--i:4">${ART[e.art]}</div>` : ''}</div>${TRIM}</div></div>`); });
+  <svg class="ic r" viewBox="0 0 80 80" aria-hidden="true">${ICON[e.icon]}</svg><h2 class="sc r" style="--i:1">${two ? e.name.replace(' & ', ' <span class="amp">&amp;</span> ') : e.name}</h2><p class="hn r" lang="hi" style="--i:1.5">${e.hi}</p><p class="wn r" style="--i:2">${e.when}</p><p class="nt r" style="--i:3">${e.note}</p>${e.art ? `<div class="r" style="--i:4">${ART[e.art]}</div>` : ''}</div>${TRIM}</div></div>`); });
 const track = $('#track'), fillPn = s => `<div class="pn fill"${s ? ` style="${s}"` : ''}><div class="dado"></div></div>`;
 track.innerHTML = fillPn('') + P.join('') + fillPn('--wall:#b9606a;--shade:#9a4a58');
 const panels = [...track.children].slice(1, -1);
