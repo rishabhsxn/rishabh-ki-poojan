@@ -3,7 +3,7 @@
 ## Where things are
 
 - `website/`: the wedding site. `index.html`, `media/` and `photos/` are what deploys; beside them, `scripts/` (the photo builder and the wishes sheet script), `storyboards/`, `versions/` (saved copies) and `concepts/` (early alternative designs).
-- `video/`: the WhatsApp invite video (two films; see `video/README.md`), with its own `storyboards/`, sounds and photos. The camera originals for its photos are in `video/photos/originals/`, kept out of git.
+- `video/`: the WhatsApp invite video (two films; see `video/README.md`), with its own `storyboards/`, sounds and photos. The camera originals for its photos are in `video/photos/originals/`, kept out of git. **Never commit or push anything in `video/`**: the video project stays on this Mac only. When committing, add files by name and leave `video/` out.
 - `reference/`: inspiration shared by both: the saved Instagram reels (`inspiration-reels/`, kept out of git), their analysis (`reel-analysis.md`) and motion-graphics notes.
 
 ## The site
