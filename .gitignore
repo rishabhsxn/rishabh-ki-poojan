@@ -3,3 +3,6 @@ node_modules/
 website/media/venue-src.mp4
 website/media/*.mp3
 site-upload.zip
+# camera originals and the saved Instagram reels stay out of git
+video/photos/originals/
+reference/inspiration-reels/

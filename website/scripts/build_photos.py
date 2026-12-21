@@ -2,7 +2,7 @@
 """Prepare the pre-wedding photos for the site.
 
 Usage:
-    python3 scripts/build_photos.py "/path/to/folder of photos" [--order a.jpg,b.jpg,...]
+    python3 website/scripts/build_photos.py "/path/to/folder of photos" [--order a.jpg,b.jpg,...]
 
 What it does, for every .jpg/.jpeg/.png in the folder (sorted by name unless --order is given):
   * turns the photo upright using its EXIF orientation tag,
@@ -21,8 +21,8 @@ Needs only tools already on this Mac: sips (built in), cwebp (brew install webp)
 """
 import argparse, base64, json, math, os, shutil, struct, subprocess, sys, tempfile
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'website', 'photos')
+SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # website/
+OUT = os.path.join(SITE, 'photos')
 WIDTHS = [720, 1280, 2048]
 QUALITY = {720: 80, 1280: 82, 2048: 80}
 ROTATE = {3: 180, 6: 90, 8: 270}          # EXIF orientation -> degrees clockwise for sips

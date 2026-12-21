@@ -1,8 +1,16 @@
 # Rishabh & Poojan wedding site
 
+## Where things are
+
+- `website/`: the wedding site. `index.html`, `media/` and `photos/` are what deploys; beside them, `scripts/` (the photo builder and the wishes sheet script), `storyboards/`, `versions/` (saved copies) and `concepts/` (early alternative designs).
+- `video/`: the WhatsApp invite video (two films; see `video/README.md`), with its own `storyboards/`, sounds and photos. The camera originals for its photos are in `video/photos/originals/`, kept out of git.
+- `reference/`: inspiration shared by both: the saved Instagram reels (`inspiration-reels/`, kept out of git), their analysis (`reel-analysis.md`) and motion-graphics notes.
+
+## The site
+
 - The live page is `website/index.html`, one self-contained file. Pushing to `main` deploys it to GitHub Pages through `.github/workflows/deploy.yml`, which publishes only `index.html`, `media/ishq-hai-clip.mp3` (the song) and `website/photos/` (the `.webp` files and `photos.js`).
 - Only when the user asks for one: a full copy of the page goes in `website/versions/vNN-short-name/index.html`, with a row added to `website/versions/README.md`. In the copy, point the song at `../../media/ishq-hai-clip.mp3` and set `PHOTOS_BASE` to `'../../photos/'`. Don't make one after every design change.
-- Storyboards for proposed changes live in `storyboards/`. The user picks options from a storyboard before anything is built, and pushes changes together once they are final.
+- Storyboards for proposed changes to the site live in `website/storyboards/` (for the video, in `video/storyboards/`). The user picks options from a storyboard before anything is built, and pushes changes together once they are final.
 - Make storyboards from still pictures, as in `calendar.html` and `ganesh-garland.html`: screenshots of the live page with each option drawn in, or drawn sketches, for a phone and a computer. Don't build working previews (live iframes or interactive mock-ups, as in `wishes.html`) unless the user asks for them: they take much longer to make and check.
 
 ## Photos: adding, replacing or reordering
@@ -10,7 +18,7 @@
 Always use the script. Never copy camera files into the repo or point the page at them.
 
 ```
-python3 scripts/build_photos.py "/path/to/folder" [--order "cover.jpg,second.jpg,..."]
+python3 website/scripts/build_photos.py "/path/to/folder" [--order "cover.jpg,second.jpg,..."]
 ```
 
 - The folder must hold the **complete set** to show. The script deletes and rewrites every `.webp` in `website/photos/`. To add photos, put the new ones beside the existing originals and run it on that folder.
@@ -54,7 +62,7 @@ After rebuilding, check:
 
 ## Wishes ("Leave us a note")
 
-- Guests' notes are kept in a Google Sheet on the couple's Google account by `scripts/wishes-sheet.gs`, deployed as an Apps Script web app. `WISHES_URL` in the "Wishes" script at the end of `index.html` is its address.
+- Guests' notes are kept in a Google Sheet on the couple's Google account by `website/scripts/wishes-sheet.gs`, deployed as an Apps Script web app. `WISHES_URL` in the "Wishes" script at the end of `index.html` is its address.
 - To take a wish down, tick Hide in its row (or delete the row). It leaves the site within a minute.
 - After changing `wishes-sheet.gs`, paste it into the sheet's Apps Script and use Deploy > Manage deployments > Edit > Version: New version, so the address stays the same. A new deployment gets a new address, and `WISHES_URL` must change with it.
 - The page checks what the script checks (a name, a few words, no links) so guests see why at once. Keep the two in step.
