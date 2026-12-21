@@ -1,0 +1,180 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Event names in Hindi and English</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Each event's name in both languages, on the site's doorways and the train films' cards, in five layouts.
+   Pictures (bilingual-names/) are the live page (website/index.html) at 390 x 844 and 1440 x 900, and frames of the train film
+   (video/express, versions 3 and 5), with only the name's layout changed. English in Dancing Script, Hindi in Rozha One, as chosen. */
+:root{
+  --paper:#f5eee3; --card:#fffaf3; --ink:#2a1c18; --soft:#6c5a50; --line:#e4d5c1;
+  --accent:#7a1730; --pick:#c2185b; --pick-bg:#fbe2ec; --bezel:#1d1720;
+  --display:"Cormorant Garamond","Times New Roman",serif;
+  --body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#17121a; --card:#211a25; --ink:#f2e7d8; --soft:#b8a797; --line:#3b3040;
+  --accent:#f2a2b6; --pick:#ff86b4; --pick-bg:#3d1d2c; --bezel:#050306; color-scheme:dark}}
+*{box-sizing:border-box}
+body{font-variant-numeric:lining-nums;margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;font-size:1.02rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:clamp(40px,6vw,64px)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+h3{font-size:clamp(1.4rem,3vw,1.75rem);font-weight:600}
+h4.sub{margin:4px 0 0;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+p{margin:0;max-width:72ch}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--soft);font-size:1.06rem}
+header,section{display:flex;flex-direction:column;gap:16px}
+.tag{font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--pick);background:var(--pick-bg);border-radius:999px;padding:.25em .75em;white-space:nowrap}
+
+#opts{display:flex;flex-direction:column;gap:clamp(20px,3vw,32px)}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.6vw,26px);display:flex;flex-direction:column;gap:14px}
+.opt.rec{border:2px solid var(--pick)}
+.ohead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ohead b{font-family:var(--display);font-size:2rem;font-weight:600;color:var(--accent);line-height:1}
+
+/* the names, side by side: one strip per option */
+.cmp{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:10px 18px;align-items:center}
+.cmp .who{display:flex;flex-direction:column;gap:2px}
+.cmp .who b{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--accent);line-height:1.1}
+.cmp .who span{font-size:.8rem;color:var(--soft);line-height:1.3}
+.cmp .now b{color:var(--soft)}
+.cmp .rk{font-style:normal;color:var(--pick)}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}.cmp .who{flex-direction:row;gap:10px;align-items:baseline;margin-top:6px}
+  .cmp figure{overflow-x:auto;border-radius:8px}.cmp .cd .fr{width:760px}}   /* the strips scroll sideways at a size that can be read */
+
+/* rows of pictures at equal height: each column's share is its picture's width / height */
+.shots{display:grid;gap:clamp(8px,1.4vw,16px);align-items:start}
+.shots.site{grid-template-columns:.462fr .462fr 1.6fr}
+.shots.g5{grid-template-columns:repeat(5,1fr)}
+.shots.b8{grid-template-columns:repeat(4,1fr)}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fr{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:#0a1226;line-height:0;cursor:zoom-in}
+.ph .fr{border-radius:14px;box-shadow:0 0 0 4px var(--bezel)}
+.cd .fr{border-radius:8px;background:none}
+.fr img{display:block;width:100%;height:auto}
+figcaption{font-size:.78rem;color:var(--soft);letter-spacing:.02em}
+@media (max-width:760px){
+  .shots.site{grid-template-columns:1fr 1fr}
+  .shots.site figure.dk{grid-column:1/-1}
+  .shots.g5,.shots.b8{grid-template-columns:repeat(3,1fr)}
+}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;font-size:.94rem}
+.facts h4{margin:0 0 2px;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.facts p{max-width:none}
+@media (max-width:760px){.facts{grid-template-columns:1fr}}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+ul.plain,ol.plain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;gap:12px}
+
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(10,8,14,.86)}
+dialog img{display:block;max-width:96vw;max-height:94vh;width:auto;height:auto;border-radius:10px}
+</style>
+
+<main>
+<header>
+  <p class="eyebrow">Storyboard · Event names in both languages · decided: B on the website and in every film; the 26th becomes Mata Poojan, Mandap and Mehendi share one card</p>
+  <h1>Hindi and English together, with room to breathe</h1>
+  <p class="lede">Today the website's doorways show the English name only, and the films' cards the Hindi name only. Below are five ways to show both on every card, on the site and in the groom's and bride's films. The fonts stay as you chose them: English in Dancing Script, Hindi in Rozha One. Only the layout changes. Every picture is the live page or a frame of the film with that layout drawn in. Tap a picture to see it full size.</p>
+</header>
+
+<section aria-labelledby="h-cmp">
+  <h2 id="h-cmp">All five, side by side</h2>
+  <p>The hardest names, from the film's cards: Mandap, Haldi (Teel) · Satya Narayan Katha &amp; Mata Poojan · Carnival Haldi · Varmala &amp; Reception · Shubh Vivah.</p>
+  <div class="cmp" id="cmp"></div>
+</section>
+
+<section aria-labelledby="h-opts">
+  <h2 id="h-opts">Each layout, on the site and in the films</h2>
+  <p>On the site: the Carnival Haldi and Varmala &amp; Reception doorways on a phone (390 × 844), and three doorways on a computer (1440 × 900). In the films: every card of the groom's film and of the bride's. Version 6 shows the same cards as version 5, from the Engagement on.</p>
+  <div id="opts"></div>
+</section>
+
+<section aria-labelledby="h-same">
+  <h2 id="h-same">The same in every layout</h2>
+  <div class="notes"><ul class="plain">
+    <li>On the site, every doorway makes a little room for the second name: its contents start a little higher and the dress-code figures are about 10% smaller. Without that, a three-line name (Varmala &amp; Reception) squeezes the icon above it.</li>
+    <li>The site loads Rozha One for the Hindi names, only the letters of the four names (a few KB).</li>
+    <li>In the films, everything below the name stays where it is: date, time, venue, city and dress code.</li>
+  </ul></div>
+</section>
+
+<section class="ask" aria-labelledby="h-ask">
+  <h2 id="h-ask">What I need from you</h2>
+  <ol class="plain">
+    <li>Which layout: A, <b>B</b>, C, D or E?</li>
+    <li>The same layout on the website and in the films, or a different one for each? For example, B on the site and A in the films.</li>
+  </ol>
+</section>
+</main>
+
+<dialog id="big" aria-label="Full size"></dialog>
+
+<script>
+const OPTS = [
+  { k: 'now', t: 'Now', s: 'Website English only, films Hindi only', d: 'As the page and the films are today, for comparison.' },
+  { k: 'A', t: 'Hindi above, English large', s: 'Hindi small above the English',
+    d: 'As the films first had it, with the new fonts and more room: the Hindi name small above, the English name large below, and the garland under both.',
+    f: [['Reads as', 'English first, with the Hindi as a heading over it. The most familiar of the five.'],
+        ['On the cards', 'Films: one more line than now, above the English. Site: one small line above the name.'],
+        ['The catch', 'It stacks the most lines. On the Katha card that is three lines of name before the garland, the fullest card of all.']] },
+  { k: 'B', t: 'English large, Hindi in the garland', s: 'Hindi set into the garland', rec: true,
+    d: 'The English name large. Under it, the Hindi name sits in the gold garland, between two short strands of marigolds. On the site, where no garland runs under the name, two short strands of gold dots do the same.',
+    f: [['Reads as', 'English first. The Hindi reads as part of the ornament, so the two names feel like one block rather than two titles.'],
+        ['On the cards', 'Films: no line is added. The Hindi takes the garland’s place, and the garland splits around it.'],
+        ['Why this one', 'The least crowded way to add the Hindi: the film cards gain nothing in height. It keeps the English the larger one, as you suggested. The catch: the Hindi is the smallest of the five, smallest of all on the Katha card.']] },
+  { k: 'C', t: 'Hindi large, English below', s: 'Hindi title, English beneath',
+    d: 'The Hindi name is the title, as in the films now. The English name sits beneath it, smaller, in Dancing Script.',
+    f: [['Reads as', 'Hindi first, with the English as a caption. Closest to the films as they are now.'],
+        ['On the cards', 'Films: one small line more than now. Site: the Hindi becomes the title and the English moves under it.'],
+        ['The catch', 'The English is small, smallest on the Katha card, where its long name has to fit on one line.']] },
+  { k: 'D', t: 'A name board', s: 'Both names on a coloured board',
+    d: 'Both names on a small board in the event’s colour, Hindi above and English below, in white. In the films a marigold string runs along its top, like the city boards the train passes.',
+    f: [['Reads as', 'The boldest: the name becomes a label of its own, and both languages stand out equally.'],
+        ['On the cards', 'Films: the board takes the place of the name and the garland. Site: the board sits where the name is now.'],
+        ['The catch', 'A block of solid colour under the coloured arch is the heaviest look, and on the yellow doorways the board is darker than the arch.']] },
+  { k: 'E', t: 'Side by side', s: 'English left, Hindi right',
+    d: 'English on the left, Hindi on the right, a thin gold line between, centred as a pair. A short name sits on one line. A long one wraps, each language within its own side.',
+    f: [['Reads as', 'Both languages as equals, read across. The most unusual of the five.'],
+        ['On the cards', 'Films: the same height as now. Site: the same height for short names, one line more for long ones.'],
+        ['The catch', 'Only the short names stay on one line. Mandap, Carnival Haldi and Varmala &amp; Reception wrap to two lines, the Katha to three, and the names are smaller than in the other layouts.']] },
+];
+const GROOM = [['b4', 'Engagement'], ['b5', 'Sangeet'], ['b6', 'Carnival Haldi'], ['g4', 'Shubh Vivah'], ['g5', 'Reception']];
+const BRIDE = [['b1', 'Satya Narayan Katha'], ['b2', 'Mandap, Haldi'], ['b3', 'Mehendi'], ['b4', 'Engagement'], ['b5', 'Sangeet'], ['b6', 'Carnival Haldi'], ['b7', 'Varmala & Reception'], ['b8', 'Bhighi Palke']];
+const img = (src, alt) => `<button class="fr" type="button"><img src="bilingual-names/${src}.jpg" alt="${alt}" loading="lazy"></button>`;
+document.getElementById('cmp').innerHTML = OPTS.map(o => `<div class="who${o.k === 'now' ? ' now' : ''}"><b>${o.k === 'now' ? 'Now' : o.k}</b><span>${o.s}${o.rec ? ' · <em class="rk">recommended</em>' : ''}</span></div>
+  <figure class="cd">${img(o.k + '-names', (o.k === 'now' ? 'Now' : o.k) + ': five names from the film cards')}</figure>`).join('');
+document.getElementById('opts').innerHTML = OPTS.map(o => {
+  const L = o.k === 'now' ? 'Now' : o.k;
+  return `<article class="opt${o.rec ? ' rec' : ''}" aria-labelledby="o-${o.k}">
+  <div class="ohead">${o.k === 'now' ? '' : `<b>${o.k}</b>`}<h3 id="o-${o.k}">${o.t}</h3>${o.rec ? '<span class="tag">Recommended</span>' : ''}</div>
+  <p>${o.d}</p>
+  <h4 class="sub">The website</h4>
+  <div class="shots site">
+    <figure class="ph">${img(o.k + '-site-phone-1', L + ', phone: the Carnival Haldi doorway')}<figcaption>Phone · Carnival Haldi</figcaption></figure>
+    <figure class="ph">${img(o.k + '-site-phone-2', L + ', phone: the Varmala and Reception doorway')}<figcaption>Phone · Varmala &amp; Reception</figcaption></figure>
+    <figure class="dk">${img(o.k + '-site-desk', L + ', computer: the Engagement, Sangeet and Carnival Haldi doorways')}<figcaption>Computer</figcaption></figure>
+  </div>
+  <h4 class="sub">The groom’s film · version 3</h4>
+  <div class="shots g5">${GROOM.map(([c, n]) => `<figure class="cd">${img(o.k + '-film-' + c, L + ', groom’s film: ' + n + ' card')}</figure>`).join('')}</div>
+  <h4 class="sub">The bride’s films · versions 5 and 6</h4>
+  <div class="shots b8">${BRIDE.map(([c, n]) => `<figure class="cd">${img(o.k + '-film-' + c, L + ', bride’s film: ' + n + ' card')}</figure>`).join('')}</div>
+  ${o.f ? `<div class="facts">${o.f.map(([h, t]) => `<div><h4>${h}</h4><p>${t}</p></div>`).join('')}</div>` : ''}
+</article>`;
+}).join('');
+
+const dlg = document.getElementById('big');
+document.addEventListener('click', e => {
+  if (e.target.closest('dialog')) { dlg.close(); return; }
+  const b = e.target.closest('.fr'); if (!b) return;
+  const n = new Image(); n.src = b.querySelector('img').src; n.alt = b.querySelector('img').alt;
+  dlg.replaceChildren(n); dlg.showModal();
+});
+</script>

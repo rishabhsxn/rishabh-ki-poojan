@@ -1,0 +1,200 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Event names, easier to read</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* The event names on the site's doorways and on the train films' cards, in six readable settings.
+   Pictures (event-font/) are the live page (website/index.html) at 390 x 844 and 1440 x 900, and frames of the train film
+   (video/express, versions 3 and 5), each with only the event name's font changed. Made in a headless browser. */
+:root{
+  --paper:#f5eee3; --card:#fffaf3; --ink:#2a1c18; --soft:#6c5a50; --line:#e4d5c1;
+  --accent:#7a1730; --pick:#c2185b; --pick-bg:#fbe2ec; --bezel:#1d1720;
+  --display:"Cormorant Garamond","Times New Roman",serif;
+  --body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#17121a; --card:#211a25; --ink:#f2e7d8; --soft:#b8a797; --line:#3b3040;
+  --accent:#f2a2b6; --pick:#ff86b4; --pick-bg:#3d1d2c; --bezel:#050306; color-scheme:dark}}
+*{box-sizing:border-box}
+body{font-variant-numeric:lining-nums;margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;font-size:1.02rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:clamp(40px,6vw,64px)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+h3{font-size:clamp(1.4rem,3vw,1.75rem);font-weight:600}
+h4.sub{margin:4px 0 0;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+p{margin:0;max-width:72ch}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--soft);font-size:1.06rem}
+header,section{display:flex;flex-direction:column;gap:16px}
+.tag{font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--pick);background:var(--pick-bg);border-radius:999px;padding:.25em .75em;white-space:nowrap}
+.tag.you{color:var(--soft);background:transparent;border:1px solid var(--line)}
+
+#opts{display:flex;flex-direction:column;gap:clamp(20px,3vw,32px)}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.6vw,26px);display:flex;flex-direction:column;gap:14px}
+.opt.rec{border:2px solid var(--pick)}
+.ohead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ohead b{font-family:var(--display);font-size:2rem;font-weight:600;color:var(--accent);line-height:1}
+.ohead .font{font-size:.85rem;color:var(--soft)}
+
+/* the names, side by side: one strip per option */
+.cmp{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:10px 18px;align-items:center}
+.cmp .who{display:flex;flex-direction:column;gap:2px}
+.cmp .who b{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--accent);line-height:1.1}
+.cmp .who span{font-size:.8rem;color:var(--soft);line-height:1.3}
+.cmp .now b{color:var(--soft)}
+.cmp .rk{font-style:normal;color:var(--pick)}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}.cmp .who{flex-direction:row;gap:10px;align-items:baseline;margin-top:6px}
+  .cmp figure{overflow-x:auto;border-radius:8px}.cmp .cd .fr{width:760px}}   /* the strips scroll sideways at a size that can be read */
+
+/* rows of pictures at equal height: each column's share is its picture's width / height */
+.shots{display:grid;gap:clamp(8px,1.4vw,16px);align-items:start}
+.shots.site{grid-template-columns:.462fr .462fr 1.6fr}
+.shots.g5{grid-template-columns:repeat(5,1fr)}
+.shots.b8{grid-template-columns:repeat(4,1fr)}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fr{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:#0a1226;line-height:0;cursor:zoom-in}
+.ph .fr{border-radius:14px;box-shadow:0 0 0 4px var(--bezel)}
+.cd .fr{border-radius:8px;background:none}
+.fr img{display:block;width:100%;height:auto}
+figcaption{font-size:.78rem;color:var(--soft);letter-spacing:.02em}
+@media (max-width:760px){
+  .shots.site{grid-template-columns:1fr 1fr}
+  .shots.site figure.dk{grid-column:1/-1}
+  .shots.g5,.shots.b8{grid-template-columns:repeat(3,1fr)}
+}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;font-size:.94rem}
+.facts h4{margin:0 0 2px;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.facts p{max-width:none}
+@media (max-width:760px){.facts{grid-template-columns:1fr}}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+ul.plain,ol.plain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;gap:12px}
+
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(10,8,14,.86)}
+dialog img{display:block;max-width:96vw;max-height:94vh;width:auto;height:auto;border-radius:10px}
+</style>
+
+<main>
+<header>
+  <p class="eyebrow">Storyboard · Event names on the cards · decided: B on the website, for every line that was in Pinyon Script; E2 on the cards of every train film</p>
+  <h1>Event names you can read at a glance</h1>
+  <p class="lede">Each event's name is set in Pinyon Script, a copperplate script. Its capitals are the hard part: the E of Engagement, the C and H of Carnival Haldi, the T of Teel. The same name appears on the four doorways of the website and on every card in the train films, the groom's (version 3) and the bride's (versions 5 and 6). Below are six ways to set it, from a gentler script to the Hindi name alone. Each picture is the live page or a frame of the film with only the name changed. Tap a picture to see it full size.</p>
+</header>
+
+<section aria-labelledby="h-cmp">
+  <h2 id="h-cmp">All six, side by side</h2>
+  <p>The hardest names, from the film's cards: Mandap, Haldi (Teel) · Satya Narayan Katha &amp; Mata Poojan · Carnival Haldi · Varmala &amp; Reception · Shubh Vivah.</p>
+  <div class="cmp">
+    <div class="who now"><b>Now</b><span>Pinyon Script</span></div>
+    <figure class="cd"><button class="fr" type="button"><img src="event-font/now-names.jpg" alt="Now: the five names in Pinyon Script" loading="lazy"></button></figure>
+    <div class="who"><b>A</b><span>Parisienne, a softer script</span></div>
+    <figure class="cd"><button class="fr" type="button"><img src="event-font/A-names.jpg" alt="A: the five names in Parisienne" loading="lazy"></button></figure>
+    <div class="who"><b>B</b><span>Dancing Script, relaxed handwriting</span></div>
+    <figure class="cd"><button class="fr" type="button"><img src="event-font/B-names.jpg" alt="B: the five names in Dancing Script" loading="lazy"></button></figure>
+    <div class="who"><b>C</b><span>Cormorant Garamond italic, the cards' own serif · <em class="rk">recommended</em></span></div>
+    <figure class="cd"><button class="fr" type="button"><img src="event-font/C-names.jpg" alt="C: the five names in Cormorant Garamond italic" loading="lazy"></button></figure>
+    <div class="who"><b>D</b><span>Italiana, the palace's title letters</span></div>
+    <figure class="cd"><button class="fr" type="button"><img src="event-font/D-names.jpg" alt="D: the five names in Italiana" loading="lazy"></button></figure>
+    <div class="who"><b>E1</b><span>Hindi only, in Amita</span></div>
+    <figure class="cd"><button class="fr" type="button"><img src="event-font/E1-names.jpg" alt="E1: only the Hindi names, in Amita" loading="lazy"></button></figure>
+    <div class="who"><b>E2</b><span>Hindi only, in Rozha One</span></div>
+    <figure class="cd"><button class="fr" type="button"><img src="event-font/E2-names.jpg" alt="E2: only the Hindi names, in Rozha One" loading="lazy"></button></figure>
+  </div>
+</section>
+
+<section aria-labelledby="h-opts">
+  <h2 id="h-opts">Each option, on the site and in the films</h2>
+  <p>On the site: the Carnival Haldi and Varmala &amp; Reception doorways on a phone (390 × 844), and three doorways on a computer (1440 × 900). In the films: every card of the groom's film and of the bride's. Version 6 shows the same cards as version 5, from the Engagement on.</p>
+  <div id="opts"></div>
+</section>
+
+<section aria-labelledby="h-same">
+  <h2 id="h-same">What stays the same in every option</h2>
+  <div class="notes"><ul class="plain">
+    <li>Everything else on the cards: the Hindi line above the name in the films (A to D), the day and date, the time, the venue, the city and the dress code, and all the pictures.</li>
+    <li>Pinyon Script elsewhere: Rishabh and Poojan on the blessings card and on the films' ticket, and the headings "Us, so far", "Shakti Vilas" and "Leave us a note". These are short, familiar words, and none of them is on an event card.</li>
+    <li>The website film (the scrolled page) takes whatever the site gets the next time it is rebuilt.</li>
+  </ul></div>
+</section>
+
+<section class="ask" aria-labelledby="h-ask">
+  <h2 id="h-ask">What I need from you</h2>
+  <ol class="plain">
+    <li>Which one: A, B, <b>C</b>, D, E1 or E2? The same choice goes on the website and in all three films (versions 3, 5 and 6).</li>
+    <li>Should Rishabh and Poojan on the blessings card and the ticket, and the section headings, stay in Pinyon Script, or change to match?</li>
+  </ol>
+</section>
+</main>
+
+<dialog id="big" aria-label="Full size"></dialog>
+
+<script>
+const OPTS = [
+  { k: 'now', t: 'Now', font: 'Pinyon Script', d: 'As the page and the films are today, for comparison.' },
+  { k: 'A', t: 'A softer script', font: 'Parisienne',
+    d: 'Still a joined-up wedding script, with plainer letters: the E, C and H are open loops, not knots, and each letter stands a little more upright.',
+    f: [['Reads as', 'Closest to today. Still clearly a script, but the short names now read at a glance.'],
+        ['What changes', 'Only the font of the English name, at the same width on the card. One new font on the site (about 25 KB).'],
+        ['The catch', 'Still cursive. The long names, Satya Narayan Katha &amp; Mata Poojan and Mandap, Haldi (Teel), still take a moment.']] },
+  { k: 'B', t: 'Relaxed handwriting', font: 'Dancing Script, semibold',
+    d: 'Joined-up handwriting, as if written with a felt pen. Every letter is the shape you would write it.',
+    f: [['Reads as', 'Warm and personal, and every letter is easy to read.'],
+        ['What changes', 'Only the font of the English name. One new font on the site (about 30 KB).'],
+        ['The catch', 'The most casual of the six. It sits a little apart from the formal serif of the date and venue below it.']] },
+  { k: 'C', t: 'The cards’ own italic', font: 'Cormorant Garamond, semibold italic', rec: true,
+    d: 'A calligraphic italic: slanted and flowing like a script, but every letter is a printed letter. It is the serif the cards already use for the date, the venue and the dress code, in a heavier weight.',
+    f: [['Reads as', 'The clearest of the English options, and still festive: the slant and the curved strokes keep it from looking like plain text.'],
+        ['What changes', 'No new font: one more weight of a font the site and the films already load.'],
+        ['Why this one', 'It solves the reading problem without losing the elegance, and it ties the name to the rest of the card. Size and colour keep it apart from the venue line in the same family.']] },
+  { k: 'D', t: 'The palace’s title letters', font: 'Italiana',
+    d: 'Upright, slender and high in contrast: the letters of "You’re invited" and of Rishabh &amp; Poojan over the palace.',
+    f: [['Reads as', 'Formal and airy, like an engraved card. No slant at all.'],
+        ['What changes', 'No new font: the site and the films already load it.'],
+        ['The catch', 'The thinnest strokes of the six. Sharp on the site and in the 1080 video, but WhatsApp compresses videos and thin lines soften first.']] },
+  { k: 'E1', t: 'Hindi only, in Amita', font: 'Amita, bold', you: true,
+    d: 'The English name goes. The Hindi name becomes the card’s title, large, in Amita: the calligraphic Devanagari of शुभ विवाह on the viaduct and पधारो सा at the end of the films. On the site, whose doorways have only an English name today, the Hindi name takes its place.',
+    f: [['Reads as', 'One name per card, large and festive, and it matches the film’s own Hindi titles.'],
+        ['What changes', 'Films: the small Hindi line (Tiro Devanagari) and the English name become one Hindi title. Site: one new font, only the letters of the four names (a few KB). Screen readers keep the English name.'],
+        ['The catch', 'Guests who don’t read Hindi lose the event’s name; the date, time, dress code and pictures stay in English. Amita’s flourishes are mild, but it is the more decorative of the two.']] },
+  { k: 'E2', t: 'Hindi only, in Rozha One', font: 'Rozha One', you: true,
+    d: 'The same as E1, in Rozha One: bold, upright, high-contrast letters, like a printed invitation card.',
+    f: [['Reads as', 'The plainest and boldest of the six. Every letter is clear even small.'],
+        ['What changes', 'As E1. One new font in the films as well as on the site.'],
+        ['The catch', 'As E1, guests who don’t read Hindi lose the name. Heavier than anything else on the card, so the name dominates it.']] },
+];
+const GROOM = [['b4', 'Engagement'], ['b5', 'Sangeet'], ['b6', 'Carnival Haldi'], ['g4', 'Shubh Vivah'], ['g5', 'Reception']];
+const BRIDE = [['b1', 'Satya Narayan Katha'], ['b2', 'Mandap, Haldi'], ['b3', 'Mehendi'], ['b4', 'Engagement'], ['b5', 'Sangeet'], ['b6', 'Carnival Haldi'], ['b7', 'Varmala & Reception'], ['b8', 'Bhighi Palke']];
+const img = (src, alt) => `<button class="fr" type="button"><img src="event-font/${src}.jpg" alt="${alt}" loading="lazy"></button>`;
+document.getElementById('opts').innerHTML = OPTS.map(o => {
+  const L = o.k === 'now' ? 'Now' : o.k;
+  return `<article class="opt${o.rec ? ' rec' : ''}" aria-labelledby="o-${o.k}">
+  <div class="ohead">${o.k === 'now' ? '' : `<b>${o.k}</b>`}<h3 id="o-${o.k}">${o.t}</h3><span class="font">${o.font}</span>${o.rec ? '<span class="tag">Recommended</span>' : ''}${o.you ? '<span class="tag you">Your idea</span>' : ''}</div>
+  <p>${o.d}</p>
+  <h4 class="sub">The website</h4>
+  <div class="shots site">
+    <figure class="ph">${img(o.k + '-site-phone-1', L + ', phone: the Carnival Haldi doorway')}<figcaption>Phone · Carnival Haldi</figcaption></figure>
+    <figure class="ph">${img(o.k + '-site-phone-2', L + ', phone: the Varmala and Reception doorway')}<figcaption>Phone · Varmala &amp; Reception</figcaption></figure>
+    <figure class="dk">${img(o.k + '-site-desk', L + ', computer: the Engagement, Sangeet and Carnival Haldi doorways')}<figcaption>Computer</figcaption></figure>
+  </div>
+  <h4 class="sub">The groom’s film · version 3</h4>
+  <div class="shots g5">${GROOM.map(([c, n]) => `<figure class="cd">${img(o.k + '-film-' + c, L + ', groom’s film: ' + n + ' card')}</figure>`).join('')}</div>
+  <h4 class="sub">The bride’s films · versions 5 and 6</h4>
+  <div class="shots b8">${BRIDE.map(([c, n]) => `<figure class="cd">${img(o.k + '-film-' + c, L + ', bride’s film: ' + n + ' card')}</figure>`).join('')}</div>
+  ${o.f ? `<div class="facts">${o.f.map(([h, t]) => `<div><h4>${h}</h4><p>${t}</p></div>`).join('')}</div>` : ''}
+</article>`;
+}).join('');
+
+const dlg = document.getElementById('big');
+document.addEventListener('click', e => {
+  if (e.target.closest('dialog')) { dlg.close(); return; }
+  const b = e.target.closest('.fr'); if (!b) return;
+  const n = new Image(); n.src = b.querySelector('img').src; n.alt = b.querySelector('img').alt;
+  dlg.replaceChildren(n); dlg.showModal();
+});
+</script>
