@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The end of the lane: showing there's more below</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Ways to show a guest who rides the lane sideways that the page goes on below the last doorway. Each option: the live page on a phone (390 x 844, touch) and on a computer (1440 x 900). Pictures are screenshots of the local page with the option drawn in. */
+:root{
+  --paper:#f5eee3; --card:#fffaf3; --ink:#2a1c18; --soft:#6c5a50; --line:#e4d5c1;
+  --accent:#7a1730; --pick:#c2185b; --pick-bg:#fbe2ec; --bezel:#1d1720;
+  --display:"Cormorant Garamond","Times New Roman",serif;
+  --body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#17121a; --card:#211a25; --ink:#f2e7d8; --soft:#b8a797; --line:#3b3040;
+  --accent:#f2a2b6; --pick:#ff86b4; --pick-bg:#3d1d2c; --bezel:#050306; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;font-size:1.02rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:clamp(40px,6vw,64px)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+h3{font-size:clamp(1.4rem,3vw,1.75rem);font-weight:600}
+p{margin:0;max-width:72ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--soft);font-size:1.06rem}
+header,section{display:flex;flex-direction:column;gap:16px}
+.tag{font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--pick);background:var(--pick-bg);border-radius:999px;padding:.25em .75em;white-space:nowrap}
+ul.plain,ol.plain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;max-width:78ch}
+
+.opt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.6vw,26px);display:flex;flex-direction:column;gap:16px}
+.opt.rec{border:2px solid var(--pick)}
+.ohead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ohead b{font-family:var(--display);font-size:2rem;font-weight:600;color:var(--accent);line-height:1}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+figure a{display:block;border-radius:12px;overflow:hidden;background:#e58f8f;line-height:0}
+figure.ph a{border-radius:14px;box-shadow:0 0 0 4px var(--bezel)}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:.78rem;color:var(--soft);letter-spacing:.02em}
+figcaption b{color:var(--accent);font-weight:500}
+
+/* rows of pictures: a phone is .462 as wide as it is tall, a computer 1.6, so these widths line up their heights */
+.duo{display:grid;grid-template-columns:.462fr 1.6fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+.seq2{display:grid;grid-template-columns:.462fr .462fr 1.6fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+.seq3{display:grid;grid-template-columns:.462fr .462fr .462fr 1.6fr;gap:clamp(8px,1.4vw,16px);align-items:start}
+.phones{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1.4vw,16px)}
+@media (max-width:760px){
+  .duo{grid-template-columns:1fr}
+  .duo figure.ph{max-width:62%}
+  .seq2{grid-template-columns:1fr 1fr}
+  .seq3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .seq2 figure.dk,.seq3 figure.dk{grid-column:1/-1}
+  .phones{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;font-size:.94rem}
+.facts h4{margin:0 0 2px;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.facts p{max-width:none}
+@media (max-width:760px){.facts{grid-template-columns:1fr}}
+.ask{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;gap:12px}
+</style>
+
+<main>
+<header>
+  <p class="eyebrow">Storyboard · The lane of functions</p>
+  <h1>The end of the lane: showing there's more below</h1>
+  <p class="lede">A guest who rides the lane by swiping sideways reaches <i>Varmala &amp; Reception</i>, swipes again, and nothing happens. Nothing tells them that the photos, the place and the wishes are further down. Here are six ways to tell them, each drawn on the live page on a phone and on a computer. Some can be combined. Tap a picture to open it full size.</p>
+</header>
+
+<section aria-labelledby="h-all">
+  <h2 id="h-all">All of them on a phone</h2>
+  <div class="phones">
+    <figure class="ph"><a href="lane-end/now-phone.jpg"><img src="lane-end/now-phone.jpg" alt="As it is: a sideways swipe at the last doorway, phone" loading="lazy"></a><figcaption><b>Now</b> As it is</figcaption></figure>
+    <figure class="ph"><a href="lane-end/pill-phone.jpg"><img src="lane-end/pill-phone.jpg" alt="Swipe up for photos pill, phone" loading="lazy"></a><figcaption><b>1</b> A pill</figcaption></figure>
+    <figure class="ph"><a href="lane-end/spring-pull-phone.jpg"><img src="lane-end/spring-pull-phone.jpg" alt="The street gives a little past the end, phone" loading="lazy"></a><figcaption><b>2</b> Springs back, then the pill</figcaption></figure>
+    <figure class="ph"><a href="lane-end/sign-phone.jpg"><img src="lane-end/sign-phone.jpg" alt="Signboard on the end wall, phone" loading="lazy"></a><figcaption><b>3</b> A signboard</figcaption></figure>
+    <figure class="ph"><a href="lane-end/peek-phone.jpg"><img src="lane-end/peek-phone.jpg" alt="The photos' marigolds peek in below, phone" loading="lazy"></a><figcaption><b>4</b> A peek of the photos</figcaption></figure>
+    <figure class="ph"><a href="lane-end/carry-2-phone.jpg"><img src="lane-end/carry-2-phone.jpg" alt="The page gliding down to the photos, phone" loading="lazy"></a><figcaption><b>5</b> Carries on down</figcaption></figure>
+    <figure class="ph"><a href="lane-end/arrow-phone.jpg"><img src="lane-end/arrow-phone.jpg" alt="An arrow after the dots, phone" loading="lazy"></a><figcaption><b>6</b> An arrow after the dots</figcaption></figure>
+  </div>
+</section>
+
+<section aria-labelledby="h-each">
+  <h2 id="h-each">Each one</h2>
+
+  <article class="opt" aria-labelledby="o-now">
+    <div class="ohead"><b>Now</b><h3 id="o-now">As it is</h3></div>
+    <p>At the last doorway the street stops. A swipe onward (the white mark), a sideways scroll on a trackpad, a mouse drag or the → key does nothing. The <i>Swipe up or sideways to ride along</i> hint went away at the first doorway, and on a phone the screen ends at the street, so nothing below shows.</p>
+    <div class="duo">
+      <figure class="ph"><a href="lane-end/now-phone.jpg"><img src="lane-end/now-phone.jpg" alt="As it is, phone" loading="lazy"></a><figcaption>Phone: a swipe onward does nothing</figcaption></figure>
+      <figure class="dk"><a href="lane-end/now-desk.jpg"><img src="lane-end/now-desk.jpg" alt="As it is, computer" loading="lazy"></a><figcaption>Computer: the plum wall after the last doorway, and nothing more</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>The problem</h4><p>To a guest who has been swiping sideways, the street seems stuck. Some will think the site ends here and miss the photos, the place and the wishes.</p></div><div><h4>Who it affects</h4><p>Only guests who ride sideways. Guests who scroll down are carried on to the photos, as the lane lets go by itself.</p></div></div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-pill">
+    <div class="ohead"><b>1</b><h3 id="o-pill">A pill: "Swipe up for photos"</h3></div>
+    <p>The same dark pill as <i>Swipe up for events</i> on the lake, at the top of the lane, with its dot rising: <i>Swipe up for photos</i> (<i>Scroll for photos</i> with a mouse or trackpad).</p>
+    <div class="duo">
+      <figure class="ph"><a href="lane-end/pill-phone.jpg"><img src="lane-end/pill-phone.jpg" alt="Pill, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="lane-end/pill-desk.jpg"><img src="lane-end/pill-desk.jpg" alt="Pill, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>When</h4><p>It comes the moment a guest tries to go past the last doorway, or after they have rested there for 2 s. It goes as soon as the page scrolls.</p></div><div><h4>How it feels</h4><p>Guests have already followed this pill on the palace and the lake, so it reads at once. On its own, though, the push still meets a dead stop.</p></div></div>
+  </article>
+
+  <article class="opt rec" aria-labelledby="o-spring">
+    <div class="ohead"><b>2</b><h3 id="o-spring">The street springs back, then the pill</h3><span class="tag">Recommended</span></div>
+    <p>Pushing past the last doorway, the street gives a little (more of the plum wall shows), the way a list does at its end on a phone. It springs back when the finger lifts, and the pill from 1 comes in. A trackpad gives the same way; the → key gives a small bump.</p>
+    <div class="seq2">
+      <figure class="ph"><a href="lane-end/spring-pull-phone.jpg"><img src="lane-end/spring-pull-phone.jpg" alt="The street pulled a little past the end, phone" loading="lazy"></a><figcaption>Phone: pushing past the end</figcaption></figure>
+      <figure class="ph"><a href="lane-end/spring-back-phone.jpg"><img src="lane-end/spring-back-phone.jpg" alt="Sprung back, with the pill, phone" loading="lazy"></a><figcaption>Phone: let go, the pill comes</figcaption></figure>
+      <figure class="dk"><a href="lane-end/spring-pull-desk.jpg"><img src="lane-end/spring-pull-desk.jpg" alt="The street pulled a little past the end, computer" loading="lazy"></a><figcaption>Computer: a trackpad pushing past the end (then the pill, as in 1)</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>Why this one</h4><p>The stop feels like the end of the street, not a stuck page, and the pill says where to go, in words guests have already learnt. It answers exactly when the guest is stuck, and changes nothing for guests who scroll down.</p></div><div><h4>Pairs well with</h4><p>6, the arrow after the dots, as a lasting way down for anyone who misses the pill.</p></div></div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-sign">
+    <div class="ohead"><b>3</b><h3 id="o-sign">A signboard on the end wall</h3></div>
+    <p>A cream board hangs from the awning on the plum wall after the last doorway: <i>Further down · Our photos · the place · your wishes · ↓ Swipe up</i>. On a phone the street rides on one more stop to show it, so a swipe past <i>Varmala &amp; Reception</i> goes somewhere. On a computer the wall is already in view beside the last doorway.</p>
+    <div class="duo">
+      <figure class="ph"><a href="lane-end/sign-phone.jpg"><img src="lane-end/sign-phone.jpg" alt="Signboard on the end wall, phone" loading="lazy"></a><figcaption>Phone: one stop past the last doorway</figcaption></figure>
+      <figure class="dk"><a href="lane-end/sign-desk.jpg"><img src="lane-end/sign-desk.jpg" alt="Signboard on the end wall, computer" loading="lazy"></a><figcaption>Computer: on the wall beside the last doorway</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>Part of the street, like a sign at the end of a lane, and it tells guests what is still to come. Nothing pops up.</p></div><div><h4>Watch out</h4><p>On a phone it adds a stop for everyone, including guests scrolling down: about one more screen before the photos.</p></div></div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-peek">
+    <div class="ohead"><b>4</b><h3 id="o-peek">A peek of the photos</h3></div>
+    <p>When a guest reaches the last doorway by swiping, the page settles a little lower (about 75 px), so the marigold string at the top of the photos peeks in below the street.</p>
+    <div class="duo">
+      <figure class="ph"><a href="lane-end/peek-phone.jpg"><img src="lane-end/peek-phone.jpg" alt="Marigolds peeking in below the street, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="lane-end/peek-desk.jpg"><img src="lane-end/peek-desk.jpg" alt="Marigolds peeking in below the street, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>No words: the cut-off garland shows there is more, the way any page does.</p></div><div><h4>Watch out</h4><p>Quiet, so some guests won't read it as a cue. The top of the awning is cut off at the last doorway.</p></div></div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-carry">
+    <div class="ohead"><b>5</b><h3 id="o-carry">A swipe past the end carries on down</h3></div>
+    <p>The street doesn't stop: a swipe past the last doorway glides the page down to the photos by itself, as if the lane turned a corner. On a computer, a sideways trackpad scroll or → past the end does the same.</p>
+    <div class="seq3">
+      <figure class="ph"><a href="lane-end/now-phone.jpg"><img src="lane-end/now-phone.jpg" alt="Swiping past the last doorway, phone" loading="lazy"></a><figcaption>Phone: swipe past the end</figcaption></figure>
+      <figure class="ph"><a href="lane-end/carry-2-phone.jpg"><img src="lane-end/carry-2-phone.jpg" alt="The page gliding down, phone" loading="lazy"></a><figcaption>The page glides down</figcaption></figure>
+      <figure class="ph"><a href="lane-end/carry-3-phone.jpg"><img src="lane-end/carry-3-phone.jpg" alt="Arrived at the photos, phone" loading="lazy"></a><figcaption>…to the photos</figcaption></figure>
+      <figure class="dk"><a href="lane-end/carry-2-desk.jpg"><img src="lane-end/carry-2-desk.jpg" alt="The page gliding down, computer" loading="lazy"></a><figcaption>Computer: gliding down</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>Nothing to read: the guest is simply carried on to the next part.</p></div><div><h4>Watch out</h4><p>The page moves a way the finger didn't, which can surprise. A trackpad's coasting could carry someone off by accident, so it would need a firm push past the end.</p></div></div>
+  </article>
+
+  <article class="opt" aria-labelledby="o-arrow">
+    <div class="ohead"><b>6</b><h3 id="o-arrow">An arrow after the dots</h3></div>
+    <p>The row of dots gets a sixth mark: a maroon round ↓. At the last doorway it bobs gently with a small <i>Photos</i> label above it, in the style of the dots' own labels. Tapping it glides down to the photos.</p>
+    <div class="duo">
+      <figure class="ph"><a href="lane-end/arrow-phone.jpg"><img src="lane-end/arrow-phone.jpg" alt="An arrow after the dots, phone" loading="lazy"></a><figcaption>Phone</figcaption></figure>
+      <figure class="dk"><a href="lane-end/arrow-desk.jpg"><img src="lane-end/arrow-desk.jpg" alt="An arrow after the dots, computer" loading="lazy"></a><figcaption>Computer</figcaption></figure>
+    </div>
+    <div class="facts"><div><h4>How it feels</h4><p>A quiet way on that is always there, beside the dots guests already use.</p></div><div><h4>Watch out</h4><p>Small and low on the screen, so it is easy to miss on its own. Best with 1 or 2.</p></div></div>
+  </article>
+</section>
+
+<section aria-labelledby="h-common">
+  <h2 id="h-common">The same for every option</h2>
+  <ul class="plain">
+    <li>Guests who scroll down are not changed: the lane lets go at the last doorway and the photos come up, as now. (The one exception is 3, which adds a stop on a phone.)</li>
+    <li>On a computer the words say <i>Scroll</i> instead of <i>Swipe up</i>, as the lake's pill does.</li>
+    <li>Once a guest has been down to the photos, the pill and the bobbing don't come back, as with the lake's hints.</li>
+    <li>For anyone who turns off motion, nothing springs or bobs; the pill still shows.</li>
+  </ul>
+</section>
+
+<section class="ask" aria-labelledby="h-ask">
+  <h2 id="h-ask">What I need from you</h2>
+  <ol class="plain">
+    <li><b>Which option,</b> or which combination: 1 to 6. I recommend 2, with 6 if you'd like a lasting way down too.</li>
+    <li><b>The words:</b> <i>Swipe up for photos</i>, or something broader such as <i>Swipe up for more</i>, since the place and the wishes are below too.</li>
+  </ol>
+  <p>I'll then build it in the local page and check it on a phone and a computer. Nothing is pushed until you say so.</p>
+</section>
+</main>

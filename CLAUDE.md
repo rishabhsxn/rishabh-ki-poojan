@@ -55,6 +55,11 @@ After rebuilding, check:
 - The palace gives way to the morning lake over the first half screen (`BA`). Then the boat crosses with the scroll alone (no clock), until .1 of a screen before the stage lets go: .75 of a screen on a phone, .85 on wider screens. With reduced motion the date shows whole from the start.
 - Hints: on the lit palace, a pill in the place of the light button (`.onward`, "Swipe up" / "Scroll down"). On the lake, the same pill (`#dhint`, see `hintTick`): "Swipe up to reveal date" ("Scroll down to reveal date" with a mouse) comes in as the palace pill goes and stays until the boat has been moving for 1 s; it comes back only after a return to the palace. "Swipe up for events" ("Scroll for events") comes once the whole date has been showing and the page has been still for 2 s, and goes as soon as the page scrolls. Neither shows once the guest has reached the lane.
 
+## The events lane: its last doorway
+
+- A push on past the last doorway (a swipe, trackpad swipe, mouse drag or the → key) stretches the street a little and springs it back, and brings the pill `#ehint`, "Swipe up for more" ("Scroll for more" with a mouse). It comes on every push, and goes as soon as the page scrolls. It also comes after 2 s of rest at the last doorway, until the guest has been down to the photos.
+- The third push carries the page on down to the photos. The count (`tries`, see `endTick`) starts again once the guest moves on, half a screen into the photos or back up above the lane. A trackpad swipe that coasts into the end from an earlier doorway, a push pulled back before letting go, and a held →'s repeats don't count.
+
 ## Stories viewer settings
 
 - `DUR` in `index.html`: how long each photo shows (7000 ms).
